@@ -65,6 +65,51 @@ export async function scheduleReminder(
 	return { key, id: notification.id as string, time: data.time } satisfies ReminderSchedule;
 }
 
+export async function scheduleDeviceReminder(
+	deviceId: string,
+	key: string,
+	data: { title: string; icon?: string; time: number },
+	previousId?: string,
+) {
+	if (!deviceId) throw new Error('Enable OneSignal notifications on this device first.');
+	if (!Number.isFinite(data.time) || data.time <= Date.now()) {
+		throw new Error('Choose a reminder time in the future.');
+	}
+	if (
+		![
+			'artifact-respawn',
+			'specialties-respawn',
+			'crystals-respawn',
+			'parametric-transformer',
+		].includes(key)
+	) {
+		throw new Error('Unknown reminder type.');
+	}
+
+	const { data: notification } = await axios.post(
+		'https://api.onesignal.com/notifications',
+		{
+			app_id: process.env.NEXT_PUBLIC_ONESIGNAL_APP_ID,
+			contents: { en: data.title },
+			include_aliases: { onesignal_id: [deviceId] },
+			target_channel: 'push',
+			chrome_web_icon: data.icon && `${process.env.NEXT_PUBLIC_VERCEL_URL}${data.icon}`,
+			send_after: new Date(data.time).toUTCString(),
+		},
+		{
+			params: { c: 'push' },
+			headers: {
+				'Authorization': `Key ${process.env.ONESIGNAL_API_KEY}`,
+				'accept': 'application/json',
+				'content-type': 'application/json',
+			},
+		},
+	);
+
+	if (previousId) await cancelNotification(previousId);
+	return { key, id: notification.id as string, time: data.time } satisfies ReminderSchedule;
+}
+
 export async function cancelReminder(key: string) {
 	const { routeUrl, headers } = await getAuth();
 	const existingSchedules = await getExistingSchedules(routeUrl, headers);

@@ -8,6 +8,8 @@ export default async function Notifications() {
 	let schedules: Record<string, ReminderSchedule> = {};
 
 	const token = (await cookies()).get('AUTH_TOKEN')?.value;
+	const authenticated = Boolean(token);
+
 	if (token) {
 		try {
 			const response = await fetch(`${process.env.NEXT_PUBLIC_ROUTE_URL}/notifications`, {
@@ -21,5 +23,5 @@ export default async function Notifications() {
 		} catch {}
 	}
 
-	return <NotificationsDisplay initialSchedules={schedules} />;
+	return <NotificationsDisplay initialSchedules={schedules} authenticated={authenticated} />;
 }

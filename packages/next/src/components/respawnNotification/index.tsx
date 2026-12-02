@@ -3,13 +3,18 @@
 import NotificationsActiveOutlinedIcon from '@mui/icons-material/NotificationsActiveOutlined';
 import { Box, Button, Card, CardContent, Grid, Typography } from '@mui/material';
 import { useState } from 'react';
+import OneSignal from 'react-onesignal';
 import { useIntervalWhen } from 'rooks';
 
 import AsyncButton from '@/components/loaders/asyncButton';
 import { useModal } from '@/providers/modal';
 import dynamicModal from '@/providers/modal/dynamicModal';
 
-import { type ReminderSchedule, scheduleReminder } from './notificationActions';
+import {
+	type ReminderSchedule,
+	scheduleDeviceReminder,
+	scheduleReminder,
+} from './notificationActions';
 
 const CustomRespawnModal = dynamicModal(() => import('./customRespawnModal'));
 
@@ -19,6 +24,7 @@ export default function RespawnNotification({
 	icon,
 	hours,
 	reminder,
+	authenticated,
 	onReminderChange,
 }: {
 	storageKey: string;
@@ -26,6 +32,7 @@ export default function RespawnNotification({
 	icon?: string;
 	hours: number;
 	reminder?: ReminderSchedule;
+	authenticated: boolean;
 	onReminderChange: (reminder: ReminderSchedule) => void | Promise<void>;
 }) {
 	const [now, setNow] = useState(() => new Date());
@@ -37,11 +44,19 @@ export default function RespawnNotification({
 	const scheduledDate = isScheduled ? new Date(reminder.time) : undefined;
 
 	const setReminder = async (date: Date) => {
-		const schedule = await scheduleReminder(storageKey, {
+		const data = {
 			title: `${item} Respawned`,
 			icon,
 			time: +date,
-		});
+		};
+		const schedule = authenticated
+			? await scheduleReminder(storageKey, data)
+			: await scheduleDeviceReminder(
+					OneSignal.User.onesignalId ?? '',
+					storageKey,
+					data,
+					reminder?.id,
+				);
 		await onReminderChange(schedule);
 	};
 

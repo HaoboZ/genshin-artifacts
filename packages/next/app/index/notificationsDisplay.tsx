@@ -3,6 +3,7 @@
 import NotificationsActiveOutlinedIcon from '@mui/icons-material/NotificationsActiveOutlined';
 import { Box, Paper, Stack, Typography } from '@mui/material';
 import { useRouter } from 'next/navigation';
+import { useEffect, useState } from 'react';
 
 import RespawnNotification from '@/components/respawnNotification';
 import type { ReminderSchedule } from '@/components/respawnNotification/notificationActions';
@@ -36,10 +37,34 @@ const timers = [
 
 export default function NotificationsDisplay({
 	initialSchedules,
+	authenticated,
 }: {
 	initialSchedules: Record<string, ReminderSchedule>;
+	authenticated: boolean;
 }) {
 	const router = useRouter();
+
+	const [schedules, setSchedules] = useState(initialSchedules);
+
+	useEffect(() => {
+		if (authenticated) return;
+		const localSchedules: Record<string, ReminderSchedule> = {};
+		for (const timer of timers) {
+			try {
+				const saved = JSON.parse(localStorage.getItem(timer.storageKey) ?? 'null');
+				if (typeof saved?.id === 'string' && typeof saved?.time === 'number') {
+					localSchedules[timer.storageKey] = {
+						key: timer.storageKey,
+						id: saved.id,
+						time: saved.time,
+					};
+				}
+			} catch (error) {
+				console.warn('Could not read this device reminder', error);
+			}
+		}
+		setSchedules(localSchedules);
+	}, [authenticated]);
 
 	return (
 		<Paper variant='outlined' sx={{ p: { xs: 1.5, sm: 2 }, borderRadius: 3 }}>
@@ -65,8 +90,19 @@ export default function NotificationsDisplay({
 						<RespawnNotification
 							key={timer.storageKey}
 							{...timer}
-							reminder={initialSchedules[timer.storageKey]}
-							onReminderChange={router.refresh}
+							reminder={schedules[timer.storageKey]}
+							authenticated={authenticated}
+							onReminderChange={(reminder) => {
+								if (authenticated) {
+									router.refresh();
+									return;
+								}
+								localStorage.setItem(
+									reminder.key,
+									JSON.stringify({ id: reminder.id, time: reminder.time }),
+								);
+								setSchedules((current) => ({ ...current, [reminder.key]: reminder }));
+							}}
 						/>
 					))}
 				</Stack>
