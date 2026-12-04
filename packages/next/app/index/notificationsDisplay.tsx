@@ -47,6 +47,10 @@ export default function NotificationsDisplay({
 	const [schedules, setSchedules] = useState(initialSchedules);
 
 	useEffect(() => {
+		if (authenticated) setSchedules(initialSchedules);
+	}, [authenticated, initialSchedules]);
+
+	useEffect(() => {
 		if (authenticated) return;
 		const localSchedules: Record<string, ReminderSchedule> = {};
 		for (const timer of timers) {
@@ -94,6 +98,7 @@ export default function NotificationsDisplay({
 							authenticated={authenticated}
 							onReminderChange={(reminder) => {
 								if (authenticated) {
+									setSchedules((current) => ({ ...current, [reminder.key]: reminder }));
 									router.refresh();
 									return;
 								}
