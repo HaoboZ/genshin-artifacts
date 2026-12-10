@@ -1,5 +1,5 @@
 {
-	"@lastUpdated": "2026-11-25",
+	"@lastUpdated": "2026-12-10",
 	"Aino": {
 		"key": "Aino",
 		"role": "Reaction Support",
@@ -97,7 +97,7 @@
 			"EngulfingLightning",
 			"TamayurateiNoOhanashi",
 			"SkywardSpine",
-			"SongOfTheVigil"
+			["RightfulReward", "SongOfTheVigil", "KitainCrossSpear", "TheCatch"]
 		],
 		"artifact": ["HeartOfTheFurnace", "NoblesseOblige"],
 		"mainStat": {
@@ -2842,9 +2842,9 @@
 			"LightbearingMoonshard",
 			"UrakuMisugiri",
 			"LightOfFoliarIncision",
-			"HarbingerOfDawn",
-			"PeakPatrolSong",
-			["SplendorOfTranquilWaters", "HaranGeppakuFutsu", "AthameArtis", "FluteOfEzpitzal"]
+			["HarbingerOfDawn", "PeakPatrolSong", "BeyondTheChrysalis"],
+			"SplendorOfTranquilWaters",
+			["HaranGeppakuFutsu", "FluteOfEzpitzal"]
 		],
 		"artifact": ["NightOfTheSkysUnveiling", "HuskOfOpulentDreams"],
 		"mainStat": { "sands": "def_", "goblet": "def_", "circlet": "critRD_" },
