@@ -10,11 +10,11 @@
 		"backup:push": "node scripts/backup-sync.ts push"
 	},
 	"dependencies": {
-		"jose": "6.2.18",
+		"jose": "6.3.1",
 		"nanoid": "6.0.2"
 	},
 	"devDependencies": {
 		"@cloudflare/vitest-pool-workers": "0.23.0",
-		"wrangler": "4.166.0"
+		"wrangler": "4.173.1"
 	}
 }
