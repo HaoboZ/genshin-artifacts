@@ -1,5 +1,5 @@
 {
-	"@lastUpdated": "2026-12-10",
+	"@lastUpdated": "2026-12-15",
 	"Aino": {
 		"key": "Aino",
 		"role": "Reaction Support",
@@ -826,11 +826,13 @@
 		"role": "DPS",
 		"weapon": [
 			"GestOfTheMightyWolf",
-			["ATeaspoonOfTranscendence", "RedhornStonethresher", "AThousandBlazingSuns", "Verdict"],
+			["ATeaspoonOfTranscendence", "RedhornStonethresher", "Verdict", "AThousandBlazingSuns"],
 			["BeaconOfTheReedSea", "SerpentSpine"],
+			["MailedFlower", "ForgedByTheGoldenMelody"],
 			["FruitfulHook", "WolfsGravestone", "Rainslasher"],
-			["MailedFlower", "LithicBlade", "TheUnforged"],
-			["TidalShadow", "UltimateOverlordsMegaMagicSword", "MakhairaAquamarine"]
+			"FangOfTheMountainKing",
+			["BladeOfAtonement", "TheUnforged"],
+			["TidalShadow", "UltimateOverlordsMegaMagicSword", "SkywardPride"]
 		],
 		"artifact": [
 			"CrimsonWitchOfFlames",
@@ -2598,7 +2600,8 @@
 		"subStat": ["critRD_", "enerRech_", "atk_"],
 		"overridden": {
 			"artifact": [
-				["MarechausseeHunter", "VermillionHereafter", "LongNightsOath"],
+				"LongNightsOath",
+				["MarechausseeHunter", "VermillionHereafter"],
 				"DesertPavilionChronicle"
 			],
 			"subStat": ["enerRech_", "critRD_", "atk_"]
