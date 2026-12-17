@@ -5,6 +5,7 @@ export type CharacterKey =
 	| 'Aloy' // Aloy
 	| 'Alyosha' // Alyosha
 	| 'Amber' // Amber
+	| 'Anastasya' // Anastasya
 	| 'AratakiItto' // Arataki Itto
 	| 'Arlecchino' // Arlecchino
 	| 'Baizhu' // Baizhu
@@ -23,6 +24,7 @@ export type CharacterKey =
 	| 'Columbina' // Columbina
 	| 'Cyno' // Cyno
 	| 'Dahlia' // Dahlia
+	| 'Danica' // Danica
 	| 'Dehya' // Dehya
 	| 'Diluc' // Diluc
 	| 'Diona' // Diona

@@ -40,4 +40,7 @@ export type MaterialKey =
 	| 'ElixirOfTheHeretic' // Elixir of the Heretic
 	| 'CounterfeitResin' // Counterfeit Resin
 	| 'TwistedWitheredBranch' // Twisted Withered Branch
-	| 'ProfanedSprout'; // Profaned Sprout
+	| 'ProfanedSprout' // Profaned Sprout
+	| 'EffulgentIllusionsArmor' // Effulgent Illusion's Armor
+	| 'EffulgentIllusionsCrown' // Effulgent Illusion's Crown
+	| 'EffulgentIllusionsEssence'; // Effulgent Illusion's Essence

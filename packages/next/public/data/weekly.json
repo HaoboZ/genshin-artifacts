@@ -278,5 +278,25 @@
 				"image": "https://static.wikia.nocookie.net/gensin-impact/images/6/6a/Item_Profaned_Sprout.png"
 			}
 		]
+	},
+	{
+		"name": "Matrix of Eternally Transcendent Algorithms",
+		"items": [
+			{
+				"key": "EffulgentIllusionsArmor",
+				"name": "Effulgent Illusion's Armor",
+				"image": "https://static.wikia.nocookie.net/gensin-impact/images/2/2e/Item_Effulgent_Illusion%27s_Armor.png"
+			},
+			{
+				"key": "EffulgentIllusionsCrown",
+				"name": "Effulgent Illusion's Crown",
+				"image": "https://static.wikia.nocookie.net/gensin-impact/images/7/79/Item_Effulgent_Illusion%27s_Crown.png"
+			},
+			{
+				"key": "EffulgentIllusionsEssence",
+				"name": "Effulgent Illusion's Essence",
+				"image": "https://static.wikia.nocookie.net/gensin-impact/images/3/39/Item_Effulgent_Illusion%27s_Essence.png"
+			}
+		]
 	}
 ]

@@ -57,7 +57,7 @@
 		"weaponType": "Sword",
 		"atk": 608,
 		"stat": "CRIT Rate 33.1%",
-		"ability": "When the Traveler equips this, their ATK will increase by 16% for 8s after they hit an opponent. At the same time, they will also regenerate 3 Elemental Energy~CRIT DMG increases by 6% for every Element they have resonated with. Additionally, the Traveler's ATK will also increase by 40% for 8s, and regenerate 5 Elemental Energy, after they attack and hit an opponent. This effect can trigger once every 5~5s. This can be triggered even when the character is not on the field."
+		"ability": "When the Traveler equips this, their ATK will increase by 16% for 8s after they hit an opponent. At the same time, they will also regenerate 3 Elemental Energy~CRIT DMG increases by 6% for every Element they have resonated with. Additionally, the Traveler's ATK will also increase by 40% for 8s, and regenerate 5 Elemental Energy, after they attack and hit an opponent. This effect can trigger once every 5s. This can be triggered even when the character is not on the field."
 	},
 	"FreedomSworn": {
 		"key": "FreedomSworn",
@@ -427,7 +427,7 @@
 		"weaponType": "Sword",
 		"atk": 440,
 		"stat": "ATK 35.2%",
-		"ability": "Effective only on the following platform:\"PlayStation™Network\"Hitting enemies with Normal or Charged Attacks grants a 50% chance to deal 200% ATK as DMG in a small AoE. This effect can only occur once every 10s. Additionally, if the Traveler equips the Sword of Descension, their ATK is increased by 66."
+		"ability": "Effective only on the following platform:\"PlayStation®\"Hitting opponents with Normal and Charged Attacks grants a 50% chance to deal 200% ATK as DMG in a small AoE. This effect can only occur once every 10s. Additionally, if the Traveler equips the Sword of Descension, their ATK is increased by 66."
 	},
 	"SwordOfNarzissenkreuz": {
 		"key": "SwordOfNarzissenkreuz",
@@ -679,6 +679,16 @@
 		"stat": "ATK 49.6%",
 		"ability": "Increases Shield Strength by 20~40%. Scoring hits on opponents increases ATK by 4~8% for 8s. Max 5 stacks. Can only occur once every 0.3s. While protected by a shield, this ATK increase effect is increased by 100%."
 	},
+	"TorrentsOfSpring": {
+		"key": "TorrentsOfSpring",
+		"name": "Torrents of Spring",
+		"image": "https://static.wikia.nocookie.net/gensin-impact/images/2/23/Weapon_Torrents_of_Spring.png",
+		"rarity": 5,
+		"weaponType": "Claymore",
+		"atk": 741,
+		"stat": "ATK 16.5%",
+		"ability": "The equipping character's ATK is increased by 16~32%.When the equipping character's Electro attacks hit opponent they gain \"Attendant's Measure\" for 15s: The Stellar-Conduct reaction DMG dealt by the active party member is increased by 20~40%.While this effect is active, hits from the equipping characte attacks that trigger Stellar-Conduct or are considered to deal Stellar-Conduct reaction DMG enhance the effect, granting the equipping character an additional 16~32% ATK and your active character an additional 20~40% Stellar-Conduct reaction DMG.These effects can be triggered even when the equipping character is off-field."
+	},
 	"Verdict": {
 		"key": "Verdict",
 		"name": "Verdict",
@@ -738,6 +748,16 @@
 		"atk": 565,
 		"stat": "ATK 27.6%",
 		"ability": "Triggering an Elemental Reaction increases the equipping character's Elemental Mastery by 64~128 for 12s, while triggering a Stellar Glimmer reaction increases their ATK by 16~32% for 12s. The aforementioned effects can trigger even when the character is not on the field."
+	},
+	"BlazingLionfang": {
+		"key": "BlazingLionfang",
+		"name": "Blazing Lionfang",
+		"image": "https://static.wikia.nocookie.net/gensin-impact/images/9/96/Weapon_Blazing_Lionfang.png",
+		"rarity": 4,
+		"weaponType": "Claymore",
+		"atk": 510,
+		"stat": "Energy Recharge 45.9%",
+		"ability": "After the equipping character has been off-field for at least 5s, they gain the Revitalizing Spark effect: ATK is increased by 20~?%. Switching them on-field white in combat will deal AoE DMG to nearby opponents equal to 280~?% of the equipping character's ATK, and this can be triggered once every 14s.The Revitalizing Spark effect will be canceled after the character has been on-field for more than 10s."
 	},
 	"EarthShaker": {
 		"key": "EarthShaker",
@@ -2099,6 +2119,16 @@
 		"stat": "CRIT Rate 33.1%",
 		"ability": "Elemental Skill and Elemental Burst DMG increased by 12~24%. After a Normal Attack, Charged Attack, Elemental Skill or Elemental Burst hits an opponent, 1 stack of Ashen Nightstar will be gained for 12s. When 1/2/3/4 stacks of Ashen Nightstar are present, ATK is increased by 10/20/30/48~20/40/60/96%. The stack of Ashen Nightstar created by the Normal Attack, Charged Attack, Elemental Skill or Elemental Burst will be counted independently of the others."
 	},
+	"Silverdawn": {
+		"key": "Silverdawn",
+		"name": "Silverdawn",
+		"image": "https://static.wikia.nocookie.net/gensin-impact/images/9/9b/Weapon_Silverdawn.png",
+		"rarity": 5,
+		"weaponType": "Bow",
+		"atk": 674,
+		"stat": "CRIT DMG 44.1%",
+		"ability": "The equipping character gains White Crown's Bequest for 6s after using an Elemental Skill or Elemental Burst, increasing their ATK by 40~88% and Stellar Glimmer reaction CRIT DMG by 40~88%.Its duration is extended by 3s when the equipping character triggers a Stellar Glimmer reaction or deals Stellar Glimmer reaction DMG while White Crown's Bequest is active. This extension can occur once every 0.1s, up to 8 times per instance of White Crown's Bequest.Additionally, the equipping character regenerates 10~12 Elemental Energy when they trigger a Stellar Glimmer reaction or deal Stellar Glimmer reaction DMG, up to once every 18s.These effects can be triggered even when the equipping character is off-field."
+	},
 	"SilvershowerHeartstrings": {
 		"key": "SilvershowerHeartstrings",
 		"name": "Silvershower Heartstrings",
@@ -2327,7 +2357,7 @@
 		"weaponType": "Bow",
 		"atk": 510,
 		"stat": "ATK 41.3%",
-		"ability": "Effective only on the following platform:\"PlayStation™Network\"Dealing Cryo DMG to opponents increases this character's Normal and Charged Attack DMG by 10% for 6s. This effect can have a maximum of 2 stacks. Additionally, when Aloy equips Predator, ATK is increased by 66."
+		"ability": "Effective only on the following platform:\"PlayStation®\"Dealing Cryo DMG to opponents increases this character's Normal and Charged Attack DMG by 10% for 6s. This effect can have a maximum of 2 stacks. Additionally, when Aloy equips Predator, ATK is increased by 66."
 	},
 	"PrototypeCrescent": {
 		"key": "PrototypeCrescent",

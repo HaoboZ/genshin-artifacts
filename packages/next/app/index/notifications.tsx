@@ -20,7 +20,9 @@ export default async function Notifications() {
 				const reminders = (await response.json()) as ReminderSchedule[];
 				schedules = Object.fromEntries(reminders.map((reminder) => [reminder.key, reminder]));
 			}
-		} catch {}
+		} catch {
+			// ignored
+		}
 	}
 
 	return <NotificationsDisplay initialSchedules={schedules} authenticated={authenticated} />;

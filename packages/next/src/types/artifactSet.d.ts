@@ -1,4 +1,6 @@
 export type ArtifactSetKey =
+	| 'EpochalAdvent' // Epochal Advent
+	| 'EmpyreanSojourn' // Empyrean Sojourn
 	| 'HeartOfTheFurnace' // Heart of the Furnace
 	| 'ScarletProof' // Scarlet Proof
 	| 'DisenchantmentInDeepShadow' // Disenchantment in Deep Shadow

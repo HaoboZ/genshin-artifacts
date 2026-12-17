@@ -67,12 +67,14 @@ export type WeaponKey =
 	| 'SkywardPride' // Skyward Pride
 	| 'SongOfBrokenPines' // Song of Broken Pines
 	| 'TheUnforged' // The Unforged
+	| 'TorrentsOfSpring' // Torrents of Spring
 	| 'Verdict' // Verdict
 	| 'WolfsGravestone' // Wolf's Gravestone
 	| 'UltimateOverlordsMegaMagicSword' // "Ultimate Overlord's Mega Magic Sword"
 	| 'Akuoumaru' // Akuoumaru
 	| 'BlackcliffSlasher' // Blackcliff Slasher
 	| 'BladeOfAtonement' // Blade of Atonement
+	| 'BlazingLionfang' // Blazing Lionfang
 	| 'EarthShaker' // Earth Shaker
 	| 'FavoniusGreatsword' // Favonius Greatsword
 	| 'FlameForgedInsight' // Flame-Forged Insight
@@ -209,6 +211,7 @@ export type WeaponKey =
 	| 'GoldenFrostboundOath' // Golden Frostbound Oath
 	| 'HuntersPath' // Hunter's Path
 	| 'PolarStar' // Polar Star
+	| 'Silverdawn' // Silverdawn
 	| 'SilvershowerHeartstrings' // Silvershower Heartstrings
 	| 'SkywardHarp' // Skyward Harp
 	| 'TheDaybreakChronicles' // The Daybreak Chronicles

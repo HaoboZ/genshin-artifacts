@@ -59,6 +59,16 @@
 		"talentMaterial": "Freedom",
 		"weeklyMaterial": "DvalinsSigh"
 	},
+	"Anastasya": {
+		"key": "Anastasya",
+		"name": "Anastasya",
+		"rarity": 5,
+		"weaponType": "Bow",
+		"element": "Cryo",
+		"image": "https://static.wikia.nocookie.net/gensin-impact/images/a/ac/Anastasya_Icon.png",
+		"talentMaterial": "Charity",
+		"weeklyMaterial": "EffulgentIllusionsCrown"
+	},
 	"AratakiItto": {
 		"key": "AratakiItto",
 		"name": "Arataki Itto",
@@ -238,6 +248,16 @@
 		"image": "https://static.wikia.nocookie.net/gensin-impact/images/6/6d/Dahlia_Icon.png",
 		"talentMaterial": "Ballad",
 		"weeklyMaterial": "ErodedScaleFeather"
+	},
+	"Danica": {
+		"key": "Danica",
+		"name": "Danica",
+		"rarity": 5,
+		"weaponType": "Claymore",
+		"element": "Electro",
+		"image": "https://static.wikia.nocookie.net/gensin-impact/images/2/2d/Danica_Icon.png",
+		"talentMaterial": "Glory",
+		"weeklyMaterial": "TwistedWitheredBranch"
 	},
 	"Dehya": {
 		"key": "Dehya",
