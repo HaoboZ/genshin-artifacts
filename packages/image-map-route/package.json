@@ -28,7 +28,7 @@
 		"rooks": "9.9.0"
 	},
 	"devDependencies": {
-		"@types/react": "19.3.3"
+		"@types/react": "19.3.4"
 	},
 	"peerDependencies": {
 		"react": ">=18"
