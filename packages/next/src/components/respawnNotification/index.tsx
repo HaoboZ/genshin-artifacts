@@ -2,6 +2,7 @@
 
 import NotificationsActiveOutlinedIcon from '@mui/icons-material/NotificationsActiveOutlined';
 import { Box, Button, Card, CardContent, Grid, Typography } from '@mui/material';
+import dayjs from 'dayjs';
 import { useState } from 'react';
 import OneSignal from 'react-onesignal';
 import { useIntervalWhen } from 'rooks';
@@ -22,7 +23,7 @@ export default function RespawnNotification({
 	storageKey,
 	item,
 	icon,
-	hours,
+	minutes,
 	reminder,
 	authenticated,
 	onReminderChange,
@@ -30,7 +31,7 @@ export default function RespawnNotification({
 	storageKey: string;
 	item: string;
 	icon?: string;
-	hours: number;
+	minutes: number;
 	reminder?: ReminderSchedule;
 	authenticated: boolean;
 	onReminderChange: (reminder: ReminderSchedule) => void | Promise<void>;
@@ -43,11 +44,11 @@ export default function RespawnNotification({
 	const isScheduled = !!reminder && reminder.time > +now;
 	const scheduledDate = isScheduled ? new Date(reminder.time) : undefined;
 
-	const setReminder = async (date: Date) => {
+	const setReminder = async (time: number) => {
 		const data = {
 			title: `${item} Respawned`,
 			icon,
-			time: +date,
+			time,
 		};
 		const schedule = authenticated
 			? await scheduleReminder(storageKey, data)
@@ -97,9 +98,7 @@ export default function RespawnNotification({
 							variant={isScheduled ? 'outlined' : 'contained'}
 							size='small'
 							onClick={async () => {
-								const date = new Date();
-								date.setHours(date.getHours() + hours);
-								await setReminder(date);
+								await setReminder(dayjs().add(minutes, 'minute').valueOf());
 							}}>
 							{isScheduled ? 'Reset' : 'Start'}
 						</AsyncButton>
@@ -111,7 +110,7 @@ export default function RespawnNotification({
 							size='small'
 							onClick={() => {
 								showModal(CustomRespawnModal, {
-									props: { item, hours, onSetReminder: setReminder },
+									props: { item, minutes, onSetReminder: setReminder },
 								});
 							}}>
 							Custom

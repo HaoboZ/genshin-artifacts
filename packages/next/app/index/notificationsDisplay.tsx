@@ -13,25 +13,25 @@ const timers = [
 		storageKey: 'artifact-respawn',
 		item: 'Artifacts Farming',
 		icon: '/icons/essence.png',
-		hours: 24,
+		minutes: 24 * 60 + 2,
 	},
 	{
 		storageKey: 'specialties-respawn',
 		item: 'Specialties Farming',
 		icon: '/icons/materials.png',
-		hours: 48,
+		minutes: 48 * 60 + 2,
 	},
 	{
 		storageKey: 'crystals-respawn',
 		item: 'Crystals Farming',
 		icon: '/icons/crystal.png',
-		hours: 72,
+		minutes: 72 * 60 + 2,
 	},
 	{
 		storageKey: 'parametric-transformer',
 		item: 'Parametric Transformer',
 		icon: '/icons/materials.png',
-		hours: 166,
+		minutes: 166 * 60 + 2,
 	},
 ];
 

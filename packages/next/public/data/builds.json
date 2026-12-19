@@ -1,5 +1,5 @@
 {
-	"@lastUpdated": "2026-12-16",
+	"@lastUpdated": "2026-12-19",
 	"Aino": {
 		"key": "Aino",
 		"role": "Reaction Support",
@@ -24,17 +24,12 @@
 		"weapon": [
 			"PeakPatrolSong",
 			"UrakuMisugiri",
+			"CinnabarSpindle",
 			"LightbearingMoonshard",
-			[
-				"FluteOfEzpitzal",
-				"HarbingerOfDawn",
-				"LightOfFoliarIncision",
-				"CinnabarSpindle",
-				"PrimordialJadeCutter"
-			]
+			["FluteOfEzpitzal", "HarbingerOfDawn", "LightOfFoliarIncision", "PrimordialJadeCutter"]
 		],
 		"artifact": [
-			["HuskOfOpulentDreams", "GoldenTroupe"],
+			["HuskOfOpulentDreams", "GoldenTroupe", "CelestialGift"],
 			"ArchaicPetra",
 			"TenacityOfTheMillelith"
 		],
@@ -832,7 +827,8 @@
 			["FruitfulHook", "WolfsGravestone", "Rainslasher"],
 			"FangOfTheMountainKing",
 			["BladeOfAtonement", "TheUnforged"],
-			["TidalShadow", "UltimateOverlordsMegaMagicSword", "SkywardPride"]
+			"TidalShadow",
+			["UltimateOverlordsMegaMagicSword", "SkywardPride"]
 		],
 		"artifact": [
 			"CrimsonWitchOfFlames",

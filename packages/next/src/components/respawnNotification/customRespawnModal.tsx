@@ -6,6 +6,7 @@ import {
 	TextField,
 	Typography,
 } from '@mui/material';
+import dayjs from 'dayjs';
 import { useState } from 'react';
 
 import AsyncButton from '@/components/loaders/asyncButton';
@@ -19,19 +20,18 @@ function toLocalInput(date: Date) {
 
 export default function CustomRespawnModal({
 	item,
-	hours,
+	minutes,
 	onSetReminder,
 }: {
 	item: string;
-	hours: number;
-	onSetReminder: (date: Date) => Promise<void>;
+	minutes: number;
+	onSetReminder: (time: number) => Promise<void>;
 }) {
 	const { closeModal } = useModalControls();
 
 	const [now] = useState(() => new Date());
 	const [customTime, setCustomTime] = useState(() => {
-		const date = new Date();
-		date.setHours(date.getHours() + hours);
+		const date = dayjs().add(minutes, 'minute').toDate();
 		return toLocalInput(date);
 	});
 
@@ -56,7 +56,7 @@ export default function CustomRespawnModal({
 					variant='contained'
 					disabled={!customTime || new Date(customTime).getTime() <= Date.now()}
 					onClick={async () => {
-						await onSetReminder(new Date(customTime));
+						await onSetReminder(dayjs(customTime).valueOf());
 						closeModal();
 					}}>
 					Set reminder
