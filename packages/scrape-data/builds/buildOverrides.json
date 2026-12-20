@@ -35,13 +35,22 @@
 			}
 		}
 	},
-	"Candace": { "Buff Support": { "group": 2 } },
+	"Candace": { "Buff Support": { "group": 0 } },
 	"Charlotte": { "Heal Support": { "group": 0 } },
 	"Chasca": { "DPS": { "group": 0 } },
 	"Chevreuse": { "Buff Support": { "group": 1 } },
 	"Chiori": { "Off-Field DPS": { "group": 1 } },
 	"Chongyun": { "Burst Nuke": { "group": 2 } },
-	"Citlali": { "Buff Support": { "group": 0 } },
+	"Citlali": {
+		"Buff Support": {
+			"group": 0,
+			"mainStat": {
+				"sands": ["enerRech_", "eleMas"],
+				"goblet": "eleMas",
+				"circlet": ["eleMas", "critRate_"]
+			}
+		}
+	},
 	"Clorinde": { "Electro DPS (Dendro Teams)": { "group": 1 }, "Electro DPS": { "omit": true } },
 	"Collei": { "Reaction Support": { "group": 0 } },
 	"Columbina": {
@@ -86,7 +95,7 @@
 	},
 	"Gorou": { "Buff Support": { "group": 0 } },
 	"HuTao": { "DPS": { "group": 1 } },
-	"Iansan": { "Buff Support": { "group": 0 } },
+	"Iansan": { "Buff Support": { "group": 2 } },
 	"Ifa": { "Anemo DPS": { "group": 0 } },
 	"Illuga": { "Buff Support": { "group": 2 } },
 	"Ineffa": { "Off-field DPS & Buff & Shield Support": { "group": 0 } },
@@ -277,7 +286,7 @@
 			"subStat": ["critRD_", "enerRech_", "atk_"]
 		}
 	},
-	"Xilonen": { "Buff & Reaction Support": { "group": 0 } },
+	"Xilonen": { "Buff & Reaction Support": { "group": 2 } },
 	"Xingqiu": {
 		"High Energy Requirement (Off-Field DPS)": { "omit": true },
 		"Low Energy Requirement (Off-Field DPS)": { "group": 0 }

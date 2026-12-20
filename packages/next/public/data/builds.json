@@ -1,5 +1,5 @@
 {
-	"@lastUpdated": "2026-12-19",
+	"@lastUpdated": "2026-12-20",
 	"Aino": {
 		"key": "Aino",
 		"role": "Reaction Support",
@@ -264,7 +264,7 @@
 			"circlet": ["hp_", "critRD_"]
 		},
 		"subStat": ["enerRech_", "critRate_", "hp_", "hp"],
-		"group": 2
+		"group": 0
 	},
 	"Charlotte": {
 		"key": "Charlotte",
@@ -382,11 +382,18 @@
 		],
 		"artifact": ["ScrollOfTheHeroOfCinderCity", "TenacityOfTheMillelith", "Instructor"],
 		"mainStat": {
-			"sands": ["eleMas", "enerRech_"],
+			"sands": ["enerRech_", "eleMas"],
 			"goblet": "eleMas",
 			"circlet": ["eleMas", "critRate_"]
 		},
 		"subStat": ["enerRech_", "eleMas", "critRate_"],
+		"overridden": {
+			"mainStat": {
+				"sands": ["eleMas", "enerRech_"],
+				"goblet": "eleMas",
+				"circlet": ["eleMas", "critRate_"]
+			}
+		},
 		"group": 0
 	},
 	"Clorinde": {
@@ -924,7 +931,7 @@
 			"circlet": ["atk_", "critRate_"]
 		},
 		"subStat": ["enerRech_", "atk_", "critRate_"],
-		"group": 0
+		"group": 2
 	},
 	"Ifa": {
 		"key": "Ifa",
@@ -2016,7 +2023,7 @@
 			"AThousandBlazingSuns",
 			"BladeOfAtonement",
 			"Verdict",
-			"WolfsGravestone",
+			["TorrentsOfSpring", "WolfsGravestone"],
 			["BeaconOfTheReedSea", "RedhornStonethresher", "TheUnforged"],
 			[
 				"GestOfTheMightyWolf",
@@ -2621,7 +2628,7 @@
 			"circlet": ["def_", "heal_", "critRate_"]
 		},
 		"subStat": ["enerRech_", "def_", "def", "critRate_"],
-		"group": 0
+		"group": 2
 	},
 	"Xingqiu": {
 		"key": "Xingqiu",
@@ -2768,7 +2775,7 @@
 			"TheFirstGreatMagic",
 			["HuntersPath", "SkywardHarp"],
 			"Slingshot",
-			["PolarStar", "GoldenFrostboundOath"],
+			["PolarStar", "GoldenFrostboundOath", "Silverdawn"],
 			["JadeVista", "AstralVulturesCrimsonPlumage"],
 			["Hamayumi", "AmosBow"],
 			"Rust"
