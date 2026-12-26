@@ -7,7 +7,7 @@ import TalentsWeekly from './talentsWeekly';
 
 export default function Talents() {
 	return (
-		<Container>
+		<Container sx={{ pb: 2 }}>
 			<PageTitle>Talents</PageTitle>
 			<TalentBooks />
 			<TalentsWeekly />

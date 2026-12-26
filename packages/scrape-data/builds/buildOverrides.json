@@ -28,11 +28,7 @@
 	"Bennett": {
 		"Support": {
 			"group": 1,
-			"mainStat": {
-				"sands": ["enerRech_", "atk_", "hp_"],
-				"goblet": ["hp_", "pyro_dmg_"],
-				"circlet": ["heal_", "hp_", "critRD_"]
-			}
+			"mainStat": { "goblet": ["hp_", "pyro_dmg_"], "circlet": ["heal_", "hp_", "critRD_"] }
 		}
 	},
 	"Candace": { "Buff Support": { "group": 0 } },
@@ -41,16 +37,7 @@
 	"Chevreuse": { "Buff Support": { "group": 1 } },
 	"Chiori": { "Off-Field DPS": { "group": 1 } },
 	"Chongyun": { "Burst Nuke": { "group": 2 } },
-	"Citlali": {
-		"Buff Support": {
-			"group": 0,
-			"mainStat": {
-				"sands": ["enerRech_", "eleMas"],
-				"goblet": "eleMas",
-				"circlet": ["eleMas", "critRate_"]
-			}
-		}
-	},
+	"Citlali": { "Buff Support": { "group": 0, "mainStat": { "sands": ["enerRech_", "eleMas"] } } },
 	"Clorinde": { "Electro DPS (Dendro Teams)": { "group": 1 }, "Electro DPS": { "omit": true } },
 	"Collei": { "Reaction Support": { "group": 0 } },
 	"Columbina": {

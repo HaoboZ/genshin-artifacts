@@ -30,7 +30,7 @@ export default function InternalScan() {
 	}, [currentIndex, canvases]);
 
 	return (
-		<Container>
+		<Container sx={{ pb: 2 }}>
 			<PageTitle>Scan Test</PageTitle>
 			<PageSection>
 				<Stack spacing={1}>

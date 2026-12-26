@@ -20,6 +20,8 @@ export default function RouteDataForm({
 	initialValues?: Partial<RouteData>;
 	onSubmit?: SubmitHandler<RouteData>;
 }) {
+	const { enqueueSnackbar } = useSnackbar();
+
 	const defaultValues = useMemo<RouteDataFormValues>(
 		() => ({
 			name: initialValues?.name ?? '',
@@ -27,7 +29,6 @@ export default function RouteDataForm({
 		}),
 		[initialValues],
 	);
-	const { enqueueSnackbar } = useSnackbar();
 	const { register, handleSubmit, formState } = useForm<RouteDataFormValues>({ defaultValues });
 
 	return (

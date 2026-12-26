@@ -111,7 +111,7 @@ export default function MapList({ items }: { items: MapData[] }) {
 	}, []);
 
 	return (
-		<Container>
+		<Container sx={{ pb: 2 }}>
 			<Stack
 				direction='row'
 				spacing={1}

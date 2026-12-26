@@ -22,7 +22,7 @@ export default function Characters() {
 	const [owned, setOwned] = useState(false);
 
 	return (
-		<Container>
+		<Container sx={{ pb: 2 }}>
 			<PageTitle>Characters</PageTitle>
 			<Stack direction='row' spacing={2}>
 				<ElementFilter element={element} setElement={setElement} />

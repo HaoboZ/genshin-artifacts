@@ -63,7 +63,7 @@ function applyGroupEntry(
 	}
 	if (entry?.mainStat) {
 		scraped.overridden.mainStat = scraped.mainStat;
-		scraped.mainStat = entry.mainStat;
+		scraped.mainStat = { ...scraped.mainStat, ...entry.mainStat };
 	}
 	if (entry?.subStat) {
 		scraped.overridden.subStat = scraped.subStat;

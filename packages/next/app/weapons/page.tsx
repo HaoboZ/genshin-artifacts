@@ -30,7 +30,7 @@ export default function Weapons() {
 	const weapons = useWeapons({ type, rarity: +rarity, search });
 
 	return (
-		<Container>
+		<Container sx={{ pb: 2 }}>
 			<PageTitle>Weapons</PageTitle>
 			<Stack direction='row' spacing={2}>
 				<WeaponTypeFilter weaponType={type} setWeaponType={setType} />

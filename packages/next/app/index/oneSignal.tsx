@@ -19,6 +19,7 @@ export default function OneSignalUserSync() {
 	useEffect(
 		() =>
 			onAuthStateChanged(auth, (user) => {
+				if (process.env.NODE_ENV !== 'production') return;
 				window.OneSignalDeferred = window.OneSignalDeferred || [];
 				window.OneSignalDeferred.push(async (OneSignal) => {
 					try {

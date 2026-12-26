@@ -25,10 +25,10 @@
 	},
 	"dependencies": {
 		"remeda": "2.62.4",
-		"rooks": "9.9.0"
+		"rooks": "9.9.3"
 	},
 	"devDependencies": {
-		"@types/react": "19.3.3"
+		"@types/react": "19.3.4"
 	},
 	"peerDependencies": {
 		"react": ">=18"

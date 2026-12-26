@@ -1,4 +1,7 @@
-export type BuildEntry = Partial<ScrapedBuild> & { omit?: true };
+export type BuildEntry = Omit<Partial<ScrapedBuild>, 'mainStat'> & {
+	mainStat?: Partial<ScrapedBuild['mainStat']>;
+	omit?: true;
+};
 
 export type WeaponGroup = string | string[];
 export type ArtifactGroup = string | string[];

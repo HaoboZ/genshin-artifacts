@@ -32,7 +32,7 @@ export default function Character({ characterData }: { characterData: DCharacter
 	);
 
 	return (
-		<Container>
+		<Container sx={{ pb: 2 }}>
 			<PageTitle>
 				<Stack direction='row' spacing={1} sx={{ alignItems: 'center' }}>
 					<PageLink

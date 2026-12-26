@@ -10,7 +10,7 @@ export default async function SettingsPage() {
 	const account = await getInitialAccount();
 
 	return (
-		<Container>
+		<Container sx={{ pb: 2 }}>
 			<PageTitle>Settings</PageTitle>
 			<Stack spacing={2}>
 				<AccountSignIn initialAccount={account} />

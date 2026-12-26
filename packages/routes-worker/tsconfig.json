@@ -3,6 +3,6 @@
 	"compilerOptions": {
 		"moduleResolution": "bundler"
 	},
-	"include": ["**/*.*ts"],
+	"include": ["**/*.*ts", ".cloudflare/types"],
 	"exclude": ["node_modules", ".wrangler"]
 }

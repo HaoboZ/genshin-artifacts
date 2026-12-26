@@ -15,8 +15,22 @@ export async function cacheableJson(load: () => Promise<unknown>) {
 	return response;
 }
 
-export async function invalidateResourceCache(ctx: ExecutionContext, resource: 'routes' | 'maps') {
-	const pathPrefixes = resource === 'maps' ? ['/maps', '/routes'] : ['/routes'];
+export async function invalidateResourceCache(
+	ctx: ExecutionContext,
+	resource: 'routes' | 'maps' | 'speed',
+) {
+	let pathPrefixes: string[];
+	switch (resource) {
+		case 'maps':
+			pathPrefixes = ['/maps', '/routes'];
+			break;
+		case 'speed':
+			pathPrefixes = ['/speed'];
+			break;
+		case 'routes':
+			pathPrefixes = ['/routes'];
+			break;
+	}
 	return purgeWorkerCache(ctx, pathPrefixes);
 }
 

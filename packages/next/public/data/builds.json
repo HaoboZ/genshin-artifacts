@@ -1,5 +1,5 @@
 {
-	"@lastUpdated": "2026-12-20",
+	"@lastUpdated": "2026-12-22",
 	"Aino": {
 		"key": "Aino",
 		"role": "Reaction Support",
@@ -192,9 +192,9 @@
 		"role": "High Energy Requirement (Off-Field DPS)",
 		"weapon": [
 			"AThousandBlazingSuns",
-			["ATeaspoonOfTranscendence", "BeaconOfTheReedSea"],
+			["TorrentsOfSpring", "ATeaspoonOfTranscendence", "BeaconOfTheReedSea"],
 			["Verdict", "GestOfTheMightyWolf", "WolfsGravestone", "UltimateOverlordsMegaMagicSword"],
-			["TheUnforged", "TidalShadow"],
+			["TheUnforged", "BlazingLionfang", "TidalShadow"],
 			"SkywardPride",
 			["KatsuragikiriNagamasa", "RedhornStonethresher", "FangOfTheMountainKing", "SerpentSpine"],
 			["FavoniusGreatsword", "BladeOfAtonement"],
@@ -775,7 +775,7 @@
 			["ATeaspoonOfTranscendence", "BeaconOfTheReedSea"],
 			"Verdict",
 			["SongOfBrokenPines", "RedhornStonethresher"],
-			["SkywardPride", "WolfsGravestone", "TheUnforged"],
+			["TorrentsOfSpring", "SkywardPride", "WolfsGravestone", "TheUnforged"],
 			["SerpentSpine", "TidalShadow"],
 			[
 				"MailedFlower",
@@ -785,7 +785,7 @@
 				"LithicBlade",
 				"BladeOfAtonement"
 			],
-			"UltimateOverlordsMegaMagicSword",
+			["UltimateOverlordsMegaMagicSword", "BlazingLionfang"],
 			["TalkingStick", "BlackcliffSlasher"]
 		],
 		"artifact": [
@@ -1659,11 +1659,16 @@
 			["ATeaspoonOfTranscendence", "AThousandBlazingSuns", "BeaconOfTheReedSea"],
 			"RedhornStonethresher",
 			"SerpentSpine",
-			["WolfsGravestone", "TheUnforged", "FangOfTheMountainKing"],
+			["WolfsGravestone", "TorrentsOfSpring", "TheUnforged", "FangOfTheMountainKing"],
 			"TidalShadow",
 			["SongOfBrokenPines", "ForgedByTheGoldenMelody"],
 			"SkywardPride",
-			["UltimateOverlordsMegaMagicSword", "TalkingStick", "BlackcliffSlasher"],
+			[
+				"UltimateOverlordsMegaMagicSword",
+				"BlazingLionfang",
+				"TalkingStick",
+				"BlackcliffSlasher"
+			],
 			"EarthShaker",
 			"PrototypeArchaic"
 		],
@@ -1793,9 +1798,7 @@
 			"GestOfTheMightyWolf",
 			"SerpentSpine",
 			["BeaconOfTheReedSea", "AThousandBlazingSuns", "ATeaspoonOfTranscendence", "Whiteblind"],
-			"Verdict",
-			["SkywardPride", "ForgedByTheGoldenMelody"],
-			"BlackcliffSlasher",
+			"SkywardPride",
 			"FavoniusGreatsword"
 		],
 		"artifact": [

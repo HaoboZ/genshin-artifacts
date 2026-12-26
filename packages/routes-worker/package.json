@@ -2,12 +2,14 @@
 	"name": "@genshin-artifacts/routes-worker",
 	"private": true,
 	"scripts": {
-		"deploy": "wrangler deploy",
-		"dev": "wrangler dev",
-		"start": "wrangler dev",
-		"cf-typegen": "wrangler types",
+		"deploy": "cf deploy",
+		"dev": "cf dev",
+		"start": "cf dev",
+		"migrations": "cf d1 migrations apply 933114a2-624d-43ff-88b9-20af728326b5",
+		"typegen": "cf workers types",
 		"backup:pull": "node scripts/backup-sync.ts pull",
-		"backup:push": "node scripts/backup-sync.ts push"
+		"backup:push": "node scripts/backup-sync.ts push",
+		"build": "cf build"
 	},
 	"dependencies": {
 		"jose": "6.3.1",
@@ -15,6 +17,7 @@
 	},
 	"devDependencies": {
 		"@cloudflare/vitest-pool-workers": "0.23.0",
-		"wrangler": "4.173.1"
+		"cf": "1.4.0",
+		"wrangler": "4.177.0"
 	}
 }

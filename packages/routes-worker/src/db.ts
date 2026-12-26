@@ -2,8 +2,10 @@ import {
 	type BackgroundType,
 	type MapData,
 	type MapType,
+	type PaginatedSpeedResponse,
 	type Point,
 	type RouteData,
+	type SpeedData,
 	type Text,
 } from './types';
 import { error } from './utils';
@@ -293,4 +295,154 @@ function parseJson<T>(value: string, fallback: T) {
 	} catch {
 		return fallback;
 	}
+}
+
+type SpeedRow = {
+	id: string;
+	characters: string;
+	name: string | null;
+	owner: string | null;
+	distance: number | null;
+	velocity: number | null;
+	max_velocity: number | null;
+	offset: number | null;
+	notes: string | null;
+	video: string | null;
+};
+
+const SPEED_SORT_COLUMNS: Record<string, string> = {
+	characters: 'characters',
+	name: 'name',
+	owner: 'owner',
+	distance: 'distance',
+	velocity: 'velocity',
+	max_velocity: 'max_velocity',
+	notes: 'notes',
+	updated_at: 'updated_at',
+};
+
+export async function getSpeedListFromDb(
+	env: Env,
+	{
+		search = '',
+		singleCharacter = false,
+		page = 0,
+		pageSize = 25,
+		sortBy = 'velocity',
+		sortDir = 'desc',
+	}: {
+		search?: string;
+		singleCharacter?: boolean;
+		page?: number;
+		pageSize?: number;
+		sortBy?: string;
+		sortDir?: 'asc' | 'desc';
+	} = {},
+): Promise<PaginatedSpeedResponse> {
+	const safePage = Number.isInteger(page) && page >= 0 ? page : 0;
+	const safePageSize = Number.isInteger(pageSize) ? Math.min(Math.max(pageSize, 1), 100) : 25;
+	const orderColumn = SPEED_SORT_COLUMNS[sortBy] ?? 'velocity';
+	const orderDir = sortDir === 'desc' ? 'DESC' : 'ASC';
+	const query = search.trim().toLowerCase();
+
+	const conditions: string[] = [];
+	const whereParams: string[] = [];
+	if (query) {
+		conditions.push(
+			`(LOWER(name) LIKE ? OR LOWER(COALESCE(notes, '')) LIKE ? OR LOWER(COALESCE(characters, '')) LIKE ? OR LOWER(COALESCE(owner, '')) LIKE ?)`,
+		);
+		const likeParam = `%${query}%`;
+		whereParams.push(likeParam, likeParam, likeParam, likeParam);
+	}
+	if (singleCharacter) {
+		conditions.push(`json_array_length(COALESCE(characters, '[]')) = 1`);
+	}
+	const whereClause = conditions.length ? `WHERE ${conditions.join(' AND ')}` : '';
+
+	const countRow = await env.DB.prepare(`SELECT COUNT(*) AS total FROM speed ${whereClause}`)
+		.bind(...whereParams)
+		.first<{ total: number }>();
+	const total = countRow?.total ?? 0;
+
+	const rows = await env.DB.prepare(
+		`SELECT id, characters, name, owner, distance, velocity, max_velocity, "offset", notes, video
+		 FROM speed
+		 ${whereClause}
+		 ORDER BY ${orderColumn} ${orderDir}${orderColumn === 'name' ? '' : ', name ASC'}, id ASC
+		 LIMIT ? OFFSET ?`,
+	)
+		.bind(...whereParams, safePageSize, safePage * safePageSize)
+		.all<SpeedRow>();
+
+	return {
+		items: rows.results.map(speedRowToSpeedData),
+		total,
+		page: safePage,
+		pageSize: safePageSize,
+	};
+}
+
+export async function getSpeedFromDb(env: Env, id: string): Promise<SpeedData> {
+	const row = await env.DB.prepare(
+		`SELECT id, characters, name, owner, distance, velocity, max_velocity, "offset", notes, video
+		 FROM speed WHERE id = ?`,
+	)
+		.bind(id)
+		.first<SpeedRow>();
+	if (!row) throw error('Speed entry not found', 404);
+	return speedRowToSpeedData(row);
+}
+
+export async function saveSpeedToDb(env: Env, speedData: SpeedData) {
+	await env.DB.prepare(
+		`INSERT INTO speed (
+			id, characters, name, owner, distance, velocity, max_velocity, "offset", notes, video, updated_at
+		)
+		VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, CURRENT_TIMESTAMP)
+		ON CONFLICT(id) DO UPDATE SET
+			characters = excluded.characters,
+			name = excluded.name,
+			owner = excluded.owner,
+			distance = excluded.distance,
+			velocity = excluded.velocity,
+			max_velocity = excluded.max_velocity,
+			"offset" = excluded."offset",
+			notes = excluded.notes,
+			video = excluded.video,
+			updated_at = CURRENT_TIMESTAMP`,
+	)
+		.bind(
+			speedData.id,
+			JSON.stringify(speedData.characters ?? []),
+			speedData.name ?? null,
+			speedData.owner ?? null,
+			speedData.distance ?? null,
+			speedData.velocity ?? null,
+			speedData.maxVelocity ?? null,
+			speedData.offset ?? 0,
+			speedData.notes ?? null,
+			speedData.video ?? null,
+		)
+		.run();
+}
+
+export async function deleteSpeedFromDb(env: Env, id: string) {
+	const result = await env.DB.prepare('DELETE FROM speed WHERE id = ?').bind(id).run();
+	if (!result.meta.changes) throw error('Speed entry not found', 404);
+}
+
+function speedRowToSpeedData(row: SpeedRow): SpeedData {
+	const characters = parseJson<unknown>(row.characters, []);
+	return {
+		id: row.id,
+		characters: Array.isArray(characters) ? characters.map(String) : [],
+		name: row.name ?? undefined,
+		owner: row.owner ?? undefined,
+		distance: row.distance ?? undefined,
+		velocity: row.velocity ?? undefined,
+		maxVelocity: row.max_velocity ?? undefined,
+		offset: row.offset ?? 0,
+		notes: row.notes ?? undefined,
+		video: row.video ?? undefined,
+	};
 }

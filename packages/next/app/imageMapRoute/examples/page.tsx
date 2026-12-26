@@ -34,7 +34,7 @@ const examples = [
 
 export default function ImageMapRouteExamples() {
 	return (
-		<Container>
+		<Container sx={{ pb: 2 }}>
 			<PageTitle>Examples</PageTitle>
 			<PageSection>
 				<Grid container spacing={2}>

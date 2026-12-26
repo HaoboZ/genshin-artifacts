@@ -57,7 +57,7 @@ const sideMenuItems = [
 
 export default function ImageMapRouteHome() {
 	return (
-		<Container>
+		<Container sx={{ pb: 2 }}>
 			<PageTitle>Image Map Route</PageTitle>
 			<PageSection>
 				<PageSidebar sideMenuItems={sideMenuItems}>

@@ -37,6 +37,8 @@ export default function MapDataForm({
 	initialValues?: Partial<MapData>;
 	onSubmit?: SubmitHandler<MapData>;
 }) {
+	const { enqueueSnackbar } = useSnackbar();
+
 	const defaultValues = useMemo<MapDataFormValues>(
 		() => ({
 			name: initialValues?.name ?? '',
@@ -53,10 +55,10 @@ export default function MapDataForm({
 		[initialValues],
 	);
 	const methods = useForm<MapDataFormValues>({ defaultValues });
-	const [createdMapId, setCreatedMapId] = useState('');
-	const { enqueueSnackbar } = useSnackbar();
 	const { control, setValue, handleSubmit, formState } = methods;
 	const [file, x, y] = useWatch({ name: ['file', 'x', 'y'], control });
+
+	const [createdMapId, setCreatedMapId] = useState('');
 
 	const preview = useMemo(() => (file ? URL.createObjectURL(file) : ''), [file]);
 

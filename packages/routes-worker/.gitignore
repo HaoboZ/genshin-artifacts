@@ -4,6 +4,8 @@
 !.dev.vars.example
 .env*
 !.env.example
-.wrangler/
 
 backups
+
+.cloudflare/
+node_modules/

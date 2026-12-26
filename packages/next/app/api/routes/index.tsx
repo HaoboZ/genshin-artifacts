@@ -107,7 +107,7 @@ export default function RouteList({ items }: { items: RouteData[] }) {
 	const sortModel: GridSortModel = [{ field: sortKey, sort: direction }];
 
 	return (
-		<Container>
+		<Container sx={{ pb: 2 }}>
 			<Stack
 				direction='row'
 				spacing={1}

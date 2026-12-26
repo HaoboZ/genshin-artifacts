@@ -13,7 +13,7 @@ export default function Map({ mapData }: { mapData: MapData }) {
 	const [points, setPoints] = useState<Point[]>(mapData.points);
 
 	return (
-		<Container>
+		<Container sx={{ pb: 2 }}>
 			<Grid container spacing={1}>
 				<Grid size={12}>
 					<MapControls mapData={mapData} text={text} points={points} />

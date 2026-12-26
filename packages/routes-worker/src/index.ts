@@ -4,6 +4,7 @@ import { handleCacheClear } from './handlers/cache';
 import { handleMapsEndpoint } from './handlers/maps';
 import { handleNotificationsEndpoint } from './handlers/notifications';
 import { handleRoutesEndpoint } from './handlers/routes';
+import { handleSpeedEndpoint } from './handlers/speed';
 import { error } from './utils';
 
 export default {
@@ -41,6 +42,8 @@ export default {
 				response = await handleRoutesEndpoint(request, env, pathname, ctx, user);
 			} else if (pathname === '/maps' || /^\/maps\/[^/]+$/.test(pathname)) {
 				response = await handleMapsEndpoint(request, env, pathname, ctx, user);
+			} else if (pathname === '/speed' || /^\/speed\/[^/]+$/.test(pathname)) {
+				response = await handleSpeedEndpoint(request, env, pathname, ctx, user);
 			} else if (pathname.startsWith('/assets/') || pathname.startsWith('/images/')) {
 				response = await handleAssetRequest(request, env, pathname);
 			} else {

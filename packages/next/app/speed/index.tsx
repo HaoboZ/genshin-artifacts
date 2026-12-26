@@ -1,0 +1,220 @@
+'use client';
+
+import { Add as AddIcon } from '@mui/icons-material';
+import {
+	Button,
+	Chip,
+	Container,
+	FormControlLabel,
+	Paper,
+	Stack,
+	Switch,
+	TextField,
+} from '@mui/material';
+import {
+	DataGrid,
+	type GridColDef,
+	type GridPaginationModel,
+	type GridSortModel,
+} from '@mui/x-data-grid';
+import { useRouter } from 'next/navigation';
+import { useEffect, useState } from 'react';
+
+import { charactersInfo } from '@/app/api/characters';
+import { useModal } from '@/providers/modal';
+import dynamicModal from '@/providers/modal/dynamicModal';
+
+import { type PaginatedSpeedResponse, type SpeedSortKey } from './types';
+
+const AddSpeedDataModal = dynamicModal(() => import('./addSpeedDataModal'));
+
+export default function SpeedList({
+	data,
+	search: initialSearch,
+	singleCharacter,
+	sortBy,
+	sortDir,
+}: {
+	data: PaginatedSpeedResponse;
+	search: string;
+	singleCharacter: boolean;
+	sortBy: SpeedSortKey;
+	sortDir: 'asc' | 'desc';
+}) {
+	const router = useRouter();
+	const { showModal } = useModal();
+
+	const [searchInput, setSearchInput] = useState(initialSearch);
+	const [selectedIds, setSelectedIds] = useState<string[]>([]);
+
+	useEffect(() => {
+		setSearchInput(initialSearch);
+	}, [initialSearch]);
+
+	const updateQuery = (next: {
+		search?: string;
+		singleCharacter?: boolean;
+		page?: number;
+		pageSize?: number;
+		sortBy?: SpeedSortKey;
+		sortDir?: 'asc' | 'desc';
+	}) => {
+		const params = new URLSearchParams();
+		const q = next.search ?? initialSearch;
+		const sc = next.singleCharacter ?? singleCharacter;
+		const p = next.page ?? data.page;
+		const ps = next.pageSize ?? data.pageSize;
+		const sb = next.sortBy ?? sortBy;
+		const sd = next.sortDir ?? sortDir;
+
+		if (q.trim()) params.set('search', q.trim());
+		if (sc) params.set('single_character', 'true');
+		if (p > 0) params.set('page', String(p));
+		if (ps !== 25) params.set('page_size', String(ps));
+		if (sb !== 'velocity') params.set('sort_by', sb);
+		if (sd !== 'desc') params.set('sort_dir', sd);
+
+		const qs = params.toString();
+		router.replace(qs ? `/speed?${qs}` : '/speed');
+	};
+
+	useEffect(() => {
+		const trimmed = searchInput.trim();
+		if (trimmed === initialSearch.trim()) return;
+		const timer = setTimeout(() => {
+			updateQuery({ search: trimmed, page: 0 });
+		}, 300);
+		return () => clearTimeout(timer);
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [searchInput]);
+
+	const handleSortModelChange = (model: GridSortModel) => {
+		if (!model.length || !model[0].sort) {
+			updateQuery({ sortBy: 'velocity', sortDir: 'desc', page: 0 });
+			return;
+		}
+		updateQuery({
+			sortBy: model[0].field as SpeedSortKey,
+			sortDir: model[0].sort,
+			page: 0,
+		});
+	};
+
+	const handlePaginationModelChange = (model: GridPaginationModel) => {
+		updateQuery({ page: model.page, pageSize: model.pageSize });
+	};
+
+	const columns: GridColDef<PaginatedSpeedResponse['items'][number]>[] = [
+		{
+			field: 'characters',
+			headerName: 'Characters',
+			flex: 2,
+			minWidth: 200,
+			sortable: true,
+			renderCell: ({ row }) => (
+				<Stack
+					direction='row'
+					spacing={0.5}
+					sx={{ alignItems: 'center', height: '100%', overflow: 'hidden' }}>
+					{row.characters?.map((key) => (
+						<Chip
+							key={key}
+							size='small'
+							label={charactersInfo[key as keyof typeof charactersInfo]?.name ?? key}
+						/>
+					))}
+				</Stack>
+			),
+		},
+		{ field: 'name', headerName: 'Name', flex: 1.5, minWidth: 160, sortable: true },
+		{
+			field: 'distance',
+			headerName: 'Dist (m)',
+			width: 90,
+			type: 'number',
+			sortable: true,
+		},
+		{
+			field: 'velocity',
+			headerName: 'Vel (m/s)',
+			width: 120,
+			type: 'number',
+			sortable: true,
+		},
+		{
+			field: 'max_velocity',
+			headerName: 'Max V (m/s)',
+			width: 110,
+			type: 'number',
+			sortable: true,
+			valueGetter: (_, row) => row.maxVelocity,
+		},
+		{ field: 'notes', headerName: 'Notes', flex: 1.5, minWidth: 160, sortable: true },
+	];
+
+	return (
+		<Container sx={{ pb: 2 }}>
+			<Stack
+				direction='row'
+				spacing={1}
+				component={Paper}
+				sx={{ p: 1, mb: 1, alignItems: 'center' }}>
+				<Button
+					variant='contained'
+					startIcon={<AddIcon />}
+					onClick={() => showModal(AddSpeedDataModal)}>
+					Add Speed
+				</Button>
+				<TextField
+					fullWidth={false}
+					size='small'
+					label='Search'
+					placeholder='Name, Characters, Notes, Owner'
+					value={searchInput}
+					onChange={(e) => setSearchInput(e.target.value)}
+					sx={{ minWidth: 300 }}
+				/>
+				<FormControlLabel
+					control={
+						<Switch
+							size='small'
+							checked={singleCharacter}
+							onChange={(e) => updateQuery({ singleCharacter: e.target.checked, page: 0 })}
+						/>
+					}
+					label='Single Character Only'
+				/>
+				<Button
+					variant='outlined'
+					disabled={selectedIds.length < 2}
+					onClick={() => router.push(`/speed/${selectedIds.join('/')}`)}>
+					Compare
+				</Button>
+			</Stack>
+			<DataGrid
+				rows={data.items}
+				rowCount={data.total}
+				columns={columns}
+				density='compact'
+				checkboxSelection
+				disableRowSelectionExcludeModel
+				disableRowSelectionOnClick
+				keepNonExistentRowsSelected
+				isRowSelectable={({ id }) => selectedIds.includes(String(id)) || selectedIds.length < 4}
+				rowSelectionModel={{ type: 'include', ids: new Set(selectedIds) }}
+				onRowSelectionModelChange={(model) => {
+					setSelectedIds(Array.from(model.ids).slice(0, 4).map(String));
+				}}
+				paginationMode='server'
+				sortingMode='server'
+				pageSizeOptions={[10, 25, 50, 100]}
+				paginationModel={{ page: data.page, pageSize: data.pageSize }}
+				onPaginationModelChange={handlePaginationModelChange}
+				sortModel={[{ field: sortBy, sort: sortDir }]}
+				onSortModelChange={handleSortModelChange}
+				onRowClick={({ row }) => router.push(`/speed/${row.id}`)}
+				sx={{ 'border': 0, '.MuiDataGrid-row:hover': { cursor: 'pointer' } }}
+			/>
+		</Container>
+	);
+}

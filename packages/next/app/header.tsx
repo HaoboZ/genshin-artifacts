@@ -10,6 +10,7 @@ const navigationItems = [
 	{ label: 'Talents', href: '/talents' },
 	{ label: 'Artifacts', href: '/artifacts' },
 	{ label: 'Weapons', href: '/weapons' },
+	{ label: 'Speed', href: '/speed' },
 	{ label: 'Settings', href: '/settings' },
 ];
 

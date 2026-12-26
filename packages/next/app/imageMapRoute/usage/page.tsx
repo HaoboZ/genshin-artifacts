@@ -247,7 +247,7 @@ function ParamTable({
 
 export default function ImageMapRouteUsage() {
 	return (
-		<Container>
+		<Container sx={{ pb: 2 }}>
 			<PageTitle>API Usage</PageTitle>
 			<PageSection>
 				<PageSidebar sideMenuItems={sideMenuItems}>

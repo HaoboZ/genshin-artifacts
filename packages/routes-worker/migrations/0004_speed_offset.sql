@@ -1,0 +1,1 @@
+ALTER TABLE speed ADD COLUMN "offset" REAL;

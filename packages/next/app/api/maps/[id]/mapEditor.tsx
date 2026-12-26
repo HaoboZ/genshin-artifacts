@@ -13,13 +13,7 @@ import {
 	TextField,
 	Typography,
 } from '@mui/material';
-import {
-	ImageMapRoute,
-	type Point,
-	type Spot,
-	useRouteVideoSync,
-	useRouteYoutubeSync,
-} from 'image-map-route';
+import { ImageMapRoute, type Point, type Spot, useRouteVideoSync } from 'image-map-route';
 import {
 	type ChangeEvent,
 	type Dispatch,
@@ -37,29 +31,6 @@ import VideoPlayer from '@/components/videoPlayer';
 import useHistory from '@/hooks/useHistory';
 
 import { type MapData, type Text } from '../../routes/types';
-
-function extractYoutubeVideoId(url: string) {
-	const parsed = new URL(url);
-	if (parsed.hostname === 'youtu.be') {
-		return parsed.pathname.replace('/', '');
-	}
-	if (parsed.hostname.endsWith('youtube.com')) {
-		if (parsed.pathname.startsWith('/embed/')) {
-			return parsed.pathname.replace('/embed/', '');
-		}
-		return parsed.searchParams.get('v');
-	}
-	return null;
-}
-
-declare global {
-	interface Window {
-		YT?: {
-			Player?: new (elementId: string, options: unknown) => unknown;
-		};
-		onYouTubeIframeAPIReady?: () => void;
-	}
-}
 
 export default function MapEditor({
 	mapData,
@@ -79,13 +50,8 @@ export default function MapEditor({
 	const [isShiftPressed, setIsShiftPressed] = useState(false);
 	const [isCtrlPressed, setIsCtrlPressed] = useState(false);
 
-	const videoSync = useRouteVideoSync(points);
-	const youtubeSync = useRouteYoutubeSync(points);
-	const isYoutubeVideo = Boolean(mapData.video?.startsWith('https'));
-
-	const { routeRef, time, setTime, activeSpot, setActiveSpot } = isYoutubeVideo
-		? youtubeSync
-		: videoSync;
+	const { routeRef, videoRef, time, setTime, activeSpot, setActiveSpot } =
+		useRouteVideoSync(points);
 
 	useHistory(points, setPoints);
 
@@ -147,38 +113,6 @@ export default function MapEditor({
 		return `${process.env.NEXT_PUBLIC_ROUTE_URL}/assets/${value}`;
 	};
 
-	useEffect(() => {
-		if (!isYoutubeVideo || !mapData.video) return;
-
-		const videoId = extractYoutubeVideoId(mapData.video);
-		if (!videoId) return;
-
-		const createPlayer = () => {
-			new window.YT.Player('map-editor-yt-player', {
-				height: 'auto',
-				width: '100%',
-				videoId,
-				events: {
-					onReady: youtubeSync.onPlayerReady,
-					onStateChange: youtubeSync.onPlayerStateChange,
-				},
-			});
-		};
-
-		if (window.YT?.Player) return createPlayer();
-
-		const existingScript = document.querySelector(
-			'script[src="https://www.youtube.com/iframe_api"]',
-		);
-		if (!existingScript) {
-			const tag = document.createElement('script');
-			tag.src = 'https://www.youtube.com/iframe_api';
-			document.body.appendChild(tag);
-		}
-
-		window.onYouTubeIframeAPIReady = createPlayer;
-	}, [isYoutubeVideo, mapData.video, youtubeSync.onPlayerReady, youtubeSync.onPlayerStateChange]);
-
 	return (
 		<Fragment>
 			<Grid size={{ xs: 12, sm: 6 }}>
@@ -189,15 +123,7 @@ export default function MapEditor({
 						Video: {time.toFixed(2)}s
 					</AccordionSummary>
 					<AccordionDetails>
-						{isYoutubeVideo ? (
-							<div id='map-editor-yt-player' style={{ aspectRatio: '16 / 9' }} />
-						) : (
-							<VideoPlayer
-								ref={videoSync.videoRef}
-								src={resolveAssetUrl(mapData.video)}
-								seekFrames={1}
-							/>
-						)}
+						<VideoPlayer ref={videoRef} src={resolveAssetUrl(mapData.video)} seekFrames={1} />
 					</AccordionDetails>
 				</Accordion>
 				<Accordion defaultExpanded sx={{ display: mapData.image ? undefined : 'none' }}>

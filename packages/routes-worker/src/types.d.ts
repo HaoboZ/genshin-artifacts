@@ -59,3 +59,23 @@ export type RouteData = {
 	maps: string[];
 	mapsData?: MapData[];
 };
+
+export type SpeedData = {
+	id: string;
+	characters: string[];
+	name?: string;
+	owner?: string;
+	distance?: number;
+	velocity?: number;
+	maxVelocity?: number;
+	offset: number;
+	notes?: string;
+	video?: string;
+};
+
+export type PaginatedSpeedResponse = {
+	items: SpeedData[];
+	total: number;
+	page: number;
+	pageSize: number;
+};

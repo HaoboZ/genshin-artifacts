@@ -187,7 +187,7 @@ export default function Route({
 	}, [routeMaps]);
 
 	return (
-		<Container>
+		<Container sx={{ pb: 2 }}>
 			<Grid container spacing={1}>
 				<Grid size={12}>
 					<RouteControls routeData={routeData} maps={routeMaps} />

@@ -8,7 +8,7 @@ import ArtifactSetFilter from './artifactSetFilter';
 
 export default function ArtifactLayout({ children }: { children: ReactNode }) {
 	return (
-		<Container>
+		<Container sx={{ pb: 2 }}>
 			<PageTitle>Artifacts</PageTitle>
 			<Script src='https://docs.opencv.org/4.x/opencv.js' />
 			<ArtifactSetFilter />

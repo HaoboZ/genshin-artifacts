@@ -29,7 +29,7 @@ export default function ImageMapRouteEditor() {
 	);
 
 	return (
-		<Container>
+		<Container sx={{ pb: 2 }}>
 			<PageTitle>Editor</PageTitle>
 			<Stack direction='row' spacing={1} useFlexGap sx={{ flexWrap: 'wrap', mb: 2 }}>
 				<Button
