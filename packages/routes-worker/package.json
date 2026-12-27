@@ -8,8 +8,6 @@
 		"start": "cf dev",
 		"migrations": "cf d1 migrations apply 933114a2-624d-43ff-88b9-20af728326b5",
 		"typegen": "cf workers types",
-		"backup:pull": "node scripts/backup-sync.ts pull",
-		"backup:push": "node scripts/backup-sync.ts push",
 		"build": "cf build"
 	},
 	"dependencies": {

@@ -145,7 +145,7 @@ function parseSpeedMeasurements(text: string): SpeedMeasurements {
 		}
 	};
 
-	const distance = readValue(/^\s*distance\s*[:.;]?\s*(\d+(?:[.,]\d+)?)/i);
+	const distance = readValue(/^\s*d?istance\s*[:.;]?\s*(\d+(?:[.,]\d+)?)/i);
 	const velocity = readValue(/^\s*velocity\s*[:.;]?\s*(\d+(?:[.,]\d+)?)/i);
 	const maxVelocity = readValue(/^\s*max\s*v(?:elocity)?\s*[:.;]?\s*(\d+(?:[.,]\d+)?)/i);
 
