@@ -1,7 +1,7 @@
 'use client';
 
-import { Delete as DeleteIcon, Tune as TuneIcon, Upload as UploadIcon } from '@mui/icons-material';
-import { Button, Container, Grid, Paper, Stack, Typography } from '@mui/material';
+import { Delete as DeleteIcon, Tune as TuneIcon } from '@mui/icons-material';
+import { Container, Grid, Paper, Stack, Typography } from '@mui/material';
 import { useRouter } from 'next/navigation';
 import { useSnackbar } from 'notistack';
 import { Fragment, useRef } from 'react';
@@ -9,7 +9,6 @@ import { Fragment, useRef } from 'react';
 import { charactersInfo } from '@/app/api/characters';
 import CharacterImage from '@/app/characters/characterImage';
 import AsyncButton from '@/components/loaders/asyncButton';
-import useAsyncLoading from '@/components/loaders/useAsyncLoading';
 import PageBack from '@/components/page/pageBack';
 import VideoPlayer from '@/components/videoPlayer';
 import reportError from '@/helpers/reportError';
@@ -19,7 +18,6 @@ import dynamicModal from '@/providers/modal/dynamicModal';
 import { deleteSpeed } from '../actions';
 import { resolveSpeedVideoUrl } from '../fetchSpeedData';
 import { type SpeedData } from '../types';
-import { uploadSpeedVideo } from '../uploadSpeedVideo';
 
 const EditSpeedDataModal = dynamicModal(() => import('../editSpeedDataModal'));
 
@@ -35,8 +33,6 @@ export default function SpeedDetail({
 	const { enqueueSnackbar } = useSnackbar();
 
 	const videoRef = useRef<HTMLVideoElement>(null);
-
-	const [uploading, withUploadLoading] = useAsyncLoading();
 
 	const videoUrl = resolveSpeedVideoUrl(speedData.video);
 
@@ -57,31 +53,6 @@ export default function SpeedDetail({
 								onClick={() => showModal(EditSpeedDataModal, { props: { speedData } })}>
 								<TuneIcon />
 							</AsyncButton>
-							<Button
-								component='label'
-								variant='contained'
-								startIcon={<UploadIcon />}
-								loading={uploading}>
-								Upload Video
-								<input
-									hidden
-									type='file'
-									accept='video/*'
-									onChange={withUploadLoading(async (e) => {
-										const file = e.target.files?.[0];
-										if (!file) throw Error('No video file selected');
-										try {
-											await uploadSpeedVideo(speedData.id, file);
-											enqueueSnackbar('Video uploaded', { variant: 'success' });
-											router.refresh();
-										} catch (error) {
-											reportError(error, enqueueSnackbar);
-										} finally {
-											e.target.value = '';
-										}
-									})}
-								/>
-							</Button>
 							<AsyncButton
 								variant='outlined'
 								color='error'

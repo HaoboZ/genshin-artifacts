@@ -22,12 +22,16 @@ import AutocompleteField from '@/components/form/autocompleteField';
 import InputField from '@/components/form/inputField';
 import NumberSpinnerField from '@/components/form/numberSpinnerField';
 import reportError from '@/helpers/reportError';
+import { useModal } from '@/providers/modal';
+import dynamicModal from '@/providers/modal/dynamicModal';
 
 import { createSpeed, updateSpeed } from './actions';
 import { resolveSpeedVideoUrl } from './fetchSpeedData';
 import { extractSpeedMeasurements } from './speedOcr';
 import { type SpeedData } from './types';
 import { uploadSpeedVideo } from './uploadSpeedVideo';
+
+const VideoEncodingModal = dynamicModal(() => import('./videoEncodingModal'));
 
 export type SpeedDataFormValues = {
 	name: string;
@@ -48,6 +52,7 @@ export default function SpeedDataForm({
 	onSubmit?: SubmitHandler<SpeedData>;
 }) {
 	const { enqueueSnackbar } = useSnackbar();
+	const { showModal } = useModal();
 
 	const defaultValues = useMemo<SpeedDataFormValues>(
 		() => ({
@@ -70,6 +75,7 @@ export default function SpeedDataForm({
 	const videoRef = useRef<HTMLVideoElement>(null);
 
 	const [createdSpeedId, setCreatedSpeedId] = useState('');
+	const [isEncoding, setIsEncoding] = useState(false);
 
 	const previewUrl = useMemo(
 		() =>
@@ -115,6 +121,7 @@ export default function SpeedDataForm({
 		<FormProvider {...methods}>
 			<form
 				onSubmit={handleSubmit(async (values) => {
+					if (isEncoding) return;
 					try {
 						let id = initialValues?.id ?? createdSpeedId;
 
@@ -179,6 +186,7 @@ export default function SpeedDataForm({
 								<FormLabel>Upload Video (Miliastra Stage: 24698908261)</FormLabel>
 								<TextField
 									type='file'
+									disabled={isEncoding}
 									slotProps={{ htmlInput: { accept: 'video/*' } }}
 									onChange={async (e: ChangeEvent<HTMLInputElement>) => {
 										const selectedFile = e.target.files?.[0];
@@ -186,15 +194,33 @@ export default function SpeedDataForm({
 										if (!selectedFile) return;
 
 										setValue('file', selectedFile);
+										setIsEncoding(true);
 
-										const measurements = await extractSpeedMeasurements(selectedFile);
+										showModal(VideoEncodingModal, {
+											props: {
+												file: selectedFile,
+												onComplete: (encodedFile: File) => {
+													setIsEncoding(false);
+													if (encodedFile.size < selectedFile.size) {
+														setValue('file', encodedFile);
+													} else {
+														setValue('file', selectedFile);
+													}
+												},
+											},
+										});
 
-										if (measurements.distance !== undefined)
-											setValue('distance', String(measurements.distance));
-										if (measurements.velocity !== undefined)
-											setValue('velocity', String(measurements.velocity));
-										if (measurements.maxVelocity !== undefined)
-											setValue('maxVelocity', String(measurements.maxVelocity));
+										try {
+											const measurements = await extractSpeedMeasurements(selectedFile);
+											if (measurements.distance !== undefined)
+												setValue('distance', String(measurements.distance));
+											if (measurements.velocity !== undefined)
+												setValue('velocity', String(measurements.velocity));
+											if (measurements.maxVelocity !== undefined)
+												setValue('maxVelocity', String(measurements.maxVelocity));
+										} catch (error) {
+											reportError(error, enqueueSnackbar);
+										}
 									}}
 								/>
 							</FormControl>
@@ -242,7 +268,11 @@ export default function SpeedDataForm({
 					</Grid>
 				</DialogContent>
 				<DialogActions>
-					<Button type='submit' variant='contained' loading={formState.isSubmitting}>
+					<Button
+						type='submit'
+						variant='contained'
+						loading={formState.isSubmitting}
+						disabled={isEncoding}>
 						Submit
 					</Button>
 				</DialogActions>
