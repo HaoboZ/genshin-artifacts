@@ -97,7 +97,7 @@ export default function MapList({ items }: { items: MapData[] }) {
 							size='small'
 							onClick={async (e) => {
 								e.stopPropagation();
-								if (!confirm(`Delete map "${row.name}"? This cannot be undone.`)) return;
+								if (!confirm(`Delete map "${row.name}"?`)) return;
 								await deleteMap(row.id);
 								router.refresh();
 							}}>

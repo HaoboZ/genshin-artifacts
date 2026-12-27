@@ -89,7 +89,7 @@ export default function MapControls({
 				color='error'
 				startIcon={<DeleteIcon />}
 				onClick={async () => {
-					if (!confirm(`Delete map "${mapData.name}"? This cannot be undone.`)) return;
+					if (!confirm(`Delete map "${mapData.name}"?`)) return;
 					await deleteMap(mapData.id);
 					router.push('/api/maps');
 				}}>

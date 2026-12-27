@@ -93,7 +93,7 @@ export default function RouteList({ items }: { items: RouteData[] }) {
 						size='small'
 						onClick={async (e) => {
 							e.stopPropagation();
-							if (!confirm(`Delete route "${row.name}"? This cannot be undone.`)) return;
+							if (!confirm(`Delete route "${row.name}"?`)) return;
 							await deleteRoute(row.id);
 							router.refresh();
 						}}>

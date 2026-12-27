@@ -1,6 +1,7 @@
 {
 	"name": "@genshin-artifacts/routes-worker",
 	"private": true,
+	"type": "module",
 	"scripts": {
 		"deploy": "cf deploy",
 		"dev": "cf dev",
