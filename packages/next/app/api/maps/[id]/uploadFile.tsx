@@ -6,7 +6,7 @@ export default function UploadFile({
 	onUpload,
 	multiple,
 }: {
-	onUpload: (data: FormData | File, videoDuration?: number) => Promise<void>;
+	onUpload: (files: File[], videoDuration?: number) => Promise<void>;
 	multiple?: boolean;
 }) {
 	const [loading, onChangeLoading] = useAsyncLoading();
@@ -39,18 +39,13 @@ export default function UploadFile({
 					const files = e.target.files;
 					if (!files?.length) throw Error('No File Uploaded');
 
-					if (multiple) {
-						const formData = new FormData();
-						const selectedFiles = Array.from(files);
-						selectedFiles.forEach((file) => formData.append('file', file));
-						const videoFile = selectedFiles.find((file) => file.type.startsWith('video/'));
-						await onUpload(
-							formData,
-							videoFile ? await getVideoDuration(videoFile) : undefined,
-						);
-					} else {
-						await onUpload(files[0]);
-					}
+					const selectedFiles = multiple ? Array.from(files) : [files[0]];
+					const videoFile = selectedFiles.find((file) => file.type.startsWith('video/'));
+					await onUpload(
+						selectedFiles,
+						videoFile ? await getVideoDuration(videoFile) : undefined,
+					);
+					e.target.value = '';
 				})}
 			/>
 		</Button>

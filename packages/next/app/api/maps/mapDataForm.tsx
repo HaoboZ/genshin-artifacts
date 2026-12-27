@@ -21,9 +21,10 @@ import SelectField from '@/components/form/selectField';
 import reportError from '@/helpers/reportError';
 
 import { type BackgroundType, type MapData } from '../routes/types';
-import { addFile, upsertMap } from './actions';
+import { upsertMap } from './actions';
 import { calcEfficiency, LOCATION_TYPES, MAP_TYPES } from './formUtils';
 import RelocateMapPicker from './relocateMapPicker';
+import { uploadMapFiles } from './uploadMapFiles';
 
 export type MapDataFormValues = Omit<MapData, 'id' | 'points' | 'background'> & {
 	location: BackgroundType;
@@ -90,7 +91,7 @@ export default function MapDataForm({
 						mapData.id = await upsertMap(mapData);
 						setCreatedMapId(mapData.id);
 						if (formValues.file) {
-							await addFile(mapData.id, formValues.file);
+							await uploadMapFiles(mapData.id, [formValues.file]);
 						}
 						await onSubmit?.(mapData);
 					} catch (error) {

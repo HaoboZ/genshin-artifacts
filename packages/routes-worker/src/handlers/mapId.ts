@@ -97,7 +97,8 @@ async function uploadMedia(request: Request, env: Env, mapData: MapData, content
 	const type = contentType.startsWith('image/') ? 'image' : 'video';
 	const key = `${nanoid()}.${ext}`;
 	const oldAssetKey = toAssetKey(mapData[type]);
-	const body = await request.arrayBuffer();
+	if (!request.body) return error('No media uploaded', 400);
+	const body = request.body;
 	await env.BUCKET.put(`assets/${key}`, body, { httpMetadata: { contentType } });
 	if (oldAssetKey) await env.BUCKET.delete(oldAssetKey);
 	mapData[type] = key;

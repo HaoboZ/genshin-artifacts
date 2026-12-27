@@ -29,15 +29,6 @@ export async function upsertMap(mapData: MapData) {
 	return data.id;
 }
 
-export async function addFile(id: string, file: File | FormData) {
-	await axios.put(`${process.env.NEXT_PUBLIC_ROUTE_URL}/maps/${id}`, file, {
-		headers: {
-			...(await authHeaders()),
-			...(file instanceof File ? { 'Content-Type': file.type } : {}),
-		},
-	});
-}
-
 export async function deleteMap(id: string) {
 	await axios.delete(`${process.env.NEXT_PUBLIC_ROUTE_URL}/maps/${id}`, {
 		headers: await authHeaders(),

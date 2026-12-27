@@ -1,4 +1,4 @@
-import { Save as SaveIcon, Tune as TuneIcon } from '@mui/icons-material';
+import { Delete as DeleteIcon, Save as SaveIcon, Tune as TuneIcon } from '@mui/icons-material';
 import { Paper, Stack } from '@mui/material';
 import { type Point } from 'image-map-route';
 import { useRouter } from 'next/navigation';
@@ -12,8 +12,9 @@ import { useModal } from '@/providers/modal';
 import dynamicModal from '@/providers/modal/dynamicModal';
 
 import { type MapData, type Text } from '../../routes/types';
-import { addFile, upsertMap } from '../actions';
+import { deleteMap, upsertMap } from '../actions';
 import { calcEfficiency } from '../formUtils';
+import { uploadMapFiles } from '../uploadMapFiles';
 import UploadFile from './uploadFile';
 
 const EditMapDataModal = dynamicModal(() => import('../editMapDataModal'));
@@ -70,7 +71,7 @@ export default function MapControls({
 			</AsyncButton>
 			<UploadFile
 				multiple
-				onUpload={async (formData, videoDuration) => {
+				onUpload={async (files, videoDuration) => {
 					if (videoDuration !== undefined && Number.isFinite(videoDuration)) {
 						const time = Math.round(videoDuration * 10) / 10;
 						await upsertMap({
@@ -79,10 +80,21 @@ export default function MapControls({
 							efficiency: calcEfficiency(mapData.spots ?? 0, time),
 						});
 					}
-					await addFile(mapData.id, formData);
+					await uploadMapFiles(mapData.id, files);
 					router.refresh();
 				}}
 			/>
+			<AsyncButton
+				variant='outlined'
+				color='error'
+				startIcon={<DeleteIcon />}
+				onClick={async () => {
+					if (!confirm(`Delete map "${mapData.name}"? This cannot be undone.`)) return;
+					await deleteMap(mapData.id);
+					router.push('/api/maps');
+				}}>
+				Delete
+			</AsyncButton>
 		</Stack>
 	);
 }

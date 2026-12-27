@@ -1,4 +1,4 @@
-import { Save as SaveIcon, Tune as TuneIcon } from '@mui/icons-material';
+import { Delete as DeleteIcon, Save as SaveIcon, Tune as TuneIcon } from '@mui/icons-material';
 import { Button, Paper, Stack } from '@mui/material';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
@@ -11,7 +11,7 @@ import PageBack from '@/components/page/pageBack';
 import { useModal } from '@/providers/modal';
 import dynamicModal from '@/providers/modal/dynamicModal';
 
-import { upsertRoute } from '../actions';
+import { deleteRoute, upsertRoute } from '../actions';
 import { type RouteData } from '../types';
 
 const EditRouteDataModal = dynamicModal(() => import('../editRouteDataModal'));
@@ -65,6 +65,17 @@ export default function RouteControls({
 			<Button component={Link} href={`/farming?route=${routeData.id}`} variant='contained'>
 				View
 			</Button>
+			<AsyncButton
+				variant='outlined'
+				color='error'
+				startIcon={<DeleteIcon />}
+				onClick={async () => {
+					if (!confirm(`Delete route "${routeData.name}"?`)) return;
+					await deleteRoute(routeData.id);
+					router.push('/api/routes');
+				}}>
+				Delete
+			</AsyncButton>
 		</Stack>
 	);
 }

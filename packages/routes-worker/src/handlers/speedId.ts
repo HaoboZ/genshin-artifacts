@@ -184,7 +184,8 @@ async function uploadVideo(request: Request, env: Env, speedData: SpeedData, con
 
 	const key = `${nanoid()}.${ext}`;
 	const oldAssetKey = toAssetKey(speedData.video);
-	const body = await request.arrayBuffer();
+	if (!request.body) return error('No video uploaded', 400);
+	const body = request.body;
 	await env.BUCKET.put(`assets/${key}`, body, { httpMetadata: { contentType } });
 	if (oldAssetKey) await env.BUCKET.delete(oldAssetKey);
 	speedData.video = key;
