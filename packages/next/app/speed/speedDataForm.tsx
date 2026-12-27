@@ -162,7 +162,7 @@ export default function SpeedDataForm({
 				})}>
 				<DialogContent>
 					<Grid container spacing={1.5} sx={{ pt: 1 }}>
-						<Grid size={12}>
+						<Grid size={{ xs: 12, sm: 6 }}>
 							<AutocompleteField<SpeedDataFormValues, string, true>
 								name='characters'
 								multiple
@@ -175,10 +175,15 @@ export default function SpeedDataForm({
 									charactersInfo[key as keyof typeof charactersInfo]?.name ?? key
 								}
 								filterSelectedOptions
-								renderInput={(params) => <TextField {...params} label='Characters' />}
+								renderInput={(params) => (
+									<FormControl>
+										<FormLabel>Characters</FormLabel>
+										<TextField {...params} />
+									</FormControl>
+								)}
 							/>
 						</Grid>
-						<Grid size={12}>
+						<Grid size={{ xs: 12, sm: 6 }}>
 							<InputField name='name' label='Name' />
 						</Grid>
 						<Grid size={12}>
@@ -235,7 +240,7 @@ export default function SpeedDataForm({
 								/>
 							</Grid>
 						)}
-						<Grid size={12}>
+						<Grid size={6}>
 							<NumberSpinnerField
 								name='offset'
 								label={
@@ -253,13 +258,13 @@ export default function SpeedDataForm({
 								step={10}
 							/>
 						</Grid>
-						<Grid size={{ xs: 12, sm: 4 }}>
+						<Grid size={6}>
 							<InputField name='distance' label='Distance (m)' type='number' />
 						</Grid>
-						<Grid size={{ xs: 6, sm: 4 }}>
+						<Grid size={6}>
 							<InputField name='velocity' label='Velocity (m/s)' type='number' />
 						</Grid>
-						<Grid size={{ xs: 6, sm: 4 }}>
+						<Grid size={6}>
 							<InputField name='maxVelocity' label='Max Velocity (m/s)' type='number' />
 						</Grid>
 						<Grid size={12}>
