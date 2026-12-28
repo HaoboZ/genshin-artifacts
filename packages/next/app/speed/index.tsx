@@ -21,11 +21,9 @@ import { useRouter } from 'next/navigation';
 import { useEffect, useMemo, useState } from 'react';
 
 import { charactersInfo } from '@/app/api/characters';
-import VideoFileSize from '@/components/videoFileSize';
 import { useModal } from '@/providers/modal';
 import dynamicModal from '@/providers/modal/dynamicModal';
 
-import { resolveSpeedVideoUrl } from './fetchSpeedData';
 import { type PaginatedSpeedResponse, type SpeedSortKey } from './types';
 
 const AddSpeedDataModal = dynamicModal(() => import('./addSpeedDataModal'));
@@ -136,14 +134,6 @@ export default function SpeedList({
 			),
 		},
 		{ field: 'name', headerName: 'Name', flex: 1.5, minWidth: 160, sortable: true },
-		{
-			field: 'video',
-			headerName: 'Video',
-			width: 90,
-			sortable: false,
-			renderCell: ({ row }) =>
-				row.video ? <VideoFileSize url={resolveSpeedVideoUrl(row.video)} /> : '-',
-		},
 		{
 			field: 'distance',
 			headerName: 'Dist (m)',
