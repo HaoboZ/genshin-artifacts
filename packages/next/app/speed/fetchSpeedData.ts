@@ -1,6 +1,11 @@
 import axios from 'axios';
 
-import type { PaginatedSpeedResponse, SpeedData, SpeedSortKey } from './types';
+import type {
+	CharacterCountFilter,
+	PaginatedSpeedResponse,
+	SpeedData,
+	SpeedSortKey,
+} from './types';
 
 function endpoint(path: string) {
 	const baseUrl = process.env.NEXT_PUBLIC_ROUTE_URL;
@@ -13,14 +18,14 @@ export const speedUrl = (id?: string) =>
 
 export async function fetchSpeedList({
 	search = '',
-	singleCharacter = false,
+	characterCount = 'all',
 	page = 0,
 	pageSize = 25,
 	sortBy = 'velocity',
 	sortDir = 'desc',
 }: {
 	search?: string;
-	singleCharacter?: boolean;
+	characterCount?: CharacterCountFilter;
 	page?: number;
 	pageSize?: number;
 	sortBy?: SpeedSortKey;
@@ -29,7 +34,7 @@ export async function fetchSpeedList({
 	const { data } = await axios.get<PaginatedSpeedResponse>(speedUrl(), {
 		params: {
 			search,
-			...(singleCharacter ? { single_character: 'true' } : {}),
+			...(characterCount !== 'all' ? { character_count: characterCount } : {}),
 			page,
 			page_size: pageSize,
 			sort_by: sortBy,

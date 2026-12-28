@@ -1,6 +1,6 @@
 import { fetchSpeedList } from './fetchSpeedData';
 import SpeedList from './index';
-import { type SpeedSortKey } from './types';
+import { type CharacterCountFilter, type SpeedSortKey } from './types';
 
 export const dynamic = 'force-dynamic';
 
@@ -19,7 +19,7 @@ export default async function SpeedListPage({
 }: {
 	searchParams: Promise<{
 		search?: string;
-		single_character?: string;
+		character_count?: string;
 		page?: string;
 		page_size?: string;
 		sort_by?: string;
@@ -28,7 +28,10 @@ export default async function SpeedListPage({
 }) {
 	const params = await searchParams;
 	const search = params.search ?? '';
-	const singleCharacter = params.single_character === 'true';
+	const characterCount: CharacterCountFilter =
+		params.character_count === 'single' || params.character_count === 'multi'
+			? params.character_count
+			: 'all';
 	const page = Math.max(0, Number.parseInt(params.page ?? '0', 10) || 0);
 	const pageSize = Math.min(Math.max(Number.parseInt(params.page_size ?? '25', 10) || 25, 1), 100);
 	const sortBy = VALID_SORT_KEYS.includes(params.sort_by as SpeedSortKey)
@@ -36,12 +39,12 @@ export default async function SpeedListPage({
 		: 'velocity';
 	const sortDir = params.sort_dir === 'asc' ? 'asc' : 'desc';
 
-	const data = await fetchSpeedList({ search, singleCharacter, page, pageSize, sortBy, sortDir });
+	const data = await fetchSpeedList({ search, characterCount, page, pageSize, sortBy, sortDir });
 	return (
 		<SpeedList
 			data={data}
 			search={search}
-			singleCharacter={singleCharacter}
+			characterCount={characterCount}
 			sortBy={sortBy}
 			sortDir={sortDir}
 		/>

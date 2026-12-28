@@ -5,11 +5,12 @@ import {
 	Button,
 	Chip,
 	Container,
-	FormControlLabel,
 	Paper,
 	Stack,
-	Switch,
 	TextField,
+	ToggleButton,
+	ToggleButtonGroup,
+	Typography,
 } from '@mui/material';
 import {
 	DataGrid,
@@ -24,20 +25,20 @@ import { charactersInfo } from '@/app/api/characters';
 import { useModal } from '@/providers/modal';
 import dynamicModal from '@/providers/modal/dynamicModal';
 
-import { type PaginatedSpeedResponse, type SpeedSortKey } from './types';
+import { type CharacterCountFilter, type PaginatedSpeedResponse, type SpeedSortKey } from './types';
 
 const AddSpeedDataModal = dynamicModal(() => import('./addSpeedDataModal'));
 
 export default function SpeedList({
 	data,
 	search: initialSearch,
-	singleCharacter,
+	characterCount,
 	sortBy,
 	sortDir,
 }: {
 	data: PaginatedSpeedResponse;
 	search: string;
-	singleCharacter: boolean;
+	characterCount: CharacterCountFilter;
 	sortBy: SpeedSortKey;
 	sortDir: 'asc' | 'desc';
 }) {
@@ -53,7 +54,7 @@ export default function SpeedList({
 
 	const updateQuery = (next: {
 		search?: string;
-		singleCharacter?: boolean;
+		characterCount?: CharacterCountFilter;
 		page?: number;
 		pageSize?: number;
 		sortBy?: SpeedSortKey;
@@ -61,14 +62,14 @@ export default function SpeedList({
 	}) => {
 		const params = new URLSearchParams();
 		const q = next.search ?? initialSearch;
-		const sc = next.singleCharacter ?? singleCharacter;
+		const cc = next.characterCount ?? characterCount;
 		const p = next.page ?? data.page;
 		const ps = next.pageSize ?? data.pageSize;
 		const sb = next.sortBy ?? sortBy;
 		const sd = next.sortDir ?? sortDir;
 
 		if (q.trim()) params.set('search', q.trim());
-		if (sc) params.set('single_character', 'true');
+		if (cc !== 'all') params.set('character_count', cc);
 		if (p > 0) params.set('page', String(p));
 		if (ps !== 25) params.set('page_size', String(ps));
 		if (sb !== 'velocity') params.set('sort_by', sb);
@@ -188,16 +189,18 @@ export default function SpeedList({
 					onChange={(e) => setSearchInput(e.target.value)}
 					sx={{ minWidth: 300 }}
 				/>
-				<FormControlLabel
-					control={
-						<Switch
-							size='small'
-							checked={singleCharacter}
-							onChange={(e) => updateQuery({ singleCharacter: e.target.checked, page: 0 })}
-						/>
-					}
-					label='Single Character Only'
-				/>
+				<Typography>Characters:</Typography>
+				<ToggleButtonGroup
+					exclusive
+					size='small'
+					value={characterCount}
+					onChange={(_, newValue: CharacterCountFilter | null) => {
+						if (newValue) updateQuery({ characterCount: newValue, page: 0 });
+					}}>
+					<ToggleButton value='all'>All</ToggleButton>
+					<ToggleButton value='single'>Single</ToggleButton>
+					<ToggleButton value='multi'>Multi</ToggleButton>
+				</ToggleButtonGroup>
 				<Button
 					variant='outlined'
 					disabled={selectedIds.length < 2}

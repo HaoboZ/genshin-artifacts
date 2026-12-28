@@ -1,5 +1,6 @@
 import {
 	type BackgroundType,
+	type CharacterCountFilter,
 	type MapData,
 	type MapSortKey,
 	type MapType,
@@ -400,14 +401,14 @@ export async function getSpeedListFromDb(
 	env: Env,
 	{
 		search = '',
-		singleCharacter = false,
+		characterCount = 'all',
 		page = 0,
 		pageSize = 25,
 		sortBy = 'velocity',
 		sortDir = 'desc',
 	}: {
 		search?: string;
-		singleCharacter?: boolean;
+		characterCount?: CharacterCountFilter;
 		page?: number;
 		pageSize?: number;
 		sortBy?: string;
@@ -429,8 +430,10 @@ export async function getSpeedListFromDb(
 		const likeParam = `%${query}%`;
 		whereParams.push(likeParam, likeParam, likeParam);
 	}
-	if (singleCharacter) {
+	if (characterCount === 'single') {
 		conditions.push(`json_array_length(COALESCE(characters, '[]')) = 1`);
+	} else if (characterCount === 'multi') {
+		conditions.push(`json_array_length(COALESCE(characters, '[]')) > 1`);
 	}
 	const whereClause = conditions.length ? `WHERE ${conditions.join(' AND ')}` : '';
 

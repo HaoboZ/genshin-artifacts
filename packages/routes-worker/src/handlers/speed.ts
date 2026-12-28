@@ -2,6 +2,7 @@ import { nanoid } from 'nanoid';
 
 import type { AuthUser } from '../auth';
 import { getSpeedListFromDb, saveSpeedToDb } from '../db';
+import type { CharacterCountFilter } from '../types';
 import { cacheableJson, error, invalidateResourceCache, json } from '../utils';
 import { handleSpeedIdEndpoint, parseSpeedJson, parseSpeedMultipart } from './speedId';
 
@@ -20,7 +21,11 @@ export async function handleSpeedEndpoint(
 		case 'GET': {
 			const url = new URL(request.url);
 			const search = url.searchParams.get('search') ?? '';
-			const singleCharacter = url.searchParams.get('single_character') === 'true';
+			const rawCharacterCount = url.searchParams.get('character_count');
+			const characterCount: CharacterCountFilter =
+				rawCharacterCount === 'single' || rawCharacterCount === 'multi'
+					? rawCharacterCount
+					: 'all';
 			const page = Number.parseInt(url.searchParams.get('page') ?? '0', 10);
 			const pageSize = Number.parseInt(url.searchParams.get('page_size') ?? '25', 10);
 			const sortBy = url.searchParams.get('sort_by') ?? 'velocity';
@@ -28,7 +33,7 @@ export async function handleSpeedEndpoint(
 			return cacheableJson(() =>
 				getSpeedListFromDb(env, {
 					search,
-					singleCharacter,
+					characterCount,
 					page: Number.isNaN(page) ? 0 : page,
 					pageSize: Number.isNaN(pageSize) ? 25 : pageSize,
 					sortBy,

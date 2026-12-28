@@ -60,6 +60,8 @@ export type RouteData = {
 	mapsData?: MapData[];
 };
 
+export type CharacterCountFilter = 'all' | 'single' | 'multi';
+
 export type SpeedData = {
 	id: string;
 	characters: string[];
