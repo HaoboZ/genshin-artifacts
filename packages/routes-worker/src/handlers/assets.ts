@@ -1,11 +1,25 @@
 import { error } from '../utils';
 
 export async function handleAssetRequest(request: Request, env: Env, pathname: string) {
-	if (request.method !== 'GET') return error('Method Not Allowed', 405);
-
-	const rangeHeader = request.headers.get('Range');
+	const isHead = request.method === 'HEAD';
+	if (request.method !== 'GET' && !isHead) return error('Method Not Allowed', 405);
 
 	const key = pathname.slice(1);
+
+	if (isHead) {
+		const metadata = await env.BUCKET.head(key);
+		if (!metadata) return error('Not Found', 404);
+		const headers = new Headers({
+			'Content-Type': metadata.httpMetadata?.contentType || 'application/octet-stream',
+			'Accept-Ranges': 'bytes',
+			'ETag': metadata.etag,
+			'Cache-Control': metadata.httpMetadata?.cacheControl || 'public, max-age=604800',
+			'Content-Length': String(metadata.size),
+		});
+		return new Response(null, { headers });
+	}
+
+	const rangeHeader = request.headers.get('Range');
 	const options: R2GetOptions = {};
 	let requestedRange: { start: number; end?: number } | undefined;
 	let assetSize: number | undefined;

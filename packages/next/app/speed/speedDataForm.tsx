@@ -12,6 +12,7 @@ import {
 	IconButton,
 	TextField,
 	Tooltip,
+	Typography,
 } from '@mui/material';
 import { useSnackbar } from 'notistack';
 import { type ChangeEvent, useEffect, useMemo, useRef, useState } from 'react';
@@ -22,6 +23,8 @@ import { charactersInfo } from '@/app/api/characters';
 import AutocompleteField from '@/components/form/autocompleteField';
 import InputField from '@/components/form/inputField';
 import NumberSpinnerField from '@/components/form/numberSpinnerField';
+import { type VideoEncodingResult } from '@/components/videoEncoding/encodeVideo';
+import { formatFileSize } from '@/helpers/formatFileSize';
 import reportError from '@/helpers/reportError';
 import { useModal } from '@/providers/modal';
 import dynamicModal from '@/providers/modal/dynamicModal';
@@ -33,7 +36,9 @@ import SpeedRecordingModal from './speedRecordingModal';
 import { type SpeedData } from './types';
 import { uploadSpeedVideo } from './uploadSpeedVideo';
 
-const VideoEncodingModal = dynamicModal(() => import('./videoEncodingModal'));
+const VideoEncodingModal = dynamicModal(
+	() => import('@/components/videoEncoding/videoEncodingModal'),
+);
 
 export type SpeedDataFormValues = {
 	name: string;
@@ -209,19 +214,17 @@ export default function SpeedDataForm({
 										e.target.value = '';
 										if (!selectedFile) return;
 
-										setValue('file', selectedFile);
 										setIsEncoding(true);
 
 										showModal(VideoEncodingModal, {
 											props: {
 												file: selectedFile,
-												onComplete: (encodedFile: File) => {
+												onComplete: (result: VideoEncodingResult) => {
 													setIsEncoding(false);
-													if (encodedFile.size < selectedFile.size) {
-														setValue('file', encodedFile);
-													} else {
-														setValue('file', selectedFile);
-													}
+													setValue('file', result.file);
+												},
+												onError: () => {
+													setIsEncoding(false);
 												},
 											},
 										});

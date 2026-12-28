@@ -15,7 +15,7 @@ export default {
 			return new Response(null, {
 				headers: {
 					'Access-Control-Allow-Origin': '*',
-					'Access-Control-Allow-Methods': 'GET, POST, PUT, DELETE, OPTIONS',
+					'Access-Control-Allow-Methods': 'GET, HEAD, POST, PUT, DELETE, OPTIONS',
 					'Access-Control-Allow-Headers': 'Content-Type, Authorization',
 					'Access-Control-Max-Age': '604800',
 				},
@@ -24,7 +24,8 @@ export default {
 
 		try {
 			let user = null;
-			if (request.method !== 'GET' || pathname === '/auth' || pathname === '/notifications') {
+			const isReadMethod = request.method === 'GET' || request.method === 'HEAD';
+			if (!isReadMethod || pathname === '/auth' || pathname === '/notifications') {
 				const authResult = await requireAuth(request, env);
 				if (authResult instanceof Response) return addCors(authResult);
 				user = authResult;

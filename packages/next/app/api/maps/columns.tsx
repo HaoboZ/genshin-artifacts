@@ -1,6 +1,9 @@
 import type { GridColDef } from '@mui/x-data-grid';
 import { toTitleCase } from 'remeda';
 
+import VideoFileSize from '@/components/videoFileSize';
+import { resolveAssetUrl } from '@/helpers/resolveAssetUrl';
+
 import type { MapData } from '../routes/types';
 
 export type SortKey =
@@ -15,6 +18,13 @@ export const mapColumns: GridColDef<RouteMapRow>[] = [
 		minWidth: 150,
 		sortable: true,
 		cellClassName: ({ row }) => (!row.video ? 'no-video' : ''),
+	},
+	{
+		field: 'video',
+		headerName: 'Video',
+		width: 90,
+		sortable: false,
+		renderCell: ({ row }) => <VideoFileSize url={resolveAssetUrl(row.video)} />,
 	},
 	{
 		field: 'background',

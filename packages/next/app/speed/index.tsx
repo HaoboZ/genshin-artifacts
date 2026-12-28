@@ -18,7 +18,7 @@ import {
 	type GridSortModel,
 } from '@mui/x-data-grid';
 import { useRouter } from 'next/navigation';
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 
 import { charactersInfo } from '@/app/api/characters';
 import { useModal } from '@/providers/modal';
@@ -104,53 +104,67 @@ export default function SpeedList({
 		updateQuery({ page: model.page, pageSize: model.pageSize });
 	};
 
-	const columns: GridColDef<PaginatedSpeedResponse['items'][number]>[] = [
-		{
-			field: 'characters',
-			headerName: 'Characters',
-			flex: 2,
-			minWidth: 200,
-			sortable: true,
-			renderCell: ({ row }) => (
-				<Stack
-					direction='row'
-					spacing={0.5}
-					sx={{ alignItems: 'center', height: '100%', overflow: 'hidden' }}>
-					{row.characters?.map((key) => (
-						<Chip
-							key={key}
-							size='small'
-							label={charactersInfo[key as keyof typeof charactersInfo]?.name ?? key}
-						/>
-					))}
-				</Stack>
-			),
-		},
-		{ field: 'name', headerName: 'Name', flex: 1.5, minWidth: 160, sortable: true },
-		{
-			field: 'distance',
-			headerName: 'Dist (m)',
-			width: 90,
-			type: 'number',
-			sortable: true,
-		},
-		{
-			field: 'velocity',
-			headerName: 'Vel (m/s)',
-			width: 120,
-			type: 'number',
-			sortable: true,
-		},
-		{
-			field: 'max_velocity',
-			headerName: 'Max V (m/s)',
-			width: 110,
-			type: 'number',
-			sortable: true,
-			valueGetter: (_, row) => row.maxVelocity,
-		},
-		{ field: 'notes', headerName: 'Notes', flex: 1.5, minWidth: 160, sortable: true },
-	];
+	const paginationModel = useMemo<GridPaginationModel>(
+		() => ({ page: data.page, pageSize: data.pageSize }),
+		[data.page, data.pageSize],
+	);
+
+	const sortModel = useMemo<GridSortModel>(
+		() => [{ field: sortBy, sort: sortDir }],
+		[sortBy, sortDir],
+	);
+
+	const columns = useMemo<GridColDef<PaginatedSpeedResponse['items'][number]>[]>(
+		() => [
+			{
+				field: 'characters',
+				headerName: 'Characters',
+				flex: 2,
+				minWidth: 200,
+				sortable: true,
+				renderCell: ({ row }) => (
+					<Stack
+						direction='row'
+						spacing={0.5}
+						sx={{ alignItems: 'center', height: '100%', overflow: 'hidden' }}>
+						{row.characters?.map((key) => (
+							<Chip
+								key={key}
+								size='small'
+								label={charactersInfo[key as keyof typeof charactersInfo]?.name ?? key}
+							/>
+						))}
+					</Stack>
+				),
+			},
+			{ field: 'name', headerName: 'Name', flex: 1.5, minWidth: 160, sortable: true },
+			{
+				field: 'distance',
+				headerName: 'Dist (m)',
+				width: 90,
+				type: 'number',
+				sortable: true,
+			},
+			{
+				field: 'velocity',
+				headerName: 'Vel (m/s)',
+				width: 120,
+				type: 'number',
+				sortable: true,
+			},
+			{
+				field: 'max_velocity',
+				headerName: 'Max V (m/s)',
+				width: 110,
+				type: 'number',
+				sortable: true,
+				valueGetter: (_, row) => row.maxVelocity,
+				renderCell: ({ row }) => (row.maxVelocity ? row.maxVelocity : '-'),
+			},
+			{ field: 'notes', headerName: 'Notes', flex: 1.5, minWidth: 160, sortable: true },
+		],
+		[],
+	);
 
 	return (
 		<Container sx={{ pb: 2 }}>
@@ -208,9 +222,9 @@ export default function SpeedList({
 				paginationMode='server'
 				sortingMode='server'
 				pageSizeOptions={[10, 25, 50, 100]}
-				paginationModel={{ page: data.page, pageSize: data.pageSize }}
+				paginationModel={paginationModel}
 				onPaginationModelChange={handlePaginationModelChange}
-				sortModel={[{ field: sortBy, sort: sortDir }]}
+				sortModel={sortModel}
 				onSortModelChange={handleSortModelChange}
 				onRowClick={({ row }) => router.push(`/speed/${row.id}`)}
 				sx={{ 'border': 0, '.MuiDataGrid-row:hover': { cursor: 'pointer' } }}

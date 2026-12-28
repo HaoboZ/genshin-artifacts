@@ -45,6 +45,7 @@
 		"react-redux": "9.3.3",
 		"redux": "5.0.1",
 		"rooks": "9.9.3",
+		"swr": "2.5.1",
 		"tesseract.js": "7.0.0"
 	},
 	"devDependencies": {

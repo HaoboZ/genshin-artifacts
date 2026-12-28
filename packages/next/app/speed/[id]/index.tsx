@@ -10,6 +10,7 @@ import { charactersInfo } from '@/app/api/characters';
 import CharacterImage from '@/app/characters/characterImage';
 import AsyncButton from '@/components/loaders/asyncButton';
 import PageBack from '@/components/page/pageBack';
+import VideoFileSize from '@/components/videoFileSize';
 import VideoPlayer from '@/components/videoPlayer';
 import reportError from '@/helpers/reportError';
 import { useModal } from '@/providers/modal';
@@ -99,7 +100,9 @@ export default function SpeedDetail({
 						</Grid>
 						<Grid size={4}>
 							<Typography variant='caption'>Max Velocity</Typography>
-							<Typography>{speedData.maxVelocity ?? '-'} m/s</Typography>
+							<Typography>
+								{speedData.maxVelocity ? `${speedData.maxVelocity} m/s` : '-'}
+							</Typography>
 						</Grid>
 						{speedData.notes && (
 							<Stack spacing={0.5}>
@@ -111,7 +114,12 @@ export default function SpeedDetail({
 				</Paper>
 				<Paper sx={{ p: 2 }}>
 					{videoUrl ? (
-						<VideoPlayer ref={videoRef} src={videoUrl} />
+						<Stack spacing={1}>
+							<Typography>
+								Video - <VideoFileSize url={videoUrl} />
+							</Typography>
+							<VideoPlayer ref={videoRef} src={videoUrl} />
+						</Stack>
 					) : (
 						<Typography>No video uploaded.</Typography>
 					)}
