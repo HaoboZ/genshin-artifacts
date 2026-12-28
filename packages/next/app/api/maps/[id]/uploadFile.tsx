@@ -1,6 +1,24 @@
-import { Button } from '@mui/material';
+'use client';
 
-import useAsyncLoading from '@/components/loaders/useAsyncLoading';
+import { Button } from '@mui/material';
+import { useSnackbar } from 'notistack';
+import { type ChangeEvent, useState } from 'react';
+
+import { type VideoEncodingResult } from '@/components/videoEncoding/encodeVideo';
+import { getVideoDuration } from '@/helpers/getVideoDuration';
+import reportError from '@/helpers/reportError';
+import { useModal } from '@/providers/modal';
+import dynamicModal from '@/providers/modal/dynamicModal';
+
+const VideoEncodingModal = dynamicModal(
+	() => import('@/components/videoEncoding/videoEncodingModal'),
+);
+
+const VIDEO_EXTENSIONS = /\.(mp4|m4v|mov|webm)$/i;
+
+function isVideoFile(file: File) {
+	return file.type.startsWith('video/') || VIDEO_EXTENSIONS.test(file.name);
+}
 
 export default function UploadFile({
 	onUpload,
@@ -9,23 +27,39 @@ export default function UploadFile({
 	onUpload: (files: File[], videoDuration?: number) => Promise<void>;
 	multiple?: boolean;
 }) {
-	const [loading, onChangeLoading] = useAsyncLoading();
+	const { showModal } = useModal();
+	const { enqueueSnackbar } = useSnackbar();
+	const [loading, setLoading] = useState(false);
 
-	const getVideoDuration = (file: File) =>
-		new Promise<number>((resolve) => {
-			const video = document.createElement('video');
-			const url = URL.createObjectURL(file);
-			video.preload = 'metadata';
-			video.onloadedmetadata = () => {
-				URL.revokeObjectURL(url);
-				resolve(video.duration);
-			};
-			video.onerror = () => {
-				URL.revokeObjectURL(url);
-				resolve(undefined);
-			};
-			video.src = url;
+	const encodeWithModal = (file: File) =>
+		new Promise<File | undefined>((resolve) => {
+			showModal(VideoEncodingModal, {
+				props: {
+					file,
+					onComplete: (result: VideoEncodingResult) => resolve(result.file),
+					onError: () => resolve(undefined),
+				},
+			});
 		});
+
+	async function handleFiles(files: File[]) {
+		setLoading(true);
+		try {
+			const videoFile = files.find(isVideoFile);
+			let uploadFiles = files;
+			let uploadVideo = videoFile;
+			if (videoFile) {
+				uploadVideo = await encodeWithModal(videoFile);
+				if (!uploadVideo) return;
+				uploadFiles = files.map((file) => (file === videoFile ? uploadVideo! : file));
+			}
+			await onUpload(uploadFiles, uploadVideo ? await getVideoDuration(uploadVideo) : undefined);
+		} catch (error) {
+			reportError(error, enqueueSnackbar);
+		} finally {
+			setLoading(false);
+		}
+	}
 
 	return (
 		<Button component='label' variant='contained' loading={loading}>
@@ -35,18 +69,16 @@ export default function UploadFile({
 				type='file'
 				accept='.json, image/*, video/*'
 				multiple={multiple}
-				onChange={onChangeLoading(async (e) => {
+				onChange={(e: ChangeEvent<HTMLInputElement>) => {
 					const files = e.target.files;
-					if (!files?.length) throw Error('No File Uploaded');
-
+					if (!files?.length) {
+						reportError(new Error('No File Uploaded'), enqueueSnackbar);
+						return;
+					}
 					const selectedFiles = multiple ? Array.from(files) : [files[0]];
-					const videoFile = selectedFiles.find((file) => file.type.startsWith('video/'));
-					await onUpload(
-						selectedFiles,
-						videoFile ? await getVideoDuration(videoFile) : undefined,
-					);
 					e.target.value = '';
-				})}
+					void handleFiles(selectedFiles);
+				}}
 			/>
 		</Button>
 	);

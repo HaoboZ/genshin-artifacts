@@ -10,6 +10,7 @@ import { charactersInfo } from '@/app/api/characters';
 import CharacterImage from '@/app/characters/characterImage';
 import AsyncButton from '@/components/loaders/asyncButton';
 import PageBack from '@/components/page/pageBack';
+import VideoFileSize from '@/components/videoFileSize';
 import VideoPlayer from '@/components/videoPlayer';
 import reportError from '@/helpers/reportError';
 import { useModal } from '@/providers/modal';
@@ -111,7 +112,13 @@ export default function SpeedDetail({
 				</Paper>
 				<Paper sx={{ p: 2 }}>
 					{videoUrl ? (
-						<VideoPlayer ref={videoRef} src={videoUrl} />
+						<Stack spacing={1}>
+							<Stack direction='row' spacing={1} sx={{ alignItems: 'baseline' }}>
+								<Typography variant='subtitle2'>Video</Typography>
+								<VideoFileSize url={videoUrl} variant='caption' color='text.secondary' />
+							</Stack>
+							<VideoPlayer ref={videoRef} src={videoUrl} />
+						</Stack>
 					) : (
 						<Typography>No video uploaded.</Typography>
 					)}

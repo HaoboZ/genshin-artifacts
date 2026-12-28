@@ -12,6 +12,7 @@ import {
 	IconButton,
 	TextField,
 	Tooltip,
+	Typography,
 } from '@mui/material';
 import { useSnackbar } from 'notistack';
 import { type ChangeEvent, useEffect, useMemo, useRef, useState } from 'react';
@@ -22,6 +23,8 @@ import { charactersInfo } from '@/app/api/characters';
 import AutocompleteField from '@/components/form/autocompleteField';
 import InputField from '@/components/form/inputField';
 import NumberSpinnerField from '@/components/form/numberSpinnerField';
+import { type VideoEncodingResult } from '@/components/videoEncoding/encodeVideo';
+import { formatFileSize } from '@/helpers/formatFileSize';
 import reportError from '@/helpers/reportError';
 import { useModal } from '@/providers/modal';
 import dynamicModal from '@/providers/modal/dynamicModal';
@@ -33,7 +36,9 @@ import SpeedRecordingModal from './speedRecordingModal';
 import { type SpeedData } from './types';
 import { uploadSpeedVideo } from './uploadSpeedVideo';
 
-const VideoEncodingModal = dynamicModal(() => import('./videoEncodingModal'));
+const VideoEncodingModal = dynamicModal(
+	() => import('@/components/videoEncoding/videoEncodingModal'),
+);
 
 export type SpeedDataFormValues = {
 	name: string;
@@ -214,13 +219,10 @@ export default function SpeedDataForm({
 									showModal(VideoEncodingModal, {
 										props: {
 											file: selectedFile,
-											onComplete: (encodedFile: File) => {
-												setIsEncoding(false);
-												setValue(
-													'file',
-													encodedFile.size < selectedFile.size ? encodedFile : selectedFile,
-												);
-											},
+													onComplete: (result: VideoEncodingResult) => {
+														setIsEncoding(false);
+														setValue('file', result.file);
+													},
 											onError: () => {
 												setIsEncoding(false);
 											},
@@ -240,6 +242,11 @@ export default function SpeedDataForm({
 										}
 									}}
 								/>
+								{file && (
+									<Typography variant='caption' color='text.secondary'>
+										{file.name} — {formatFileSize(file.size)}
+									</Typography>
+								)}
 							</FormControl>
 						</Grid>
 						{previewUrl && (

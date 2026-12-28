@@ -2,10 +2,18 @@
 
 import { FFmpeg } from '@ffmpeg/ffmpeg';
 
+import { getVideoDuration } from '@/helpers/getVideoDuration';
+
 export type VideoEncodingProgress = {
-	phase: 'loading' | 'encoding';
+	phase: 'loading' | 'encoding' | 'finalizing';
 	progress: number;
 	etaSeconds: number | null;
+};
+
+export type VideoEncodingResult = {
+	file: File;
+	original: File;
+	encoded: File;
 };
 
 const CORE_BASE_URL = 'https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.13.0/dist/esm';
@@ -45,27 +53,43 @@ async function loadFFmpeg() {
 	return instance;
 }
 
+function pickSmallerFile(original: File, encoded: File) {
+	return encoded.size < original.size ? encoded : original;
+}
+
 async function encode(file: File, onProgress: (progress: VideoEncodingProgress) => void) {
 	onProgress({ phase: 'loading', progress: 0, etaSeconds: null });
-	const encoder = await loadFFmpeg();
+	const [encoder, duration] = await Promise.all([loadFFmpeg(), getVideoDuration(file)]);
 	const inputPath = `input.${file.name.match(/\.([a-z0-9]+)$/i)?.[1] ?? 'mp4'}`;
 	const outputPath = 'compressed.mp4';
-	const startedAt = performance.now();
+	let encodingStartedAt = 0;
+	let lastFraction = 0;
 
-	const handleProgress = ({ progress }: { progress: number }) => {
-		const fraction = Math.max(0, Math.min(1, Number.isFinite(progress) ? progress : 0));
-		const elapsedSeconds = (performance.now() - startedAt) / 1000;
+	const reportProgress = (rawFraction: number) => {
+		const clamped = Number.isFinite(rawFraction) ? Math.max(0, Math.min(1, rawFraction)) : 0;
+		const fraction = Math.max(lastFraction, clamped);
+		lastFraction = fraction;
+		const elapsedSeconds = encodingStartedAt ? (performance.now() - encodingStartedAt) / 1000 : 0;
 		onProgress({
 			phase: 'encoding',
 			progress: fraction,
-			etaSeconds: fraction > 0 ? (elapsedSeconds * (1 - fraction)) / fraction : null,
+			etaSeconds:
+				fraction >= 0.02 && elapsedSeconds > 0
+					? (elapsedSeconds * (1 - fraction)) / fraction
+					: null,
 		});
 	};
 
-	encoder.on('progress', handleProgress);
+	const handleProgress = ({ progress, time }: { progress: number; time: number }) => {
+		const timeFraction = duration && time > 0 ? time / 1_000_000 / duration : Number.NaN;
+		reportProgress(Number.isFinite(timeFraction) ? timeFraction : progress);
+	};
+
 	try {
 		await encoder.writeFile(inputPath, new Uint8Array(await file.arrayBuffer()));
 		onProgress({ phase: 'encoding', progress: 0, etaSeconds: null });
+		encodingStartedAt = performance.now();
+		encoder.on('progress', handleProgress);
 		const exitCode = await encoder.exec([
 			'-i',
 			inputPath,
@@ -86,6 +110,7 @@ async function encode(file: File, onProgress: (progress: VideoEncodingProgress) 
 			outputPath,
 		]);
 		if (exitCode !== 0) throw new Error('Video encoding failed.');
+		onProgress({ phase: 'finalizing', progress: 1, etaSeconds: 0 });
 
 		const data = await encoder.readFile(outputPath);
 		if (typeof data === 'string') throw new Error('The encoded video could not be read.');
@@ -95,8 +120,11 @@ async function encode(file: File, onProgress: (progress: VideoEncodingProgress) 
 		});
 		await encoder.deleteFile(inputPath);
 		await encoder.deleteFile(outputPath);
-		onProgress({ phase: 'encoding', progress: 1, etaSeconds: 0 });
-		return encodedFile;
+		return {
+			file: pickSmallerFile(file, encodedFile),
+			original: file,
+			encoded: encodedFile,
+		} satisfies VideoEncodingResult;
 	} catch (error) {
 		encoder.terminate();
 		if (ffmpeg === encoder) {

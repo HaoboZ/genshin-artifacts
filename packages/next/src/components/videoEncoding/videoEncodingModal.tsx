@@ -5,14 +5,19 @@ import { useSnackbar } from 'notistack';
 import { useEffect, useRef, useState } from 'react';
 
 import reportError from '@/helpers/reportError';
+import { formatFileSize } from '@/helpers/formatFileSize';
 import DialogWrapper from '@/providers/modal/dialogWrapper';
 import useModalControls from '@/providers/modal/useModalControls';
 
-import { encodeVideo, type VideoEncodingProgress } from './encodeVideo';
+import {
+	encodeVideo,
+	type VideoEncodingProgress,
+	type VideoEncodingResult,
+} from './encodeVideo';
 
 type Props = {
 	file: File;
-	onComplete: (file: File) => void;
+	onComplete: (result: VideoEncodingResult) => void;
 	onError?: () => void;
 };
 
@@ -34,8 +39,8 @@ export default function VideoEncodingModal({ file, onComplete, onError }: Props)
 		encodeVideo(file, (nextProgress) => {
 			setProgress(nextProgress);
 		}).then(
-			(encodedFile) => {
-				onComplete(encodedFile);
+			(result) => {
+				onComplete(result);
 				closeModal();
 			},
 			(encodingError) => {
@@ -57,24 +62,29 @@ export default function VideoEncodingModal({ file, onComplete, onError }: Props)
 			<DialogTitle>Preparing Video</DialogTitle>
 			<DialogContent>
 				<Stack spacing={2}>
-					<Typography>{file.name}</Typography>
+					<Stack spacing={0.5}>
+						<Typography>{file.name}</Typography>
+						<Typography variant='body2' color='text.secondary'>
+							{formatFileSize(file.size)}
+						</Typography>
+					</Stack>
 					<LinearProgress
 						variant={progress.phase === 'loading' ? 'indeterminate' : 'determinate'}
 						value={progress.progress * 100}
 					/>
-					<Typography variant='body2'>
-						{progress.phase === 'loading'
-							? 'Loading video encoder...'
-							: `Encoding: ${Math.round(progress.progress * 100)}%${
-									progress.etaSeconds !== null
-										? ` - about ${formatTime(progress.etaSeconds)} remaining`
-										: ''
-								}`}
-					</Typography>
+					<Typography variant='body2'>{getStatusText(progress)}</Typography>
 				</Stack>
 			</DialogContent>
 		</DialogWrapper>
 	);
+}
+
+function getStatusText({ phase, progress, etaSeconds }: VideoEncodingProgress) {
+	if (phase === 'loading') return 'Loading video encoder...';
+	if (phase === 'finalizing') return 'Finalizing video...';
+	return `Encoding: ${Math.round(progress * 100)}%${
+		etaSeconds !== null ? ` - about ${formatTime(etaSeconds)} remaining` : ''
+	}`;
 }
 
 function formatTime(seconds: number) {

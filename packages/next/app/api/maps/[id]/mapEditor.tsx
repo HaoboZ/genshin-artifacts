@@ -27,8 +27,10 @@ import { pick } from 'remeda';
 
 import { RouteRenderExtra, RouteRenderPath, RouteRenderPoint } from '@/app/farming/[id]/render';
 import FormattedTextField from '@/components/formattedTextField';
+import VideoFileSize from '@/components/videoFileSize';
 import VideoPlayer from '@/components/videoPlayer';
 import useHistory from '@/hooks/useHistory';
+import { resolveAssetUrl } from '@/helpers/resolveAssetUrl';
 
 import { type MapData, type Text } from '../../routes/types';
 
@@ -105,14 +107,6 @@ export default function MapEditor({
 		i === selectedPointIndex ? { ...point, extra: 'hover' } : point,
 	);
 
-	const resolveAssetUrl = (value?: string) => {
-		if (!value) return undefined;
-		if (value.startsWith('http') || value.startsWith('blob:') || value.startsWith('data:')) {
-			return value;
-		}
-		return `${process.env.NEXT_PUBLIC_ROUTE_URL}/assets/${value}`;
-	};
-
 	return (
 		<Fragment>
 			<Grid size={{ xs: 12, sm: 6 }}>
@@ -121,6 +115,16 @@ export default function MapEditor({
 						expandIcon={<ExpandMoreIcon />}
 						slotProps={{ content: { component: 'h3' } }}>
 						Video: {time.toFixed(2)}s
+						{mapData.video && (
+							<>
+								{' · '}
+								<VideoFileSize
+									url={resolveAssetUrl(mapData.video)}
+									variant='caption'
+									color='text.secondary'
+								/>
+							</>
+						)}
 					</AccordionSummary>
 					<AccordionDetails>
 						<VideoPlayer ref={videoRef} src={resolveAssetUrl(mapData.video)} seekFrames={1} />
