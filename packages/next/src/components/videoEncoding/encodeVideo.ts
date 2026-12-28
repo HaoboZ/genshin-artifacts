@@ -170,3 +170,16 @@ async function encode(
 	}
 }
 
+
+export function encodeVideo(
+	file: File,
+	onProgress: (progress: VideoEncodingProgress) => void,
+	signal?: AbortSignal,
+) {
+	const result = encodingQueue.then(() => encode(file, onProgress, signal));
+	encodingQueue = result.then(
+		() => undefined,
+		() => undefined,
+	);
+	return result;
+}
