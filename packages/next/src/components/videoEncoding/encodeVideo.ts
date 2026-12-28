@@ -17,6 +17,9 @@ export type VideoEncodingResult = {
 };
 
 const CORE_BASE_URL = 'https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.13.0/dist/esm';
+const ETA_WARMUP_SECONDS = 3;
+const ETA_MIN_WINDOW_SECONDS = 1;
+const ETA_MAX_WINDOW_SECONDS = 10;
 
 let ffmpeg: FFmpeg | undefined;
 let loading: Promise<void> | undefined;
@@ -91,6 +94,7 @@ async function encode(
 		const outputPath = 'compressed.mp4';
 		let encodingStartedAt = 0;
 		let lastFraction = 0;
+		const progressSamples: { time: number; fraction: number }[] = [];
 
 		const reportProgress = (rawFraction: number) => {
 			const clamped = Number.isFinite(rawFraction) ? Math.max(0, Math.min(1, rawFraction)) : 0;
@@ -99,13 +103,26 @@ async function encode(
 			const elapsedSeconds = encodingStartedAt
 				? (performance.now() - encodingStartedAt) / 1000
 				: 0;
+			let etaSeconds: number | null = null;
+			if (encodingStartedAt && elapsedSeconds >= ETA_WARMUP_SECONDS) {
+				progressSamples.push({ time: elapsedSeconds, fraction });
+				const windowStart = elapsedSeconds - ETA_MAX_WINDOW_SECONDS;
+				while (progressSamples.length > 2 && progressSamples[1].time <= windowStart) {
+					progressSamples.shift();
+				}
+				if (progressSamples.length >= 2) {
+					const oldest = progressSamples[0];
+					const deltaTime = elapsedSeconds - oldest.time;
+					const deltaFraction = fraction - oldest.fraction;
+					if (deltaTime >= ETA_MIN_WINDOW_SECONDS && deltaFraction > 0) {
+						etaSeconds = (1 - fraction) / (deltaFraction / deltaTime);
+					}
+				}
+			}
 			onProgress({
 				phase: 'encoding',
 				progress: fraction,
-				etaSeconds:
-					fraction >= 0.02 && elapsedSeconds > 0
-						? (elapsedSeconds * (1 - fraction)) / fraction
-						: null,
+				etaSeconds,
 			});
 		};
 
