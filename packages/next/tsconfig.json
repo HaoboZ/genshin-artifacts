@@ -23,5 +23,5 @@
 		"**/*.*js",
 		"**/*.jsx"
 	],
-	"exclude": ["node_modules", ".next"]
+	"exclude": ["node_modules", ".next", "**/*.test.ts"]
 }
