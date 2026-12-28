@@ -47,3 +47,13 @@ export type Text = {
 	y: number;
 	fontSize?: number;
 };
+
+export type MapSortKey =
+	'name' | 'owner' | 'notes' | 'type' | 'background' | 'spots' | 'mora' | 'time' | 'efficiency';
+
+export type PaginatedMapsResponse = {
+	items: MapData[];
+	total: number;
+	page: number;
+	pageSize: number;
+};

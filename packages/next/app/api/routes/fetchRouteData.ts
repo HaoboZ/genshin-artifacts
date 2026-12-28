@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-import type { MapData, RouteData } from './types';
+import type { MapData, MapSortKey, PaginatedMapsResponse, RouteData } from './types';
 
 function endpoint(path: string) {
 	const baseUrl = process.env.NEXT_PUBLIC_ROUTE_URL;
@@ -23,9 +23,45 @@ export async function fetchRoute(id: string) {
 	return data;
 }
 
-export async function fetchMaps() {
-	const { data } = await axios.get<MapData[]>(mapsUrl());
+type MapListOptions = {
+	search?: string;
+	moraOnly?: boolean;
+	page?: number;
+	pageSize?: number;
+	sortBy?: MapSortKey;
+	sortDir?: 'asc' | 'desc';
+};
+
+export async function fetchMapList({
+	search = '',
+	moraOnly = false,
+	page = 0,
+	pageSize = 25,
+	sortBy = 'name',
+	sortDir = 'asc',
+}: MapListOptions = {}) {
+	const { data } = await axios.get<PaginatedMapsResponse>(mapsUrl(), {
+		params: {
+			search,
+			...(moraOnly ? { mora_only: 'true' } : {}),
+			page,
+			page_size: pageSize,
+			sort_by: sortBy,
+			sort_dir: sortDir,
+		},
+	});
 	return data;
+}
+
+export async function fetchMaps() {
+	const pageSize = 100;
+	const items: MapData[] = [];
+	for (let page = 0; ; page += 1) {
+		const { items: pageItems, total } = await fetchMapList({ page, pageSize });
+		items.push(...pageItems);
+		if (items.length >= total || pageItems.length === 0) break;
+	}
+	return items;
 }
 
 export async function fetchMap(id: string) {

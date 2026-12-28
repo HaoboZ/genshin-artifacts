@@ -1,7 +1,9 @@
 import {
 	type BackgroundType,
 	type MapData,
+	type MapSortKey,
 	type MapType,
+	type PaginatedMapsResponse,
 	type PaginatedSpeedResponse,
 	type Point,
 	type RouteData,
@@ -171,13 +173,86 @@ export async function deleteRouteFromDb(env: Env, id: string) {
 	if (!result.meta.changes) throw error('Route not found', 404);
 }
 
-export async function getAllMapsFromDb(env: Env) {
-	const result = await env.DB.prepare(
+const MAP_SORT_COLUMNS: Record<MapSortKey, string> = {
+	name: 'name',
+	owner: 'owner',
+	notes: 'notes',
+	type: 'type',
+	background: 'background',
+	spots: 'spots',
+	mora: 'mora',
+	time: 'time',
+	efficiency: 'efficiency',
+};
+
+const MAP_NUMERIC_SORT_KEYS = new Set<MapSortKey>(['spots', 'mora', 'time', 'efficiency']);
+
+export async function getMapsListFromDb(
+	env: Env,
+	{
+		search = '',
+		moraOnly = false,
+		page = 0,
+		pageSize = 25,
+		sortBy = 'name',
+		sortDir = 'asc',
+	}: {
+		search?: string;
+		moraOnly?: boolean;
+		page?: number;
+		pageSize?: number;
+		sortBy?: MapSortKey;
+		sortDir?: 'asc' | 'desc';
+	} = {},
+): Promise<PaginatedMapsResponse> {
+	const safePage = Number.isInteger(page) && page >= 0 ? page : 0;
+	const safePageSize = Number.isInteger(pageSize) ? Math.min(Math.max(pageSize, 1), 100) : 25;
+	const orderColumn = MAP_SORT_COLUMNS[sortBy] ?? 'name';
+	const orderDir = sortDir === 'desc' ? 'DESC' : 'ASC';
+	const orderExpression = MAP_NUMERIC_SORT_KEYS.has(sortBy)
+		? `COALESCE(${orderColumn}, 0)`
+		: `COALESCE(${orderColumn}, '') COLLATE NOCASE`;
+	const query = search.trim().toLowerCase();
+
+	const conditions: string[] = [];
+	const whereParams: string[] = [];
+	if (query) {
+		conditions.push(
+			`(LOWER(COALESCE(name, '')) LIKE ?
+				OR LOWER(COALESCE(notes, '')) LIKE ?
+				OR LOWER(COALESCE(type, '')) LIKE ?
+				OR LOWER(COALESCE(background, '')) LIKE ?
+				OR LOWER(REPLACE(CASE WHEN background IS NULL OR background = '' THEN 'None' ELSE background END, '_', ' ')) LIKE ?)`,
+		);
+		const likeParam = `%${query}%`;
+		whereParams.push(likeParam, likeParam, likeParam, likeParam, likeParam);
+	}
+	if (moraOnly) {
+		conditions.push(`COALESCE(spots, 0) = COALESCE(mora, 0)`);
+	}
+	const whereClause = conditions.length ? `WHERE ${conditions.join(' AND ')}` : '';
+
+	const countRow = await env.DB.prepare(`SELECT COUNT(*) AS total FROM maps ${whereClause}`)
+		.bind(...whereParams)
+		.first<{ total: number }>();
+	const total = countRow?.total ?? 0;
+
+	const rows = await env.DB.prepare(
 		`SELECT id, name, owner, notes, type, text, background, spots, mora, time, efficiency, x, y, image, video, points
 		 FROM maps
-		 ORDER BY name, id`,
-	).all<MapRow>();
-	return result.results.map((row) => mapRowToMapData(row));
+		 ${whereClause}
+		 ORDER BY ${orderExpression} ${orderDir}${orderColumn === 'name' ? '' : `, COALESCE(name, '') COLLATE NOCASE ASC`}, id ASC
+		 LIMIT ? OFFSET ?`,
+	)
+		.bind(...whereParams, safePageSize, safePage * safePageSize)
+		.all<MapRow>();
+
+	return {
+		items: rows.results.map(mapRowToMapData),
+		total,
+		page: safePage,
+		pageSize: safePageSize,
+	};
 }
 
 export async function getMapFromDb(env: Env, id: string) {

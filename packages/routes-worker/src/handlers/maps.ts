@@ -1,9 +1,22 @@
 import { nanoid } from 'nanoid';
 
 import type { AuthUser } from '../auth';
-import { getAllMapsFromDb, saveMapToDb } from '../db';
+import { getMapsListFromDb, saveMapToDb } from '../db';
+import type { MapSortKey } from '../types';
 import { cacheableJson, error, invalidateResourceCache, json } from '../utils';
 import { handleMapIdEndpoint, parseMapBody } from './mapId';
+
+const MAP_SORT_KEYS: MapSortKey[] = [
+	'name',
+	'owner',
+	'notes',
+	'type',
+	'background',
+	'spots',
+	'mora',
+	'time',
+	'efficiency',
+];
 
 export async function handleMapsEndpoint(
 	request: Request,
@@ -18,7 +31,24 @@ export async function handleMapsEndpoint(
 
 	switch (request.method) {
 		case 'GET': {
-			return cacheableJson(() => getAllMapsFromDb(env));
+			const url = new URL(request.url);
+			const search = url.searchParams.get('search') ?? '';
+			const moraOnly = url.searchParams.get('mora_only') === 'true';
+			const page = Number.parseInt(url.searchParams.get('page') ?? '0', 10);
+			const pageSize = Number.parseInt(url.searchParams.get('page_size') ?? '25', 10);
+			const sortByParam = url.searchParams.get('sort_by') as MapSortKey | null;
+			const sortBy = sortByParam && MAP_SORT_KEYS.includes(sortByParam) ? sortByParam : 'name';
+			const sortDir = url.searchParams.get('sort_dir') === 'desc' ? 'desc' : 'asc';
+			return cacheableJson(() =>
+				getMapsListFromDb(env, {
+					search,
+					moraOnly,
+					page: Number.isNaN(page) ? 0 : page,
+					pageSize: Number.isNaN(pageSize) ? 25 : pageSize,
+					sortBy,
+					sortDir,
+				}),
+			);
 		}
 		case 'POST': {
 			const mapData = await parseMapBody(request, nanoid());

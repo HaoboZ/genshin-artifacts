@@ -11,68 +11,105 @@ import {
 	Switch,
 	TextField,
 } from '@mui/material';
-import { DataGrid, type GridSortModel } from '@mui/x-data-grid';
+import { DataGrid, type GridPaginationModel, type GridSortModel } from '@mui/x-data-grid';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { useMemo, useState } from 'react';
-import { sortBy, toTitleCase } from 'remeda';
+import { useEffect, useMemo, useState } from 'react';
 
 import { useModal } from '@/providers/modal';
 import dynamicModal from '@/providers/modal/dynamicModal';
 
-import { type MapData } from '../routes/types';
+import { type MapSortKey, type PaginatedMapsResponse } from '../routes/types';
 import { deleteMap } from './actions';
-import { mapColumns, type SortKey } from './columns';
+import { mapColumns } from './columns';
 
 const AddMapDataModal = dynamicModal(() => import('./addMapDataModal'));
 const EditMapDataModal = dynamicModal(() => import('./editMapDataModal'));
 
-export default function MapList({ items }: { items: MapData[] }) {
+export default function MapList({
+	data,
+	search: initialSearch,
+	moraOnly,
+	sortBy,
+	sortDir,
+}: {
+	data: PaginatedMapsResponse;
+	search: string;
+	moraOnly: boolean;
+	sortBy: MapSortKey;
+	sortDir: 'asc' | 'desc';
+}) {
 	const router = useRouter();
 	const { showModal } = useModal();
 
-	const [sortKey, setSortKey] = useState<SortKey>('name');
-	const [direction, setDirection] = useState<'asc' | 'desc'>('asc');
-	const [search, setSearch] = useState('');
-	const [moraOnly, setMoraOnly] = useState(false);
+	const [searchInput, setSearchInput] = useState(initialSearch);
 
-	const filteredItems = useMemo(() => {
-		const query = search.trim().toLowerCase();
-		return items.filter((item) => {
-			const location = toTitleCase(item.background || 'None');
-			const type = toTitleCase(item.type || '');
-			const matchesSearch =
-				!query ||
-				[item.name, location, item.notes ?? '', type].some((value) =>
-					value.toLowerCase().includes(query),
-				);
-			const matchesSpotsMora = !moraOnly || Number(item.spots ?? 0) === Number(item.mora ?? 0);
-			return matchesSearch && matchesSpotsMora;
-		});
-	}, [items, search, moraOnly]);
+	useEffect(() => {
+		setSearchInput(initialSearch);
+	}, [initialSearch]);
 
-	const sortedItems = useMemo(() => {
-		const numericSortKeys: SortKey[] = ['spots', 'mora', 'time', 'efficiency'];
-		return sortBy(filteredItems, [
-			(item) =>
-				numericSortKeys.includes(sortKey)
-					? Number(item[sortKey] ?? 0)
-					: String(item[sortKey] ?? ''),
-			direction,
-		]);
-	}, [filteredItems, sortKey, direction]);
+	const updateQuery = (next: {
+		search?: string;
+		moraOnly?: boolean;
+		page?: number;
+		pageSize?: number;
+		sortBy?: MapSortKey;
+		sortDir?: 'asc' | 'desc';
+	}) => {
+		const params = new URLSearchParams();
+		const q = next.search ?? initialSearch;
+		const mo = next.moraOnly ?? moraOnly;
+		const p = next.page ?? data.page;
+		const ps = next.pageSize ?? data.pageSize;
+		const sb = next.sortBy ?? sortBy;
+		const sd = next.sortDir ?? sortDir;
+
+		if (q.trim()) params.set('search', q.trim());
+		if (mo) params.set('mora_only', 'true');
+		if (p > 0) params.set('page', String(p));
+		if (ps !== 25) params.set('page_size', String(ps));
+		if (sb !== 'name') params.set('sort_by', sb);
+		if (sd !== 'asc') params.set('sort_dir', sd);
+
+		const qs = params.toString();
+		router.replace(qs ? `/api/maps?${qs}` : '/api/maps');
+	};
+
+	useEffect(() => {
+		const trimmed = searchInput.trim();
+		if (trimmed === initialSearch.trim()) return;
+		const timer = setTimeout(() => {
+			updateQuery({ search: trimmed, page: 0 });
+		}, 300);
+		return () => clearTimeout(timer);
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [searchInput]);
 
 	const handleSortModelChange = (model: GridSortModel) => {
-		if (!model.length) {
-			setSortKey('name');
-			setDirection('asc');
+		if (!model.length || !model[0].sort) {
+			updateQuery({ sortBy: 'name', sortDir: 'asc', page: 0 });
 			return;
 		}
-		const { field, sort } = model[0];
-		if (!sort) return;
-		setSortKey(field as SortKey);
-		setDirection(sort);
+		updateQuery({
+			sortBy: model[0].field as MapSortKey,
+			sortDir: model[0].sort,
+			page: 0,
+		});
 	};
+
+	const handlePaginationModelChange = (model: GridPaginationModel) => {
+		updateQuery({ page: model.page, pageSize: model.pageSize });
+	};
+
+	const paginationModel = useMemo<GridPaginationModel>(
+		() => ({ page: data.page, pageSize: data.pageSize }),
+		[data.page, data.pageSize],
+	);
+
+	const sortModel = useMemo<GridSortModel>(
+		() => [{ field: sortBy, sort: sortDir }],
+		[sortBy, sortDir],
+	);
 
 	const columns = useMemo(() => {
 		return [
@@ -99,7 +136,11 @@ export default function MapList({ items }: { items: MapData[] }) {
 								e.stopPropagation();
 								if (!confirm(`Delete map "${row.name}"?`)) return;
 								await deleteMap(row.id);
-								router.refresh();
+								if (data.items.length === 1 && data.page > 0) {
+									updateQuery({ page: data.page - 1 });
+								} else {
+									router.refresh();
+								}
 							}}>
 							<DeleteIcon fontSize='small' color='error' />
 						</IconButton>
@@ -108,7 +149,7 @@ export default function MapList({ items }: { items: MapData[] }) {
 			},
 		];
 		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, []);
+	}, [data.page, data.items.length, initialSearch, moraOnly, sortBy, sortDir]);
 
 	return (
 		<Container sx={{ pb: 2 }}>
@@ -128,8 +169,8 @@ export default function MapList({ items }: { items: MapData[] }) {
 					size='small'
 					label='Search'
 					placeholder='Name, Location, Notes, Type'
-					value={search}
-					onChange={(e) => setSearch(e.target.value)}
+					value={searchInput}
+					onChange={(e) => setSearchInput(e.target.value)}
 					sx={{ minWidth: 300 }}
 				/>
 				<FormControlLabel
@@ -137,7 +178,7 @@ export default function MapList({ items }: { items: MapData[] }) {
 						<Switch
 							size='small'
 							checked={moraOnly}
-							onChange={(event) => setMoraOnly(event.target.checked)}
+							onChange={(event) => updateQuery({ moraOnly: event.target.checked, page: 0 })}
 						/>
 					}
 					label='Mora Only'
@@ -150,11 +191,16 @@ export default function MapList({ items }: { items: MapData[] }) {
 				</Button>
 			</Stack>
 			<DataGrid
-				rows={sortedItems}
+				rows={data.items}
+				rowCount={data.total}
 				columns={columns}
 				density='compact'
+				paginationMode='server'
 				sortingMode='server'
-				sortModel={[{ field: sortKey, sort: direction }]}
+				pageSizeOptions={[10, 25, 50, 100]}
+				paginationModel={paginationModel}
+				onPaginationModelChange={handlePaginationModelChange}
+				sortModel={sortModel}
 				onSortModelChange={handleSortModelChange}
 				onRowClick={({ row }) => router.push(`/api/maps/${row.id}`)}
 				sx={{
