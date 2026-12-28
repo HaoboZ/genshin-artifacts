@@ -19,9 +19,9 @@ type Props = {
 
 export default function VideoEncodingModal({ file, onComplete, onError }: Props) {
 	const { enqueueSnackbar } = useSnackbar();
-	const { closeModal } = useModalControls();
+	const { closeModal, events } = useModalControls();
 
-	const started = useRef(false);
+	const started = useRef(false);\n\tconst settled = useRef(false);\n\tconst abortController = useRef<AbortController | null>(null);
 	const [progress, setProgress] = useState<VideoEncodingProgress>({
 		phase: 'loading',
 		progress: 0,
