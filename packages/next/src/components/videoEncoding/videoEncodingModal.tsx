@@ -21,7 +21,8 @@ export default function VideoEncodingModal({ file, onComplete, onError }: Props)
 	const { enqueueSnackbar } = useSnackbar();
 	const { closeModal, events } = useModalControls();
 
-	const started = useRef(false);\n\tconst settled = useRef(false);\n\tconst abortController = useRef<AbortController | null>(null);
+	const started = useRef(false);
+	const settled = useRef(false);
 	const [progress, setProgress] = useState<VideoEncodingProgress>({
 		phase: 'loading',
 		progress: 0,
@@ -29,24 +30,43 @@ export default function VideoEncodingModal({ file, onComplete, onError }: Props)
 	});
 
 	useEffect(() => {
-		if (started.current) return;
-		started.current = true;
+		const controller = new AbortController();
+		const handleClose = () => {
+			if (settled.current) return;
+			settled.current = true;
+			controller.abort();
+			onError?.();
+		};
 
-		encodeVideo(file, (nextProgress) => {
-			setProgress(nextProgress);
-		}).then(
-			(result) => {
-				onComplete(result);
-				closeModal();
-			},
-			(encodingError) => {
-				reportError(encodingError, enqueueSnackbar);
-				onError?.();
-				closeModal();
-			},
-		);
+		events.on('close', handleClose);
+
+		if (!started.current) {
+			started.current = true;
+			void encodeVideo(file, setProgress, controller.signal).then(
+				(result) => {
+					if (settled.current) return;
+					settled.current = true;
+					onComplete(result);
+					closeModal();
+				},
+				(encodingError: unknown) => {
+					if (settled.current) return;
+					settled.current = true;
+					if (!(encodingError instanceof DOMException && encodingError.name === 'AbortError')) {
+						reportError(encodingError, enqueueSnackbar);
+					}
+					onError?.();
+					closeModal();
+				},
+			);
+		}
+
+		return () => {
+			events.off('close', handleClose);
+		};
+		// Modal props and controls belong to this modal instance.
 		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [file, onComplete]);
+	}, []);
 
 	return (
 		<DialogWrapper
