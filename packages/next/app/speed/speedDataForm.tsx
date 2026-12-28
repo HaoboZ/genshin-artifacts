@@ -9,6 +9,7 @@ import {
 	FormControl,
 	FormLabel,
 	Grid,
+	IconButton,
 	TextField,
 	Tooltip,
 } from '@mui/material';
@@ -28,6 +29,7 @@ import dynamicModal from '@/providers/modal/dynamicModal';
 import { createSpeed, updateSpeed } from './actions';
 import { resolveSpeedVideoUrl } from './fetchSpeedData';
 import { extractSpeedMeasurements } from './speedOcr';
+import SpeedRecordingModal from './speedRecordingModal';
 import { type SpeedData } from './types';
 import { uploadSpeedVideo } from './uploadSpeedVideo';
 
@@ -188,7 +190,16 @@ export default function SpeedDataForm({
 						</Grid>
 						<Grid size={12}>
 							<FormControl fullWidth>
-								<FormLabel>Upload Video (Miliastra Stage: 24698908261)</FormLabel>
+								<FormLabel sx={{ display: 'inline-flex', alignItems: 'center' }}>
+									Upload Video
+									<IconButton
+										type='button'
+										size='small'
+										color='inherit'
+										onClick={() => showModal(SpeedRecordingModal)}>
+										<HelpOutlineIcon fontSize='small' />
+									</IconButton>
+								</FormLabel>
 								<TextField
 									type='file'
 									disabled={isEncoding}

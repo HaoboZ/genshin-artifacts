@@ -169,7 +169,7 @@ export default function SpeedList({
 					fullWidth={false}
 					size='small'
 					label='Search'
-					placeholder='Name, Characters, Notes, Owner'
+					placeholder='Name, Characters, Notes'
 					value={searchInput}
 					onChange={(e) => setSearchInput(e.target.value)}
 					sx={{ minWidth: 300 }}

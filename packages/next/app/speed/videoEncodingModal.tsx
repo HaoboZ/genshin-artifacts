@@ -60,7 +60,7 @@ export default function VideoEncodingModal({ file, onComplete }: Props) {
 							? 'Loading video encoder...'
 							: `Encoding: ${Math.round(progress.progress * 100)}%${
 									progress.etaSeconds !== null
-										? ` · about ${formatTime(progress.etaSeconds)} remaining`
+										? ` - about ${formatTime(progress.etaSeconds)} remaining`
 										: ''
 								}`}
 					</Typography>
