@@ -209,22 +209,23 @@ export default function SpeedDataForm({
 										e.target.value = '';
 										if (!selectedFile) return;
 
-										setValue('file', selectedFile);
-										setIsEncoding(true);
+									setIsEncoding(true);
 
-										showModal(VideoEncodingModal, {
-											props: {
-												file: selectedFile,
-												onComplete: (encodedFile: File) => {
-													setIsEncoding(false);
-													if (encodedFile.size < selectedFile.size) {
-														setValue('file', encodedFile);
-													} else {
-														setValue('file', selectedFile);
-													}
-												},
+									showModal(VideoEncodingModal, {
+										props: {
+											file: selectedFile,
+											onComplete: (encodedFile: File) => {
+												setIsEncoding(false);
+												setValue(
+													'file',
+													encodedFile.size < selectedFile.size ? encodedFile : selectedFile,
+												);
 											},
-										});
+											onError: () => {
+												setIsEncoding(false);
+											},
+										},
+									});
 
 										try {
 											const measurements = await extractSpeedMeasurements(selectedFile);

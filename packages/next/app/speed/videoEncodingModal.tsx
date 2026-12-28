@@ -13,9 +13,10 @@ import { encodeVideo, type VideoEncodingProgress } from './encodeVideo';
 type Props = {
 	file: File;
 	onComplete: (file: File) => void;
+	onError?: () => void;
 };
 
-export default function VideoEncodingModal({ file, onComplete }: Props) {
+export default function VideoEncodingModal({ file, onComplete, onError }: Props) {
 	const { enqueueSnackbar } = useSnackbar();
 	const { closeModal } = useModalControls();
 
@@ -39,6 +40,7 @@ export default function VideoEncodingModal({ file, onComplete }: Props) {
 			},
 			(encodingError) => {
 				reportError(encodingError, enqueueSnackbar);
+				onError?.();
 				closeModal();
 			},
 		);
@@ -46,7 +48,12 @@ export default function VideoEncodingModal({ file, onComplete }: Props) {
 	}, [file, onComplete]);
 
 	return (
-		<DialogWrapper maxWidth='xs'>
+		<DialogWrapper
+			maxWidth='xs'
+			onClose={(_event, reason) => {
+				if (reason === 'backdropClick' || reason === 'escapeKeyDown') return;
+				closeModal();
+			}}>
 			<DialogTitle>Preparing Video</DialogTitle>
 			<DialogContent>
 				<Stack spacing={2}>

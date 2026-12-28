@@ -99,7 +99,7 @@ export default function SpeedDetail({
 						</Grid>
 						<Grid size={4}>
 							<Typography variant='caption'>Max Velocity</Typography>
-							<Typography>{speedData.maxVelocity ?? '-'} m/s</Typography>
+							<Typography>{speedData.maxVelocity ? `${speedData.maxVelocity} m/s` : '-'}</Typography>
 						</Grid>
 						{speedData.notes && (
 							<Stack spacing={0.5}>

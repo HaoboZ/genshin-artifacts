@@ -349,10 +349,10 @@ export async function getSpeedListFromDb(
 	const whereParams: string[] = [];
 	if (query) {
 		conditions.push(
-			`(LOWER(name) LIKE ? OR LOWER(COALESCE(notes, '')) LIKE ? OR LOWER(COALESCE(characters, '')) LIKE ? OR LOWER(COALESCE(owner, '')) LIKE ?)`,
+			`(LOWER(name) LIKE ? OR LOWER(COALESCE(notes, '')) LIKE ? OR LOWER(COALESCE(characters, '')) LIKE ?)`,
 		);
 		const likeParam = `%${query}%`;
-		whereParams.push(likeParam, likeParam, likeParam, likeParam);
+		whereParams.push(likeParam, likeParam, likeParam);
 	}
 	if (singleCharacter) {
 		conditions.push(`json_array_length(COALESCE(characters, '[]')) = 1`);
