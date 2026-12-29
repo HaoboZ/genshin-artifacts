@@ -17,6 +17,9 @@ export default function SpeedRecordingModal() {
 			<DialogContent>
 				<Stack spacing={1}>
 					<Typography>
+						Requires login in Settings page with Google to prevent spamming.
+					</Typography>
+					<Typography>
 						Record a speed run on the Miliastra stage for your server, then upload the video
 						in the form.
 					</Typography>
