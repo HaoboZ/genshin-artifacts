@@ -1,6 +1,6 @@
 'use client';
 
-import { Add as AddIcon } from '@mui/icons-material';
+import { Add as AddIcon, HelpOutlined as HelpOutlineIcon } from '@mui/icons-material';
 import {
 	Button,
 	Chip,
@@ -28,6 +28,7 @@ import dynamicModal from '@/providers/modal/dynamicModal';
 import { type CharacterCountFilter, type PaginatedSpeedResponse, type SpeedSortKey } from './types';
 
 const AddSpeedDataModal = dynamicModal(() => import('./addSpeedDataModal'));
+const SpeedRecordingModal = dynamicModal(() => import('./speedRecordingModal'));
 
 export default function SpeedList({
 	data,
@@ -36,6 +37,7 @@ export default function SpeedList({
 	sortBy,
 	sortDir,
 	isAdmin,
+	showHelp,
 }: {
 	data: PaginatedSpeedResponse;
 	search: string;
@@ -43,12 +45,20 @@ export default function SpeedList({
 	sortBy: SpeedSortKey;
 	sortDir: 'asc' | 'desc';
 	isAdmin: boolean;
+	showHelp: boolean;
 }) {
 	const router = useRouter();
 	const { showModal } = useModal();
 
 	const [searchInput, setSearchInput] = useState(initialSearch);
 	const [selectedIds, setSelectedIds] = useState<string[]>([]);
+
+	useEffect(() => {
+		if (!showHelp) return;
+		showModal(SpeedRecordingModal, { id: 'help' });
+		updateQuery({});
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [showHelp]);
 
 	useEffect(() => {
 		setSearchInput(initialSearch);
@@ -184,6 +194,12 @@ export default function SpeedList({
 					startIcon={<AddIcon />}
 					onClick={() => showModal(AddSpeedDataModal)}>
 					Add Speed
+				</Button>
+				<Button
+					variant='outlined'
+					startIcon={<HelpOutlineIcon />}
+					onClick={() => showModal(SpeedRecordingModal)}>
+					Help
 				</Button>
 				<TextField
 					fullWidth={false}

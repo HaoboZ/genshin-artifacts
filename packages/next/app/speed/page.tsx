@@ -26,10 +26,12 @@ export default async function SpeedListPage({
 		page_size?: string;
 		sort_by?: string;
 		sort_dir?: string;
+		help?: string;
 	}>;
 }) {
 	const params = await searchParams;
 	const search = params.search ?? '';
+	const showHelp = params.help === 'true' || params.help === '1' || params.help === '';
 	const characterCount: CharacterCountFilter =
 		params.character_count === 'single' || params.character_count === 'multi'
 			? params.character_count
@@ -54,6 +56,7 @@ export default async function SpeedListPage({
 			sortBy={sortBy}
 			sortDir={sortDir}
 			isAdmin={isAdmin}
+			showHelp={showHelp}
 		/>
 	);
 }
