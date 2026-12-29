@@ -1,7 +1,7 @@
 'use client';
 
 import { Add as AddIcon, Delete as DeleteIcon, Edit as EditIcon } from '@mui/icons-material';
-import { Button, Container, IconButton, Paper, Stack, TextField } from '@mui/material';
+import { Button, Container, IconButton, Paper, Stack } from '@mui/material';
 import { DataGrid, type GridColDef, type GridSortModel } from '@mui/x-data-grid';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
@@ -9,6 +9,7 @@ import { useSnackbar } from 'notistack';
 import { useMemo, useState } from 'react';
 import { sortBy } from 'remeda';
 
+import FormattedTextField from '@/components/formattedTextField';
 import useAsyncLoading from '@/components/loaders/useAsyncLoading';
 import { useModal } from '@/providers/modal';
 import dynamicModal from '@/providers/modal/dynamicModal';
@@ -119,7 +120,7 @@ export default function RouteList({ items }: { items: RouteData[] }) {
 					onClick={() => showModal(AddRouteDataModal)}>
 					Add Route
 				</Button>
-				<TextField
+				<FormattedTextField
 					fullWidth={false}
 					size='small'
 					label='Search'

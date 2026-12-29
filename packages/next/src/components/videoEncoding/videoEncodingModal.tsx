@@ -66,6 +66,7 @@ export default function VideoEncodingModal({ file, onComplete, onError }: Props)
 		return () => {
 			events.off('close', handleClose);
 		};
+		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
 
 	return (

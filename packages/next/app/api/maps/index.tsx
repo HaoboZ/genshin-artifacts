@@ -9,13 +9,13 @@ import {
 	Paper,
 	Stack,
 	Switch,
-	TextField,
 } from '@mui/material';
 import { DataGrid, type GridPaginationModel, type GridSortModel } from '@mui/x-data-grid';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useEffect, useMemo, useState } from 'react';
 
+import FormattedTextField from '@/components/formattedTextField';
 import { useModal } from '@/providers/modal';
 import dynamicModal from '@/providers/modal/dynamicModal';
 
@@ -164,7 +164,7 @@ export default function MapList({
 					onClick={() => showModal(AddMapDataModal)}>
 					Add Map
 				</Button>
-				<TextField
+				<FormattedTextField
 					fullWidth={false}
 					size='small'
 					label='Search'

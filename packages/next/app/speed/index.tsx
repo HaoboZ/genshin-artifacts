@@ -22,6 +22,7 @@ import { useRouter } from 'next/navigation';
 import { useEffect, useMemo, useState } from 'react';
 
 import { charactersInfo } from '@/app/api/characters';
+import FormattedTextField from '@/components/formattedTextField';
 import { useModal } from '@/providers/modal';
 import dynamicModal from '@/providers/modal/dynamicModal';
 
@@ -201,7 +202,7 @@ export default function SpeedList({
 					onClick={() => showModal(SpeedRecordingModal)}>
 					Help
 				</Button>
-				<TextField
+				<FormattedTextField
 					fullWidth={false}
 					size='small'
 					label='Search'

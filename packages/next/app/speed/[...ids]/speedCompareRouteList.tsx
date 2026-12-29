@@ -41,7 +41,7 @@ export default function SpeedCompareRouteList({
 								})}
 							</Stack>
 							<ListItemText
-								primary={characterNames.join(', ') || route.name || 'Speed Route'}
+								primary={route.name || characterNames.join(', ')}
 								secondary={`${route.distance ?? '-'} m, ${route.velocity ?? '-'} m/s - ${route.maxVelocity ?? '-'} m/s`}
 								sx={{ minWidth: 0 }}
 							/>
