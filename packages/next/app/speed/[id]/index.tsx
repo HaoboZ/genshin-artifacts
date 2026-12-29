@@ -45,7 +45,7 @@ export default function SpeedDetail({
 					spacing={1}
 					component={Paper}
 					sx={{ p: 1, alignItems: 'center', flexWrap: 'wrap' }}>
-					<PageBack backButton />
+					<PageBack button>Back</PageBack>
 					{canManage && (
 						<Fragment>
 							<AsyncButton

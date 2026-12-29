@@ -1,18 +1,23 @@
 'use client';
 
 import { ArrowBack as ArrowBackIcon } from '@mui/icons-material';
-import { Button } from '@mui/material';
+import { Breadcrumbs, Button, Typography } from '@mui/material';
 import { capitalCase } from 'change-case';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import { type MouseEventHandler, useMemo } from 'react';
+import type { MouseEventHandler, ReactNode } from 'react';
+import { useMemo } from 'react';
+
+import PageLink from './pageLink';
 
 export type PageBackProps = {
 	confirm?: boolean;
 	onClickAction?: MouseEventHandler<HTMLElement>;
 	pathMap?: Record<number, boolean | string>;
 	homeName?: string;
+	button?: boolean;
 	backButton?: boolean;
+	children?: ReactNode;
 };
 
 export default function PageBack({
@@ -20,7 +25,9 @@ export default function PageBack({
 	onClickAction,
 	pathMap,
 	homeName = 'Home',
+	button,
 	backButton,
+	children,
 }: PageBackProps) {
 	const router = useRouter();
 	const pathname = usePathname();
@@ -51,20 +58,39 @@ export default function PageBack({
 	if (backButton) {
 		return (
 			<Button variant='text' startIcon={<ArrowBackIcon />} onClick={clickListener}>
-				Back
+				{children ?? 'Back'}
 			</Button>
 		);
 	}
 
-	const lastRoute = routes[routes.length - 2] ?? { name: homeName, href: '/' };
-	return (
-		<Button
-			variant='text'
-			startIcon={<ArrowBackIcon />}
-			component={Link}
-			href={lastRoute.href}
-			onClick={clickListener}>
-			{lastRoute.name}
-		</Button>
-	);
+	if (button) {
+		const lastRoute = routes[routes.length - 2] ?? { name: homeName, href: '/' };
+		return (
+			<Button
+				variant='text'
+				startIcon={<ArrowBackIcon />}
+				component={Link}
+				href={lastRoute.href}
+				onClick={clickListener}>
+				{children ?? lastRoute.name}
+			</Button>
+		);
+	} else {
+		return (
+			<Breadcrumbs sx={{ pt: 1 }}>
+				<PageLink href='/' onClick={clickListener}>
+					{homeName}
+				</PageLink>
+				{routes.map(({ href, name }, index) => {
+					if (routes.length - 1 === index) return <Typography key={index}>{name}</Typography>;
+					else
+						return (
+							<PageLink key={index} href={href} onClick={clickListener}>
+								{name}
+							</PageLink>
+						);
+				})}
+			</Breadcrumbs>
+		);
+	}
 }
