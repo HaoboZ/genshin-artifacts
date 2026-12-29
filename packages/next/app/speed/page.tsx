@@ -1,3 +1,5 @@
+import { getInitialAccount } from '@/app/settings/getInitialAccount';
+
 import { fetchSpeedList } from './fetchSpeedData';
 import SpeedList from './index';
 import { type CharacterCountFilter, type SpeedSortKey } from './types';
@@ -34,9 +36,13 @@ export default async function SpeedListPage({
 			: 'all';
 	const page = Math.max(0, Number.parseInt(params.page ?? '0', 10) || 0);
 	const pageSize = Math.min(Math.max(Number.parseInt(params.page_size ?? '25', 10) || 25, 1), 100);
-	const sortBy = VALID_SORT_KEYS.includes(params.sort_by as SpeedSortKey)
-		? (params.sort_by as SpeedSortKey)
-		: 'velocity';
+	const account = await getInitialAccount();
+	const isAdmin = !!account?.admin;
+	const sortBy =
+		VALID_SORT_KEYS.includes(params.sort_by as SpeedSortKey) &&
+		(isAdmin || params.sort_by !== 'owner')
+			? (params.sort_by as SpeedSortKey)
+			: 'velocity';
 	const sortDir = params.sort_dir === 'asc' ? 'asc' : 'desc';
 
 	const data = await fetchSpeedList({ search, characterCount, page, pageSize, sortBy, sortDir });
@@ -47,6 +53,7 @@ export default async function SpeedListPage({
 			characterCount={characterCount}
 			sortBy={sortBy}
 			sortDir={sortDir}
+			isAdmin={isAdmin}
 		/>
 	);
 }

@@ -35,12 +35,14 @@ export default function SpeedList({
 	characterCount,
 	sortBy,
 	sortDir,
+	isAdmin,
 }: {
 	data: PaginatedSpeedResponse;
 	search: string;
 	characterCount: CharacterCountFilter;
 	sortBy: SpeedSortKey;
 	sortDir: 'asc' | 'desc';
+	isAdmin: boolean;
 }) {
 	const router = useRouter();
 	const { showModal } = useModal();
@@ -139,6 +141,9 @@ export default function SpeedList({
 				),
 			},
 			{ field: 'name', headerName: 'Name', flex: 1.5, minWidth: 160, sortable: true },
+			...(isAdmin
+				? [{ field: 'owner', headerName: 'Owner', flex: 1, minWidth: 100, sortable: true }]
+				: []),
 			{
 				field: 'distance',
 				headerName: 'Dist (m)',
@@ -164,7 +169,7 @@ export default function SpeedList({
 			},
 			{ field: 'notes', headerName: 'Notes', flex: 1.5, minWidth: 160, sortable: true },
 		],
-		[],
+		[isAdmin],
 	);
 
 	return (
