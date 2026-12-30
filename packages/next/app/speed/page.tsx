@@ -34,14 +34,16 @@ export default async function SpeedListPage({
 	const params = await searchParams;
 	const search = params.search ?? '';
 	const showHelp = params.help === 'true' || params.help === '1' || params.help === '';
+	const account = await getInitialAccount();
+	const isAdmin = !!account?.admin;
 	const characterCount: CharacterCountFilter =
-		params.character_count === 'single' || params.character_count === 'multi'
+		params.character_count === 'single' ||
+		params.character_count === 'multi' ||
+		(isAdmin && params.character_count === 'duplicates')
 			? params.character_count
 			: 'all';
 	const page = Math.max(0, Number.parseInt(params.page ?? '0', 10) || 0);
 	const pageSize = Math.min(Math.max(Number.parseInt(params.page_size ?? '25', 10) || 25, 1), 100);
-	const account = await getInitialAccount();
-	const isAdmin = !!account?.admin;
 	const sortBy =
 		VALID_SORT_KEYS.includes(params.sort_by as SpeedSortKey) &&
 		(isAdmin || params.sort_by !== 'owner')

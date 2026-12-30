@@ -22,27 +22,29 @@ export async function handleSpeedEndpoint(
 			const url = new URL(request.url);
 			const search = url.searchParams.get('search') ?? '';
 			const rawCharacterCount = url.searchParams.get('character_count');
-			const characterCount: CharacterCountFilter =
-				rawCharacterCount === 'single' || rawCharacterCount === 'multi'
-					? rawCharacterCount
-					: 'all';
 			const page = Number.parseInt(url.searchParams.get('page') ?? '0', 10);
 			const pageSize = Number.parseInt(url.searchParams.get('page_size') ?? '25', 10);
 			const sortBy = url.searchParams.get('sort_by') ?? 'velocity';
 			const sortDir = url.searchParams.get('sort_dir') === 'asc' ? 'asc' : 'desc';
 			const authUser = user ?? (await authenticate(request, env));
-			const searchOwner = authUser?.admin ?? false;
+			const isAdmin = authUser?.admin ?? false;
+			const characterCount: CharacterCountFilter =
+				rawCharacterCount === 'single' ||
+				rawCharacterCount === 'multi' ||
+				(isAdmin && rawCharacterCount === 'duplicates')
+					? rawCharacterCount
+					: 'all';
 			const load = () =>
 				getSpeedListFromDb(env, {
 					search,
-					searchOwner,
+					searchOwner: isAdmin,
 					characterCount,
 					page: Number.isNaN(page) ? 0 : page,
 					pageSize: Number.isNaN(pageSize) ? 25 : pageSize,
 					sortBy,
 					sortDir,
 				});
-			return searchOwner ? json(await load()) : cacheableJson(load);
+			return isAdmin ? json(await load()) : cacheableJson(load);
 		}
 		case 'POST': {
 			const contentType = request.headers.get('Content-Type') || '';

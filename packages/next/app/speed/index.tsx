@@ -221,6 +221,7 @@ export default function SpeedList({
 					<ToggleButton value='all'>All</ToggleButton>
 					<ToggleButton value='single'>Single</ToggleButton>
 					<ToggleButton value='multi'>Multi</ToggleButton>
+					{isAdmin && <ToggleButton value='duplicates'>Duplicates</ToggleButton>}
 				</ToggleButtonGroup>
 				<Button
 					variant='outlined'

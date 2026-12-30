@@ -439,6 +439,10 @@ export async function getSpeedListFromDb(
 		conditions.push(`json_array_length(COALESCE(characters, '[]')) = 1`);
 	} else if (characterCount === 'multi') {
 		conditions.push(`json_array_length(COALESCE(characters, '[]')) > 1`);
+	} else if (characterCount === 'duplicates') {
+		conditions.push(
+			`EXISTS (SELECT 1 FROM speed s2 WHERE s2.id != speed.id AND LOWER(TRIM(COALESCE(s2.name, ''))) = LOWER(TRIM(COALESCE(speed.name, ''))) AND COALESCE(s2.characters, '[]') = COALESCE(speed.characters, '[]'))`,
+		);
 	}
 	const whereClause = conditions.length ? `WHERE ${conditions.join(' AND ')}` : '';
 
