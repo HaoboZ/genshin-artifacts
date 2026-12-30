@@ -7,7 +7,6 @@ import {
 	Container,
 	Paper,
 	Stack,
-	TextField,
 	ToggleButton,
 	ToggleButtonGroup,
 	Typography,
@@ -29,7 +28,7 @@ import dynamicModal from '@/providers/modal/dynamicModal';
 import { type CharacterCountFilter, type PaginatedSpeedResponse, type SpeedSortKey } from './types';
 
 const AddSpeedDataModal = dynamicModal(() => import('./addSpeedDataModal'));
-const SpeedRecordingModal = dynamicModal(() => import('./speedRecordingModal'));
+const RecordingHelpModal = dynamicModal(() => import('././recordingHelpModal'));
 
 export default function SpeedList({
 	data,
@@ -56,7 +55,7 @@ export default function SpeedList({
 
 	useEffect(() => {
 		if (!showHelp) return;
-		showModal(SpeedRecordingModal, { id: 'help' });
+		showModal(RecordingHelpModal, { id: 'help' });
 		updateQuery({});
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [showHelp]);
@@ -199,7 +198,7 @@ export default function SpeedList({
 				<Button
 					variant='outlined'
 					startIcon={<HelpOutlineIcon />}
-					onClick={() => showModal(SpeedRecordingModal)}>
+					onClick={() => showModal(RecordingHelpModal)}>
 					Help
 				</Button>
 				<FormattedTextField

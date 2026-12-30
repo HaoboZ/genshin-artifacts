@@ -10,15 +10,12 @@ const stages = [
 	{ server: 'ASIA', id: '21621545913' },
 ];
 
-export default function SpeedRecordingModal() {
+export default function RecordingHelpModal() {
 	return (
 		<DialogWrapper maxWidth='sm'>
 			<DialogTitle>How to Record and Upload</DialogTitle>
 			<DialogContent>
 				<Stack spacing={1}>
-					<Typography>
-						Requires login in Settings page with Google to prevent spamming.
-					</Typography>
 					<Typography>
 						Record a speed run on the Miliastra stage for your server, then upload the video
 						in the form.
@@ -39,6 +36,10 @@ export default function SpeedRecordingModal() {
 					<Typography>
 						Edit the video so that 0.5 secs before starting and 0.5 secs after stopping for a
 						clean recording.
+					</Typography>
+					<Typography>
+						Requires login in Settings page with Google in order to upload to prevent
+						spamming.
 					</Typography>
 					<Typography>
 						Set the timer start offset to the moment the timer begins (character switching).

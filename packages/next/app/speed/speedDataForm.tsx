@@ -30,13 +30,13 @@ import dynamicModal from '@/providers/modal/dynamicModal';
 import { createSpeed, updateSpeed } from './actions';
 import { resolveSpeedVideoUrl } from './fetchSpeedData';
 import { extractSpeedMeasurements } from './speedOcr';
-import SpeedRecordingModal from './speedRecordingModal';
 import { type SpeedData } from './types';
 import { uploadSpeedVideo } from './uploadSpeedVideo';
 
 const VideoEncodingModal = dynamicModal(
 	() => import('@/components/videoEncoding/videoEncodingModal'),
 );
+const RecordingHelpModal = dynamicModal(() => import('./recordingHelpModal'));
 
 export type SpeedDataFormValues = {
 	name: string;
@@ -199,7 +199,7 @@ export default function SpeedDataForm({
 										type='button'
 										size='small'
 										color='inherit'
-										onClick={() => showModal(SpeedRecordingModal)}>
+										onClick={() => showModal(RecordingHelpModal)}>
 										<HelpOutlineIcon fontSize='small' />
 									</IconButton>
 								</FormLabel>
