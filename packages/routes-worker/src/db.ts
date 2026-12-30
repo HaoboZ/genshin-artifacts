@@ -401,6 +401,7 @@ export async function getSpeedListFromDb(
 	env: Env,
 	{
 		search = '',
+		searchOwner = false,
 		characterCount = 'all',
 		page = 0,
 		pageSize = 25,
@@ -408,6 +409,7 @@ export async function getSpeedListFromDb(
 		sortDir = 'desc',
 	}: {
 		search?: string;
+		searchOwner?: boolean;
 		characterCount?: CharacterCountFilter;
 		page?: number;
 		pageSize?: number;
@@ -425,10 +427,13 @@ export async function getSpeedListFromDb(
 	const whereParams: string[] = [];
 	if (query) {
 		conditions.push(
-			`(LOWER(name) LIKE ? OR LOWER(COALESCE(notes, '')) LIKE ? OR LOWER(COALESCE(characters, '')) LIKE ?)`,
+			searchOwner
+				? `(LOWER(name) LIKE ? OR LOWER(COALESCE(notes, '')) LIKE ? OR LOWER(COALESCE(characters, '')) LIKE ? OR LOWER(COALESCE(owner, '')) LIKE ?)`
+				: `(LOWER(name) LIKE ? OR LOWER(COALESCE(notes, '')) LIKE ? OR LOWER(COALESCE(characters, '')) LIKE ?)`,
 		);
 		const likeParam = `%${query}%`;
 		whereParams.push(likeParam, likeParam, likeParam);
+		if (searchOwner) whereParams.push(likeParam);
 	}
 	if (characterCount === 'single') {
 		conditions.push(`json_array_length(COALESCE(characters, '[]')) = 1`);

@@ -1,6 +1,6 @@
 import { nanoid } from 'nanoid';
 
-import type { AuthUser } from '../auth';
+import { authenticate, type AuthUser } from '../auth';
 import { getSpeedListFromDb, saveSpeedToDb } from '../db';
 import type { CharacterCountFilter } from '../types';
 import { cacheableJson, error, invalidateResourceCache, json } from '../utils';
@@ -30,16 +30,19 @@ export async function handleSpeedEndpoint(
 			const pageSize = Number.parseInt(url.searchParams.get('page_size') ?? '25', 10);
 			const sortBy = url.searchParams.get('sort_by') ?? 'velocity';
 			const sortDir = url.searchParams.get('sort_dir') === 'asc' ? 'asc' : 'desc';
-			return cacheableJson(() =>
+			const authUser = user ?? (await authenticate(request, env));
+			const searchOwner = authUser?.admin ?? false;
+			const load = () =>
 				getSpeedListFromDb(env, {
 					search,
+					searchOwner,
 					characterCount,
 					page: Number.isNaN(page) ? 0 : page,
 					pageSize: Number.isNaN(pageSize) ? 25 : pageSize,
 					sortBy,
 					sortDir,
-				}),
-			);
+				});
+			return searchOwner ? json(await load()) : cacheableJson(load);
 		}
 		case 'POST': {
 			const contentType = request.headers.get('Content-Type') || '';

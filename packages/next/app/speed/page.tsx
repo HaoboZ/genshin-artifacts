@@ -1,3 +1,5 @@
+import { cookies } from 'next/headers';
+
 import { getInitialAccount } from '@/app/settings/getInitialAccount';
 
 import { fetchSpeedList } from './fetchSpeedData';
@@ -47,7 +49,16 @@ export default async function SpeedListPage({
 			: 'velocity';
 	const sortDir = params.sort_dir === 'asc' ? 'asc' : 'desc';
 
-	const data = await fetchSpeedList({ search, characterCount, page, pageSize, sortBy, sortDir });
+	const authToken = isAdmin ? (await cookies()).get('AUTH_TOKEN')?.value : undefined;
+	const data = await fetchSpeedList({
+		search,
+		characterCount,
+		page,
+		pageSize,
+		sortBy,
+		sortDir,
+		authToken,
+	});
 	return (
 		<SpeedList
 			data={data}

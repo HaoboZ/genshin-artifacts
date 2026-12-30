@@ -23,6 +23,7 @@ export async function fetchSpeedList({
 	pageSize = 25,
 	sortBy = 'velocity',
 	sortDir = 'desc',
+	authToken,
 }: {
 	search?: string;
 	characterCount?: CharacterCountFilter;
@@ -30,6 +31,7 @@ export async function fetchSpeedList({
 	pageSize?: number;
 	sortBy?: SpeedSortKey;
 	sortDir?: 'asc' | 'desc';
+	authToken?: string;
 } = {}) {
 	const { data } = await axios.get<PaginatedSpeedResponse>(speedUrl(), {
 		params: {
@@ -40,6 +42,7 @@ export async function fetchSpeedList({
 			sort_by: sortBy,
 			sort_dir: sortDir,
 		},
+		...(authToken ? { headers: { Authorization: `Bearer ${authToken}` } } : {}),
 	});
 	return data;
 }
