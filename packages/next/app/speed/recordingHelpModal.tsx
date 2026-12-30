@@ -29,9 +29,9 @@ export default function RecordingHelpModal() {
 						))}
 					</Stack>
 					<Typography>
-						Keep the timer and on-screen measurements visible for the whole clip. Timing
-						starts when you switch characters and stops when you switch off. This can be
-						toggled in the gadget menu.
+						Press the Gadget button to reset the run. Keep the timer and on-screen
+						measurements visible for the whole clip. Timing starts when you switch characters
+						and stops when you switch off. This can be toggled in the Gadget menu.
 					</Typography>
 					<Typography>
 						Edit the video so that 0.5 secs before starting and 0.5 secs after stopping for a
