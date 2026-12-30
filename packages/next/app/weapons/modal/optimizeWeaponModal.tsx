@@ -50,7 +50,7 @@ export default function OptimizeWeaponModal() {
 				weapons,
 				map((weapon) => ({
 					weapon,
-					tier: arrDeepIndex(character.build.weapon, weapon.key),
+					tier: arrDeepIndex(character.build?.weapon, weapon.key),
 				})),
 				filter(({ tier }) => tier !== -1),
 				sortBy(

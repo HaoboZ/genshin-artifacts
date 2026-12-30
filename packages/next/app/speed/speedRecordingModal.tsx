@@ -44,8 +44,7 @@ export default function SpeedRecordingModal() {
 						Set the timer start offset to the moment the timer begins (character switching).
 					</Typography>
 					<Typography>
-						After you choose a file, distance and velocity are filled in from the video when
-						they can be read.
+						Distance and velocity are filled in from the video when they can be read.
 					</Typography>
 				</Stack>
 			</DialogContent>
