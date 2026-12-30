@@ -104,6 +104,12 @@ export default function SpeedDetail({
 								{speedData.maxVelocity ? `${speedData.maxVelocity} m/s` : '-'}
 							</Typography>
 						</Grid>
+						{speedData.owner && (
+							<Grid size={12}>
+								<Typography variant='caption'>Owner</Typography>
+								<Typography>{speedData.owner}</Typography>
+							</Grid>
+						)}
 						{speedData.notes && (
 							<Stack spacing={0.5}>
 								<Typography variant='caption'>Notes</Typography>

@@ -36,6 +36,7 @@ export default function SpeedList({
 	characterCount,
 	sortBy,
 	sortDir,
+	isSignedIn,
 	isAdmin,
 	showHelp,
 }: {
@@ -44,6 +45,7 @@ export default function SpeedList({
 	characterCount: CharacterCountFilter;
 	sortBy: SpeedSortKey;
 	sortDir: 'asc' | 'desc';
+	isSignedIn: boolean;
 	isAdmin: boolean;
 	showHelp: boolean;
 }) {
@@ -221,7 +223,11 @@ export default function SpeedList({
 					<ToggleButton value='all'>All</ToggleButton>
 					<ToggleButton value='single'>Single</ToggleButton>
 					<ToggleButton value='multi'>Multi</ToggleButton>
-					{isAdmin && <ToggleButton value='duplicates'>Duplicates</ToggleButton>}
+					{isAdmin ? (
+						<ToggleButton value='duplicates'>Duplicates</ToggleButton>
+					) : (
+						isSignedIn && <ToggleButton value='mine'>Mine</ToggleButton>
+					)}
 				</ToggleButtonGroup>
 				<Button
 					variant='outlined'

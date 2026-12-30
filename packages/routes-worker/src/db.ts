@@ -402,6 +402,7 @@ export async function getSpeedListFromDb(
 	{
 		search = '',
 		searchOwner = false,
+		ownerEmail,
 		characterCount = 'all',
 		page = 0,
 		pageSize = 25,
@@ -410,6 +411,7 @@ export async function getSpeedListFromDb(
 	}: {
 		search?: string;
 		searchOwner?: boolean;
+		ownerEmail?: string;
 		characterCount?: CharacterCountFilter;
 		page?: number;
 		pageSize?: number;
@@ -443,6 +445,9 @@ export async function getSpeedListFromDb(
 		conditions.push(
 			`EXISTS (SELECT 1 FROM speed s2 WHERE s2.id != speed.id AND LOWER(TRIM(COALESCE(s2.name, ''))) = LOWER(TRIM(COALESCE(speed.name, ''))) AND COALESCE(s2.characters, '[]') = COALESCE(speed.characters, '[]'))`,
 		);
+	} else if (characterCount === 'mine' && ownerEmail) {
+		conditions.push(`LOWER(owner) = ?`);
+		whereParams.push(ownerEmail.toLowerCase());
 	}
 	const whereClause = conditions.length ? `WHERE ${conditions.join(' AND ')}` : '';
 

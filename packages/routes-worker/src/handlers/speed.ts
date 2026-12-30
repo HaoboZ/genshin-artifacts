@@ -28,23 +28,26 @@ export async function handleSpeedEndpoint(
 			const sortDir = url.searchParams.get('sort_dir') === 'asc' ? 'asc' : 'desc';
 			const authUser = user ?? (await authenticate(request, env));
 			const isAdmin = authUser?.admin ?? false;
+			const ownerEmail = authUser?.email;
 			const characterCount: CharacterCountFilter =
 				rawCharacterCount === 'single' ||
 				rawCharacterCount === 'multi' ||
-				(isAdmin && rawCharacterCount === 'duplicates')
+				(isAdmin && rawCharacterCount === 'duplicates') ||
+				(!isAdmin && ownerEmail && rawCharacterCount === 'mine')
 					? rawCharacterCount
 					: 'all';
 			const load = () =>
 				getSpeedListFromDb(env, {
 					search,
 					searchOwner: isAdmin,
+					ownerEmail,
 					characterCount,
 					page: Number.isNaN(page) ? 0 : page,
 					pageSize: Number.isNaN(pageSize) ? 25 : pageSize,
 					sortBy,
 					sortDir,
 				});
-			return isAdmin ? json(await load()) : cacheableJson(load);
+			return isAdmin || characterCount === 'mine' ? json(await load()) : cacheableJson(load);
 		}
 		case 'POST': {
 			const contentType = request.headers.get('Content-Type') || '';

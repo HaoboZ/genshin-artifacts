@@ -18,7 +18,7 @@ export type PaginatedSpeedResponse = {
 	pageSize: number;
 };
 
-export type CharacterCountFilter = 'all' | 'single' | 'multi' | 'duplicates';
+export type CharacterCountFilter = 'all' | 'single' | 'multi' | 'duplicates' | 'mine';
 
 export type SpeedSortKey =
 	'characters' | 'name' | 'owner' | 'distance' | 'velocity' | 'max_velocity' | 'notes';

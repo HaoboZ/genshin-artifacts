@@ -36,10 +36,12 @@ export default async function SpeedListPage({
 	const showHelp = params.help === 'true' || params.help === '1' || params.help === '';
 	const account = await getInitialAccount();
 	const isAdmin = !!account?.admin;
+	const isSignedIn = !!account;
 	const characterCount: CharacterCountFilter =
 		params.character_count === 'single' ||
 		params.character_count === 'multi' ||
-		(isAdmin && params.character_count === 'duplicates')
+		(isAdmin && params.character_count === 'duplicates') ||
+		(!isAdmin && isSignedIn && params.character_count === 'mine')
 			? params.character_count
 			: 'all';
 	const page = Math.max(0, Number.parseInt(params.page ?? '0', 10) || 0);
@@ -51,7 +53,8 @@ export default async function SpeedListPage({
 			: 'velocity';
 	const sortDir = params.sort_dir === 'asc' ? 'asc' : 'desc';
 
-	const authToken = isAdmin ? (await cookies()).get('AUTH_TOKEN')?.value : undefined;
+	const authToken =
+		isAdmin || characterCount === 'mine' ? (await cookies()).get('AUTH_TOKEN')?.value : undefined;
 	const data = await fetchSpeedList({
 		search,
 		characterCount,
@@ -69,6 +72,7 @@ export default async function SpeedListPage({
 			sortBy={sortBy}
 			sortDir={sortDir}
 			isAdmin={isAdmin}
+			isSignedIn={isSignedIn}
 			showHelp={showHelp}
 		/>
 	);
