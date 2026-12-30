@@ -18,7 +18,7 @@ export default function RecordingHelpModal() {
 				<Stack spacing={1}>
 					<Typography>
 						Record a speed run on the Miliastra stage for your server, then upload the video
-						in the form.
+						in the form. Record full screen with any recording software.
 					</Typography>
 					<Stack spacing={0.5}>
 						<Typography variant='h6'>Miliastra stages</Typography>
@@ -30,8 +30,8 @@ export default function RecordingHelpModal() {
 					</Stack>
 					<Typography>
 						Press the Gadget button to reset the run. Keep the timer and on-screen
-						measurements visible for the whole clip. Timing starts when you switch characters
-						and stops when you switch off. This can be toggled in the Gadget menu.
+						measurements visible for the whole clip. Start with Traveler and switch to the
+						character to start the timer, switching off stops the timer.
 					</Typography>
 					<Typography>
 						Edit the video so that 0.5 secs before starting and 0.5 secs after stopping for a
