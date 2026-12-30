@@ -12,6 +12,7 @@ import AsyncButton from '@/components/loaders/asyncButton';
 import PageBack from '@/components/page/pageBack';
 import VideoFileSize from '@/components/videoFileSize';
 import VideoPlayer from '@/components/videoPlayer';
+import { obscureEmail } from '@/helpers/obscureEmail';
 import reportError from '@/helpers/reportError';
 import { useModal } from '@/providers/modal';
 import dynamicModal from '@/providers/modal/dynamicModal';
@@ -107,7 +108,9 @@ export default function SpeedDetail({
 						{speedData.owner && (
 							<Grid size={12}>
 								<Typography variant='caption'>Owner</Typography>
-								<Typography>{speedData.owner}</Typography>
+								<Typography>
+									{canManage ? speedData.owner : obscureEmail(speedData.owner)}
+								</Typography>
 							</Grid>
 						)}
 						{speedData.notes && (
