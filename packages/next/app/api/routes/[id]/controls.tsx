@@ -56,11 +56,11 @@ export default function RouteControls({
 			</AsyncButton>
 			<AsyncButton
 				variant='contained'
-				sx={{ minWidth: 'unset' }}
+				startIcon={<TuneIcon />}
 				onClick={() => {
 					showModal(EditRouteDataModal, { props: { routeData: { ...routeData, maps } } });
 				}}>
-				<TuneIcon />
+				Edit
 			</AsyncButton>
 			<Button component={Link} href={`/farming?route=${routeData.id}`} variant='contained'>
 				View

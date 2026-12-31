@@ -51,9 +51,9 @@ export default function SpeedDetail({
 						<Fragment>
 							<AsyncButton
 								variant='contained'
-								sx={{ minWidth: 'unset' }}
+								startIcon={<TuneIcon />}
 								onClick={() => showModal(EditSpeedDataModal, { props: { speedData } })}>
-								<TuneIcon />
+								Edit
 							</AsyncButton>
 							<AsyncButton
 								variant='outlined'

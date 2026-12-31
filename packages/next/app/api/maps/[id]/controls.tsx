@@ -61,13 +61,13 @@ export default function MapControls({
 			</AsyncButton>
 			<AsyncButton
 				variant='contained'
-				sx={{ minWidth: 'unset' }}
+				startIcon={<TuneIcon />}
 				onClick={() => {
 					showModal(EditMapDataModal, {
 						props: { mapData: { ...mapData, text, points } },
 					});
 				}}>
-				<TuneIcon />
+				Edit
 			</AsyncButton>
 			<UploadFile
 				multiple
