@@ -1,4 +1,10 @@
-import { Pause as PauseIcon, PlayArrow as PlayIcon, Stop as StopIcon } from '@mui/icons-material';
+import {
+	Pause as PauseIcon,
+	PlayArrow as PlayIcon,
+	Stop as StopIcon,
+	VolumeOff as VolumeOffIcon,
+	VolumeUp as VolumeUpIcon,
+} from '@mui/icons-material';
 import { FormControlLabel, IconButton, Slider, Stack, Switch, Typography } from '@mui/material';
 
 function formatTime(time: number) {
@@ -14,9 +20,13 @@ export default function SpeedComparePlaybackControls({
 	seekMax,
 	playbackAnchor,
 	showStats,
+	muted,
+	volume,
 	setIsPlaying,
 	setPlaybackAnchor,
 	setShowStats,
+	setMuted,
+	setVolume,
 	updatePlayhead,
 	syncVideos,
 }: {
@@ -25,9 +35,13 @@ export default function SpeedComparePlaybackControls({
 	seekMax: number;
 	playbackAnchor: { time: number; startedAt: number };
 	showStats: boolean;
+	muted: boolean;
+	volume: number;
 	setIsPlaying: (playing: boolean) => void;
 	setPlaybackAnchor: (anchor: { time: number; startedAt: number }) => void;
 	setShowStats: (show: boolean) => void;
+	setMuted: (muted: boolean) => void;
+	setVolume: (volume: number) => void;
 	updatePlayhead: (time: number) => void;
 	syncVideos: (time: number, shouldPlay: boolean) => void;
 }) {
@@ -84,6 +98,29 @@ export default function SpeedComparePlaybackControls({
 			<Typography variant='caption' sx={{ pl: 1 }}>
 				{formatTime(seekMax)}
 			</Typography>
+			<IconButton
+				onClick={() => {
+					if (muted || volume === 0) {
+						if (volume === 0) setVolume(1);
+						setMuted(false);
+					} else {
+						setMuted(true);
+					}
+				}}>
+				{muted || volume === 0 ? <VolumeOffIcon /> : <VolumeUpIcon />}
+			</IconButton>
+			<Slider
+				size='small'
+				min={0}
+				max={1}
+				step={0.05}
+				value={muted ? 0 : volume}
+				sx={{ width: 100 }}
+				onChange={(_, value) => {
+					setVolume(value);
+					setMuted(value === 0);
+				}}
+			/>
 			<FormControlLabel
 				control={
 					<Switch

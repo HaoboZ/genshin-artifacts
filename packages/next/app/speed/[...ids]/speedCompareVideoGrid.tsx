@@ -5,6 +5,7 @@ import { type ElementRefs, type PlayableRoute } from './speedCompareTypes';
 export default function SpeedCompareVideoGrid({
 	routes,
 	aspectRatio,
+	muted,
 	videoRefs,
 	canvasRefs,
 	drawFrames,
@@ -12,6 +13,7 @@ export default function SpeedCompareVideoGrid({
 }: {
 	routes: PlayableRoute[];
 	aspectRatio: number;
+	muted: boolean;
 	videoRefs: ElementRefs<HTMLVideoElement>;
 	canvasRefs: ElementRefs<HTMLCanvasElement>;
 	drawFrames: () => void;
@@ -39,6 +41,7 @@ export default function SpeedCompareVideoGrid({
 							videoRefs.current[index] = element;
 						}}
 						src={route.src}
+						muted={muted}
 						preload='metadata'
 						playsInline
 						onLoadedData={drawFrames}

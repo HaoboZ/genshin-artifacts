@@ -34,6 +34,8 @@ export default function SpeedCompare({ routes }: { routes: CompareRoute[] }) {
 	const [playhead, setPlayhead] = useState(0);
 	const [isPlaying, setIsPlaying] = useState(false);
 	const [showStats, setShowStats] = useState(true);
+	const [muted, setMuted] = useState(false);
+	const [volume, setVolume] = useState(1);
 	const [playbackAnchor, setPlaybackAnchor] = useState({ time: 0, startedAt: 0 });
 
 	useEventListener(typeof window === 'undefined' ? null : window, 'popstate', () => {
@@ -151,6 +153,14 @@ export default function SpeedCompare({ routes }: { routes: CompareRoute[] }) {
 	}, [drawFrames]);
 
 	useEffect(() => {
+		videoRefs.current.forEach((video) => {
+			if (!video) return;
+			video.muted = muted;
+			video.volume = volume;
+		});
+	}, [muted, playableRoutes, volume]);
+
+	useEffect(() => {
 		if (!isPlaying) return;
 
 		let frame = 0;
@@ -161,6 +171,14 @@ export default function SpeedCompare({ routes }: { routes: CompareRoute[] }) {
 		frame = requestAnimationFrame(draw);
 		return () => cancelAnimationFrame(frame);
 	}, [drawFrames, isPlaying]);
+
+	useEffect(() => {
+		videoRefs.current.forEach((video) => {
+			if (!video) return;
+			video.muted = muted;
+			video.volume = volume;
+		});
+	}, [muted, playableRoutes, volume]);
 
 	useEffect(() => {
 		if (!isPlaying) return;
@@ -212,19 +230,26 @@ export default function SpeedCompare({ routes }: { routes: CompareRoute[] }) {
 				seekMax={seekMax}
 				playbackAnchor={playbackAnchor}
 				showStats={showStats}
+				muted={muted}
+				volume={volume}
 				setIsPlaying={setIsPlaying}
 				setPlaybackAnchor={setPlaybackAnchor}
 				setShowStats={setShowStats}
+				setMuted={setMuted}
+				setVolume={setVolume}
 				updatePlayhead={updatePlayhead}
 				syncVideos={syncVideos}
 			/>
 			<SpeedCompareVideoGrid
 				routes={playableRoutes}
 				aspectRatio={canvasAspectRatio}
+				muted={muted}
 				videoRefs={videoRefs}
 				canvasRefs={canvasRefs}
 				drawFrames={drawFrames}
 				onLoadedMetadata={(index, video) => {
+					video.muted = muted;
+					video.volume = volume;
 					const duration = Number.isFinite(video.duration) ? video.duration : 0;
 					if (duration > 0) video.currentTime = Math.min(0.001, duration / 2);
 					setDurations((current) => ({
