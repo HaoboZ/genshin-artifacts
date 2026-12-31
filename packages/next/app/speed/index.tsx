@@ -189,8 +189,9 @@ export default function SpeedList({
 			<Stack
 				direction='row'
 				spacing={1}
+				useFlexGap
 				component={Paper}
-				sx={{ p: 1, mb: 1, alignItems: 'center' }}>
+				sx={{ p: 1, mb: 1, alignItems: 'center', flexWrap: 'wrap' }}>
 				<Button
 					variant='contained'
 					startIcon={<AddIcon />}
@@ -210,25 +211,27 @@ export default function SpeedList({
 					placeholder='Name, Characters, Notes'
 					value={searchInput}
 					onChange={(e) => setSearchInput(e.target.value)}
-					sx={{ minWidth: 300 }}
+					sx={{ minWidth: 300, maxWidth: '100%' }}
 				/>
-				<Typography>Characters:</Typography>
-				<ToggleButtonGroup
-					exclusive
-					size='small'
-					value={characterCount}
-					onChange={(_, newValue: CharacterCountFilter | null) => {
-						if (newValue) updateQuery({ characterCount: newValue, page: 0 });
-					}}>
-					<ToggleButton value='all'>All</ToggleButton>
-					<ToggleButton value='single'>Single</ToggleButton>
-					<ToggleButton value='multi'>Multi</ToggleButton>
-					{isAdmin ? (
-						<ToggleButton value='duplicates'>Duplicates</ToggleButton>
-					) : (
-						isSignedIn && <ToggleButton value='mine'>Mine</ToggleButton>
-					)}
-				</ToggleButtonGroup>
+				<Stack direction='row' spacing={1} sx={{ alignItems: 'center' }}>
+					<Typography>Characters:</Typography>
+					<ToggleButtonGroup
+						exclusive
+						size='small'
+						value={characterCount}
+						onChange={(_, newValue: CharacterCountFilter | null) => {
+							if (newValue) updateQuery({ characterCount: newValue, page: 0 });
+						}}>
+						<ToggleButton value='all'>All</ToggleButton>
+						<ToggleButton value='single'>Single</ToggleButton>
+						<ToggleButton value='multi'>Multi</ToggleButton>
+						{isAdmin ? (
+							<ToggleButton value='duplicates'>Duplicates</ToggleButton>
+						) : (
+							isSignedIn && <ToggleButton value='mine'>Mine</ToggleButton>
+						)}
+					</ToggleButtonGroup>
+				</Stack>
 				<Button
 					variant='outlined'
 					disabled={selectedIds.length < 2}

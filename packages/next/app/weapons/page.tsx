@@ -32,7 +32,7 @@ export default function Weapons() {
 	return (
 		<Container sx={{ pb: 2 }}>
 			<PageTitle>Weapons</PageTitle>
-			<Stack direction='row' spacing={2}>
+			<Stack direction='row' spacing={2} useFlexGap sx={{ flexWrap: 'wrap' }}>
 				<WeaponTypeFilter weaponType={type} setWeaponType={setType} />
 				<RarityFilter rarity={rarity} setRarity={setRarity} />
 			</Stack>

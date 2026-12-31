@@ -24,7 +24,7 @@ export default function Characters() {
 	return (
 		<Container sx={{ pb: 2 }}>
 			<PageTitle>Characters</PageTitle>
-			<Stack direction='row' spacing={2}>
+			<Stack direction='row' spacing={2} useFlexGap sx={{ flexWrap: 'wrap' }}>
 				<ElementFilter element={element} setElement={setElement} />
 				<WeaponTypeFilter weaponType={weaponType} setWeaponType={setWeaponType} />
 				<RarityFilter hide3 rarity={rarity} setRarity={setRarity} />

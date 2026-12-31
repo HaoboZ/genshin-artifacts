@@ -60,22 +60,24 @@ export default function Artifacts() {
 						<ArtifactSetImage
 							artifactSet={artifactSet}
 							size={50}
-							sx={{ 'mr': 1, ':hover': { cursor: 'pointer' } }}
+							sx={{ 'mr': 1, 'alignSelf': 'start', ':hover': { cursor: 'pointer' } }}
 							component={Link}
 							// @ts-expect-error link
 							href={`/artifacts/${artifactSet.key}`}
 						/>
-						{characters
-							.filter(({ key }) => charactersFiltered.includes(key))
-							.map(({ key, level }) => (
-								<PageLink key={key} href={`/characters/${key}`}>
-									<CharacterImage
-										character={charactersInfo[key]}
-										size={50}
-										sx={{ border: level ? 0 : 1, borderColor: 'red' }}
-									/>
-								</PageLink>
-							))}
+						<Stack direction='row' sx={{ overflowX: 'auto' }}>
+							{characters
+								.filter(({ key }) => charactersFiltered.includes(key))
+								.map(({ key, level }) => (
+									<PageLink key={key} href={`/characters/${key}`}>
+										<CharacterImage
+											character={charactersInfo[key]}
+											size={50}
+											sx={{ border: level ? 0 : 1, borderColor: 'red' }}
+										/>
+									</PageLink>
+								))}
+						</Stack>
 						<Typography sx={{ ml: 1 }}>
 							{charactersFiltered.length * 5} Wanted / {artifactsFiltered.length} Total
 						</Typography>
