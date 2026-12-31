@@ -88,7 +88,7 @@ export default function AccountSignIn({
 		<Fragment>
 			<Typography>
 				Signed in as {user?.email ?? account.email}
-				{account.admin ? ' : Admin' : ''}
+				{account.admin ? ' - Admin' : ''}
 			</Typography>
 			<AsyncButton
 				sx={{ width: 'fit-content' }}
