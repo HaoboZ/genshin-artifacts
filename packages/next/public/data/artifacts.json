@@ -6,7 +6,11 @@
 		"effect2Pc": "ATK +18%.",
 		"effect4Pc": "The equipping character gains 1 Starspark when they use an Elemental Skill, Elemental Burst, or perform a Normal Attack. Up to 2 Starsparks can be held at once. The equipping character gains Undying Radiance while holding at least 1 Starspark. This effect increases the CRIT Rate of their Cryo DMG by 20%, with an additional 20% CRIT Rate if that DMG is Stellar Glimmer reaction DMG. The equipping character loses 1 Starspark every 3s while on the field. Undying Radiance ends when all Starsparks are extinguished.",
 		"group": 27,
-		"circlet": "https://static.wikia.nocookie.net/gensin-impact/images/0/06/Item_Blossom_of_Grace.png",
+		"flower": "https://static.wikia.nocookie.net/gensin-impact/images/0/06/Item_Blossom_of_Grace.png",
+		"plume": "https://static.wikia.nocookie.net/gensin-impact/images/0/0d/Item_Pinion_of_Ordained_Duty.png",
+		"sands": "https://static.wikia.nocookie.net/gensin-impact/images/3/3f/Item_Sundial_of_the_Everfaithful.png",
+		"goblet": "https://static.wikia.nocookie.net/gensin-impact/images/d/d4/Item_Chalice_of_Steadfastness.png",
+		"circlet": "https://static.wikia.nocookie.net/gensin-impact/images/8/89/Item_Crown_of_Righteousness.png",
 		"order": 0
 	},
 	"EmpyreanSojourn": {
@@ -16,7 +20,11 @@
 		"effect2Pc": "Energy Recharge +20%.",
 		"effect4Pc": "Increases the equipping character's Elemental Skill and Elemental Burst DMG by 25%. This may gain completely new blessings once the Xiao Lanterns rise high in the sky once more...",
 		"group": 27,
-		"circlet": "https://static.wikia.nocookie.net/gensin-impact/images/6/65/Item_Blossom_of_the_Ephemeral_Dawn.png",
+		"flower": "https://static.wikia.nocookie.net/gensin-impact/images/6/65/Item_Blossom_of_the_Ephemeral_Dawn.png",
+		"plume": "https://static.wikia.nocookie.net/gensin-impact/images/c/c6/Item_Plume_of_the_Crystal_Rill.png",
+		"sands": "https://static.wikia.nocookie.net/gensin-impact/images/0/08/Item_Sundial_of_the_Lingering_Hours.png",
+		"goblet": "https://static.wikia.nocookie.net/gensin-impact/images/8/8c/Item_Goblet_of_Vernal_Splendor.png",
+		"circlet": "https://static.wikia.nocookie.net/gensin-impact/images/d/df/Item_Circlet_of_the_Sunlit_Firmament.png",
 		"order": 1
 	},
 	"HeartOfTheFurnace": {

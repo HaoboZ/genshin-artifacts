@@ -1,5 +1,5 @@
 {
-	"@lastUpdated": "2026-12-27",
+	"@lastUpdated": "2027-01-01",
 	"Aino": {
 		"key": "Aino",
 		"role": "Reaction Support",
@@ -111,6 +111,31 @@
 		"mainStat": { "sands": ["enerRech_", "atk_"], "goblet": "pyro_dmg_", "circlet": "critRD_" },
 		"subStat": ["critRD_", "enerRech_", "atk_", "eleMas"],
 		"overridden": { "subStat": ["enerRech_", "critRD_", "atk_", "eleMas"] },
+		"group": 0
+	},
+	"Anastasya": {
+		"key": "Anastasya",
+		"role": "DPS",
+		"weapon": [
+			"Silverdawn",
+			"TheFirstGreatMagic",
+			"SkywardHarp",
+			"ThunderingPulse",
+			"JadeVista",
+			"TheDaybreakChronicles",
+			"PolarStar",
+			"AquaSimulacra",
+			"AstralVulturesCrimsonPlumage",
+			"AmosBow",
+			"KingsSquire",
+			"ChainBreaker",
+			"Rust",
+			"Hamayumi",
+			"Slingshot"
+		],
+		"artifact": ["EpochalAdvent", "DisenchantmentInDeepShadow"],
+		"mainStat": { "sands": "atk_", "goblet": "atk_", "circlet": "critRD_" },
+		"subStat": ["enerRech_", "critRD_", "atk_", "eleMas"],
 		"group": 0
 	},
 	"AratakiItto": {
@@ -507,6 +532,30 @@
 		"artifact": ["NoblesseOblige", "ScrollOfTheHeroOfCinderCity"],
 		"mainStat": { "sands": ["enerRech_", "hp_"], "goblet": "hp_", "circlet": "hp_" },
 		"subStat": ["enerRech_", "hp_", "critRate_", "hp"],
+		"group": 1
+	},
+	"Danica": {
+		"key": "Danica",
+		"role": "Support",
+		"weapon": [
+			"TorrentsOfSpring",
+			"AThousandBlazingSuns",
+			"BladeOfAtonement",
+			"WolfsGravestone",
+			"BeaconOfTheReedSea",
+			"TheUnforged",
+			"UltimateOverlordsMegaMagicSword",
+			"SkywardPride",
+			"BlazingLionfang",
+			"FavoniusGreatsword"
+		],
+		"artifact": ["TenacityOfTheMillelith", "HeartOfTheFurnace"],
+		"mainStat": {
+			"sands": ["atk_", "enerRech_"],
+			"goblet": "atk_",
+			"circlet": ["atk_", "critRD_"]
+		},
+		"subStat": ["enerRech_", "atk_", "critRD_"],
 		"group": 1
 	},
 	"Dehya": {

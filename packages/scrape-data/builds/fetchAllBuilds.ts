@@ -2,6 +2,7 @@ import { existsSync, readdirSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import buildOverrides from './buildOverrides.json';
 import { fetchBuild } from './fetchBuild';
 import { saveDiscoveredRoles } from './io';
 import type { DiscoveredRoles, ScrapedBuild } from './types';
@@ -39,6 +40,11 @@ export async function fetchAllBuilds(
 			const existing = existingBuilds[lookupKey];
 			if (existing) out[lookupKey] = existing;
 		}
+	}
+	for (const key of Object.keys(buildOverrides)) {
+		if (out[key] !== undefined) continue;
+		const value = applyMerge(key, null, discovered);
+		if (value !== null) out[key] = value;
 	}
 	await saveDiscoveredRoles(discovered);
 	return out;
