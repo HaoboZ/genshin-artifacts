@@ -19,7 +19,7 @@ export default async function MainPage() {
 				</Grid>
 				<Grid
 					size={{ xs: 12, md: 8 }}
-					sx={{ height: { xs: 'calc(100vw * 9 / 16)', md: 'calc(100vh - 116px)' } }}>
+					sx={{ aspectRatio: '16 / 9', height: { xs: 'auto', md: 'calc(100vh - 130px)' } }}>
 					<WorldMap routesData={sortBy(routesData, prop('name'))} top />
 				</Grid>
 			</Grid>
