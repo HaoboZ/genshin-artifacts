@@ -16,6 +16,7 @@ import { goodActions } from '@/store/reducers/goodReducer';
 import { type DCharacter } from '@/types/data';
 
 import CharacterImage from '../characterImage';
+import CharacterArtifacts from './characterArtifacts';
 import CharacterBuild from './characterBuild';
 
 const talents = [
@@ -30,6 +31,8 @@ export default function Character({ characterData }: { characterData: DCharacter
 	const character = useAppSelector(({ good }) =>
 		good.characters.find(({ key }) => key === characterData.key),
 	);
+
+	const characterBuilds = makeArray(builds[characterData.key]);
 
 	return (
 		<Container sx={{ pb: 2 }}>
@@ -115,7 +118,8 @@ export default function Character({ characterData }: { characterData: DCharacter
 					</Grid>
 				</PageSection>
 			)}
-			{makeArray(builds[characterData.key]).map((build, index) => (
+			{!characterBuilds.length && <CharacterArtifacts characterKey={characterData.key} />}
+			{characterBuilds.map((build, index) => (
 				<CharacterBuild key={index} character={character} build={build} />
 			))}
 		</Container>
