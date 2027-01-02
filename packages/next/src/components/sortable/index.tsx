@@ -3,15 +3,15 @@ import {
 	defaultDropAnimationSideEffects,
 	DndContext,
 	DragOverlay,
+	KeyboardSensor,
 	PointerSensor,
 	useSensor,
 	useSensors,
 } from '@dnd-kit/core';
-import { arrayMove, SortableContext } from '@dnd-kit/sortable';
-import { nanoid } from 'nanoid';
+import { arrayMove, SortableContext, sortableKeyboardCoordinates } from '@dnd-kit/sortable';
 import { type Dispatch, type ReactNode, useEffect, useMemo, useState } from 'react';
-import { prop } from 'remeda';
 
+import reconcileItems from './reconcileItems';
 import SortableItem from './sortableItem';
 
 export default function Sortable<Item>({
@@ -25,12 +25,7 @@ export default function Sortable<Item>({
 	renderItem: (item: Item, containerProps, handleProps) => ReactNode;
 	dependencies?: any[];
 }) {
-	const [setA, setSetA] = useState(false);
-	const [skipB, setSkipB] = useState(true);
-	const [list, setList] = useState<{ id: string; item: Item }[]>(() =>
-		// @ts-expect-error item id
-		items.map((item) => ({ id: item.id ?? nanoid(), item })),
-	);
+	const [list, setList] = useState(() => reconcileItems(items, []));
 	const [active, setActive] = useState<Active>(null);
 
 	const activeItem = useMemo(() => {
@@ -39,22 +34,7 @@ export default function Sortable<Item>({
 	}, [active, list]);
 
 	useEffect(() => {
-		if (!setA) return;
-		setSetA(false);
-		setSkipB(true);
-		// @ts-expect-error NoInfer
-		setItems(list.map(prop('item')));
-		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [list]);
-
-	useEffect(() => {
-		if (skipB) {
-			setSkipB(false);
-			return;
-		}
-		// @ts-expect-error item id
-		setList(items.map((item, index) => ({ id: item.id ?? list[index]?.id ?? nanoid(), item })));
-		// eslint-disable-next-line react-hooks/exhaustive-deps
+		setList((previous) => reconcileItems(items, previous));
 	}, [items]);
 
 	const container = useMemo(() => {
@@ -62,20 +42,29 @@ export default function Sortable<Item>({
 			<SortableItem key={id} id={id} item={item} renderItem={renderItem} />
 		));
 		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [list, ...dependencies]);
+	}, [list, renderItem, ...dependencies]);
+
+	const sensors = useSensors(
+		useSensor(PointerSensor, {
+			activationConstraint: { distance: 6 },
+		}),
+		useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates }),
+	);
 
 	return (
 		<DndContext
-			sensors={useSensors(useSensor(PointerSensor))}
+			sensors={sensors}
 			onDragStart={({ active }) => setActive(active)}
 			onDragEnd={({ active, over }) => {
-				setSetA(true);
+				setActive(null);
 				if (!over || active.id === over.id) return;
 
 				const activeIndex = list.findIndex(({ id }) => id === active.id);
 				const overIndex = list.findIndex(({ id }) => id === over.id);
-				setList(arrayMove(list, activeIndex, overIndex));
-				setActive(null);
+				if (activeIndex === -1 || overIndex === -1) return;
+				const next = arrayMove(list, activeIndex, overIndex);
+				setList(next);
+				setItems(next.map(({ item }) => item));
 			}}
 			onDragCancel={() => setActive(null)}>
 			<SortableContext items={list}>{container}</SortableContext>
@@ -85,9 +74,7 @@ export default function Sortable<Item>({
 						styles: { active: { opacity: '0.4' } },
 					}),
 				}}>
-				{activeItem && (
-					<SortableItem id={activeItem.id} item={activeItem.item} renderItem={renderItem} />
-				)}
+				{activeItem && renderItem(activeItem.item, {}, {})}
 			</DragOverlay>
 		</DndContext>
 	);

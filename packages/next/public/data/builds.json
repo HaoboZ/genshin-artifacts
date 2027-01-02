@@ -1,5 +1,23 @@
 {
 	"@lastUpdated": "2027-01-01",
+	"Aino": {
+		"key": "Aino",
+		"role": "Reaction Support",
+		"weapon": ["FavoniusGreatsword", "MakhairaAquamarine", ["FlameForgedInsight", "MasterKey"]],
+		"artifact": [
+			"SilkenMoonsSerenade",
+			"NoblesseOblige",
+			"ScrollOfTheHeroOfCinderCity",
+			"DeepwoodMemories"
+		],
+		"mainStat": {
+			"sands": ["enerRech_", "eleMas"],
+			"goblet": "eleMas",
+			"circlet": ["eleMas", "critRate_"]
+		},
+		"subStat": ["enerRech_", "eleMas", "critRate_"],
+		"group": 0
+	},
 	"Albedo": {
 		"key": "Albedo",
 		"role": "Off-Field DPS",

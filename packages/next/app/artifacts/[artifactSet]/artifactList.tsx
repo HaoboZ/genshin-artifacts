@@ -24,7 +24,7 @@ import { useMemo, useState } from 'react';
 import { capitalize, chunk, filter, map, pipe, prop, sortBy } from 'remeda';
 
 import { artifactSetsInfo, artifactSlotOrder, useArtifacts } from '@/api/artifacts';
-import { builds } from '@/api/builds';
+import { useBuilds, useBuildsList } from '@/api/builds';
 import Dropdown from '@/components/dropdown';
 import PageLink from '@/components/page/pageLink';
 import PageSection from '@/components/page/pageSection';
@@ -47,6 +47,8 @@ const ArtifactModal = dynamicModal(() => import('../modals/artifactModal'));
 export default function ArtifactList({ artifactSet }: { artifactSet?: ArtifactSetKey }) {
 	const dispatch = useAppDispatch();
 	const { showModal } = useModal();
+	const builds = useBuilds();
+	const buildsList = useBuildsList();
 
 	const setInfo = artifactSetsInfo[artifactSet];
 
@@ -63,6 +65,7 @@ export default function ArtifactList({ artifactSet }: { artifactSet?: ArtifactSe
 	const [rarity, setRarity] = useParamState('rarity', 0);
 
 	const artifacts = useArtifacts({ artifactSet, rarity: +rarity, slot });
+
 	const artifactsSorted = useMemo(() => {
 		return pipe(
 			artifacts,
@@ -81,7 +84,7 @@ export default function ArtifactList({ artifactSet }: { artifactSet?: ArtifactSe
 					? makeArray(builds[artifact.location]).filter(
 							({ buildIndex }) => buildIndex === artifact.buildIndex,
 						)
-					: undefined;
+					: buildsList;
 				const { build, percent } = maxPotentialBuild(artifact, artifactBuilds);
 
 				return {
@@ -100,7 +103,7 @@ export default function ArtifactList({ artifactSet }: { artifactSet?: ArtifactSe
 				({ slotKey }) => artifactSlotOrder.indexOf(slotKey),
 			),
 		);
-	}, [artifacts, sortDir, sortType, filtered]);
+	}, [artifacts, builds, buildsList, sortDir, sortType, filtered]);
 
 	const [greatCount, goodCount] = useMemo(
 		() => [

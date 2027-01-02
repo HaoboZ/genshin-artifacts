@@ -11,7 +11,7 @@ import {
 import { useState } from 'react';
 import { filter, map, pipe, prop, sortBy } from 'remeda';
 
-import { builds } from '@/api/builds';
+import { useBuilds } from '@/api/builds';
 import { charactersInfo, useCharacters } from '@/api/characters';
 import PercentBar from '@/components/stats/percentBar';
 import arrDeepIndex from '@/helpers/arrDeepIndex';
@@ -37,8 +37,8 @@ export default function OptimizeWeaponModal() {
 	const dispatch = useAppDispatch();
 	const storedWeapons = useAppSelector(prop('good', 'weapons'));
 	const { closeModal } = useModalControls();
-
 	const characters = useCharacters({ owned: true });
+	const builds = useBuilds();
 
 	const [giveWeapons, setGiveWeapons] = useState(() => {
 		const weapons = structuredClone(storedWeapons);

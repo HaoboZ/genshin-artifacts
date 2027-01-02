@@ -1,7 +1,6 @@
 import { filter, firstBy, map, pipe, prop, sumBy } from 'remeda';
 
 import { artifactSetsInfo } from '@/api/artifacts';
-import { buildsList } from '@/api/builds';
 import { statsAverage, statsMax } from '@/api/stats';
 import { type Build } from '@/types/data';
 import { type IArtifact } from '@/types/good';
@@ -34,7 +33,7 @@ export function potentialPercent(build: Build, artifact: IArtifact) {
 	return 0.25 + (stats / getMaxStat(build.subStat, artifact.mainStatKey)) * rarityMultiplier;
 }
 
-export function maxPotentialBuild(artifact: IArtifact, builds: Build[] = buildsList) {
+export function maxPotentialBuild(artifact: IArtifact, builds: Build[]) {
 	const setKey = artifact.setKey;
 
 	return (

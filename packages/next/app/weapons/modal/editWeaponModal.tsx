@@ -12,7 +12,7 @@ import { Fragment, useMemo, useState } from 'react';
 import { FormProvider, useForm, useWatch } from 'react-hook-form';
 import { filter, map, pipe, prop, sortBy } from 'remeda';
 
-import { builds, buildsList } from '@/api/builds';
+import { useBuilds, useBuildsList } from '@/api/builds';
 import { charactersInfo } from '@/api/characters';
 import { weaponsInfo } from '@/api/weapons';
 import PageLink from '@/components/page/pageLink';
@@ -31,10 +31,12 @@ import WeaponForm from '../weaponForm';
 import WeaponImage from '../weaponImage';
 
 export default function EditWeaponModal({ weapon }: { weapon: IWeapon }) {
+	const { closeModal } = useModalControls();
 	const dispatch = useAppDispatch();
 	const weapons = useAppSelector(prop('good', 'weapons'));
 	const priority = useAppSelector(prop('main', 'priority'));
-	const { closeModal } = useModalControls();
+	const builds = useBuilds();
+	const buildsList = useBuildsList();
 	const methods = useForm<IWeapon>({ defaultValues: weapon });
 
 	const [checked, setChecked] = useState(false);
@@ -68,7 +70,7 @@ export default function EditWeaponModal({ weapon }: { weapon: IWeapon }) {
 				},
 			),
 		);
-	}, [priority, weapon.key, weapons, checked]);
+	}, [priority, weapon.key, weapons, checked, buildsList]);
 
 	return (
 		<DialogWrapper>

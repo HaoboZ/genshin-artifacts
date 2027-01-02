@@ -1,6 +1,6 @@
 import { Fragment, useMemo } from 'react';
 
-import { builds } from '@/api/builds';
+import { useBuilds } from '@/api/builds';
 import { charactersInfo } from '@/api/characters';
 import OverlayText from '@/components/overlayText';
 import PercentBar, { combinePercents } from '@/components/stats/percentBar';
@@ -18,6 +18,7 @@ export default function CharacterTierImage({
 	good: IGOOD;
 	characterKey: CharacterKey;
 }) {
+	const builds = useBuilds();
 	const build = getFirst(builds[characterKey]);
 	const character = good.characters.find(({ key }) => key === characterKey);
 

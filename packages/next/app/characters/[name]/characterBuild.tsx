@@ -11,7 +11,8 @@ import makeArray from '@/helpers/makeArray';
 import { matchingSubStats, weightedPercent } from '@/helpers/stats';
 import { useModal } from '@/providers/modal';
 import dynamicModal from '@/providers/modal/dynamicModal';
-import { useAppSelector } from '@/store/hooks';
+import { useAppDispatch, useAppSelector } from '@/store/hooks';
+import { buildsActions } from '@/store/reducers/buildsReducer';
 import { type Build } from '@/types/data';
 import { type ICharacter } from '@/types/good';
 
@@ -21,6 +22,7 @@ import CharacterWeaponTier from './characterWeaponTier';
 import WeaponCard from './weaponCard';
 
 const CharacterOptimizeModal = dynamicModal(() => import('./characterOptimizeModal'));
+const CharacterBuildModal = dynamicModal(() => import('./characterBuildModal'));
 const CharacterArtifactModal = dynamicModal(() => import('./characterArtifactModal'));
 const CharacterWeaponModal = dynamicModal(() => import('./characterWeaponModal'));
 
@@ -31,6 +33,7 @@ export default function CharacterBuild({
 	character: ICharacter;
 	build: Build;
 }) {
+	const dispatch = useAppDispatch();
 	const { showModal } = useModal();
 
 	const weapon = useAppSelector(({ good }) =>
@@ -57,6 +60,23 @@ export default function CharacterBuild({
 						showModal(CharacterOptimizeModal, {
 							props: { build, weapon, artifactsIndexed },
 						});
+					},
+				},
+				{
+					name: 'Edit Build',
+					onClick: () => showModal(CharacterBuildModal, { props: { build } }),
+				},
+				{
+					name: 'Delete Build',
+					buttonProps: { color: 'error' },
+					onClick: () => {
+						if (!confirm(`Delete this build?`)) return;
+						dispatch(
+							buildsActions.deleteBuild({
+								key: build.key,
+								buildIndex: build.buildIndex ?? 0,
+							}),
+						);
 					},
 				},
 			]}>

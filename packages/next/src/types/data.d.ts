@@ -54,3 +54,10 @@ export interface Build {
 	group: number;
 	buildIndex?: number;
 }
+
+export type BuildOverride = Partial<Omit<Build, 'mainStat'>> & {
+	mainStat?: Partial<Build['mainStat']>;
+	omit?: true;
+};
+
+export type BuildsState = Partial<Record<CharacterKey, Record<number, BuildOverride>>>;

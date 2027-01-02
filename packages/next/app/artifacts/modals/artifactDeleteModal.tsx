@@ -11,6 +11,7 @@ import { useSnackbar } from 'notistack';
 import { useMemo, useState } from 'react';
 import { filter, map, pipe, prop, sortBy } from 'remeda';
 
+import { useBuildsList } from '@/api/builds';
 import PercentBar from '@/components/stats/percentBar';
 import { maxPotentialBuild } from '@/helpers/stats';
 import DialogWrapper from '@/providers/modal/dialogWrapper';
@@ -24,6 +25,7 @@ export default function ArtifactDeleteModal() {
 	const { closeModal } = useModalControls();
 	const dispatch = useAppDispatch();
 	const artifacts = useAppSelector(prop('good', 'artifacts'));
+	const buildsList = useBuildsList();
 	const { enqueueSnackbar } = useSnackbar();
 
 	const artifactCounts = useMemo(() => {
@@ -41,7 +43,7 @@ export default function ArtifactDeleteModal() {
 			filter(({ lock, location, level }) => lock && !location && !level),
 			map((artifact) => ({
 				...artifact,
-				potential: maxPotentialBuild(artifact).percent,
+				potential: maxPotentialBuild(artifact, buildsList).percent,
 			})),
 			filter(
 				({ potential, setKey, slotKey }) =>

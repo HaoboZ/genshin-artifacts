@@ -11,7 +11,7 @@ import { useMemo, useState } from 'react';
 import { filter, map, pipe, prop, sortBy } from 'remeda';
 
 import { artifactSetsInfo, useArtifacts } from '@/api/artifacts';
-import { buildsList } from '@/api/builds';
+import { useBuildsList } from '@/api/builds';
 import { charactersInfo } from '@/api/characters';
 import { statName } from '@/api/stats';
 import OverflowTypography from '@/components/overflowTypography';
@@ -33,6 +33,7 @@ import ArtifactImage from '../artifactImage';
 export default function ArtifactModal({ artifact }: { artifact: IArtifact }) {
 	const dispatch = useAppDispatch();
 	const { closeModal } = useModalControls();
+	const buildsList = useBuildsList();
 
 	const artifacts = useArtifacts({ slot: artifact.slotKey });
 
@@ -64,7 +65,7 @@ export default function ArtifactModal({ artifact }: { artifact: IArtifact }) {
 			}),
 			sortBy([prop('statRollPercent'), 'desc']),
 		);
-	}, [artifacts, artifact, checked]);
+	}, [artifacts, artifact, checked, buildsList]);
 
 	return (
 		<DialogWrapper>

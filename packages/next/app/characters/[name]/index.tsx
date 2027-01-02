@@ -1,23 +1,36 @@
 'use client';
 
-import { Container, Grid, Stack, Switch } from '@mui/material';
+import {
+	Button,
+	ButtonGroup,
+	Container,
+	FormControlLabel,
+	Grid,
+	Stack,
+	Switch,
+} from '@mui/material';
 import Image from 'next/image';
-import { clamp } from 'remeda';
+import { clamp, prop } from 'remeda';
 
-import { builds } from '@/api/builds';
+import { getNextBuildIndex, useBuilds } from '@/api/builds';
 import { elementsInfo } from '@/api/elements';
 import FormattedTextField from '@/components/formattedTextField';
 import PageLink from '@/components/page/pageLink';
 import PageSection from '@/components/page/pageSection';
 import PageTitle from '@/components/page/pageTitle';
 import makeArray from '@/helpers/makeArray';
+import { useModal } from '@/providers/modal';
+import dynamicModal from '@/providers/modal/dynamicModal';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
+import { buildsActions } from '@/store/reducers/buildsReducer';
 import { goodActions } from '@/store/reducers/goodReducer';
 import { type DCharacter } from '@/types/data';
 
 import CharacterImage from '../characterImage';
 import CharacterArtifacts from './characterArtifacts';
 import CharacterBuild from './characterBuild';
+
+const CharacterBuildModal = dynamicModal(() => import('./characterBuildModal'));
 
 const talents = [
 	['auto', 'Auto Attack'],
@@ -27,10 +40,12 @@ const talents = [
 
 export default function Character({ characterData }: { characterData: DCharacter }) {
 	const dispatch = useAppDispatch();
-
+	const { showModal } = useModal();
 	const character = useAppSelector(({ good }) =>
 		good.characters.find(({ key }) => key === characterData.key),
 	);
+	const builds = useBuilds();
+	const buildOverrides = useAppSelector(prop('builds'));
 
 	const characterBuilds = makeArray(builds[characterData.key]);
 
@@ -54,11 +69,61 @@ export default function Character({ characterData }: { characterData: DCharacter
 							height={30}
 						/>
 					)}
-					<Switch
-						sx={{ ml: 0 }}
-						checked={Boolean(character)}
-						onChange={() => dispatch(goodActions.toggleCharacter(characterData.key))}
+					<FormControlLabel
+						control={
+							<Switch
+								sx={{ ml: 0 }}
+								checked={Boolean(character)}
+								onChange={() => dispatch(goodActions.toggleCharacter(characterData.key))}
+							/>
+						}
+						label='Owned'
 					/>
+					<ButtonGroup>
+						<Button
+							variant='outlined'
+							onClick={() => {
+								const buildIndex = getNextBuildIndex(characterData.key, buildOverrides);
+								const recommendedBuild = characterBuilds[0];
+								const build = recommendedBuild
+									? {
+											...recommendedBuild,
+											role: `${recommendedBuild.role} (Custom)`,
+											buildIndex,
+										}
+									: {
+											key: characterData.key,
+											role: 'Custom Build',
+											weapon: [],
+											artifact: [],
+											mainStat: { sands: [], goblet: [], circlet: [] },
+											subStat: [],
+											group: -1,
+											buildIndex,
+										};
+
+								dispatch(
+									buildsActions.addBuild({
+										key: characterData.key,
+										buildIndex,
+										build,
+									}),
+								);
+								if (!recommendedBuild) showModal(CharacterBuildModal, { props: { build } });
+							}}>
+							Add Build
+						</Button>
+						<Button
+							color='error'
+							variant='outlined'
+							disabled={!Object.keys(buildOverrides[characterData.key] ?? {}).length}
+							onClick={() => {
+								if (!confirm(`Reset builds?`)) return;
+								dispatch(buildsActions.resetCharacter(characterData.key));
+							}}>
+							Reset Builds
+						</Button>
+					</ButtonGroup>
 				</Stack>
 			</PageTitle>
 			<Stack direction='row' spacing={1}>
@@ -120,7 +185,7 @@ export default function Character({ characterData }: { characterData: DCharacter
 			)}
 			{!characterBuilds.length && <CharacterArtifacts characterKey={characterData.key} />}
 			{characterBuilds.map((build, index) => (
-				<CharacterBuild key={index} character={character} build={build} />
+				<CharacterBuild key={build.buildIndex ?? index} character={character} build={build} />
 			))}
 		</Container>
 	);

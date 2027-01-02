@@ -61,7 +61,10 @@ export default function SpeedListGrid({
 			},
 			{ field: 'name', headerName: 'Name', flex: 1.5, minWidth: 160, sortable: true },
 			...(isAdmin
-				? [{ field: 'owner', headerName: 'Owner', flex: 1, minWidth: 100, sortable: true }]
+				? [
+						{ field: 'id', headerName: 'ID', flex: 1, minWidth: 100, sortable: true },
+						{ field: 'owner', headerName: 'Owner', flex: 1, minWidth: 100, sortable: true },
+					]
 				: []),
 			{
 				field: 'distance',

@@ -1,7 +1,7 @@
 import { type AvatarProps, Box } from '@mui/material';
 import { useMemo } from 'react';
 
-import { builds } from '@/api/builds';
+import { useBuilds } from '@/api/builds';
 import { charactersInfo } from '@/api/characters';
 import PercentBar from '@/components/stats/percentBar';
 import arrDeepIndex from '@/helpers/arrDeepIndex';
@@ -17,6 +17,7 @@ export default function WeaponCharacterImage({
 	children,
 	...props
 }: { weapon: IWeapon; size?: number } & AvatarProps) {
+	const builds = useBuilds();
 	const character = charactersInfo[weapon.location];
 	const build = getFirst(builds[weapon.location]);
 

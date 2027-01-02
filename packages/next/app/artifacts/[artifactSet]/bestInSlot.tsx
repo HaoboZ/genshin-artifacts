@@ -2,7 +2,7 @@ import { Grid, Stack, Typography } from '@mui/material';
 import { Fragment, useMemo } from 'react';
 import { capitalize, sortBy } from 'remeda';
 
-import { buildsList } from '@/api/builds';
+import { useBuildsList } from '@/api/builds';
 import { charactersInfo, useCharacters } from '@/api/characters';
 import { statName } from '@/api/stats';
 import PageLink from '@/components/page/pageLink';
@@ -23,6 +23,7 @@ export default function BestInSlot({
 	artifactSet: ArtifactSetKey;
 }) {
 	const characters = useCharacters();
+	const buildsList = useBuildsList();
 
 	const [slot] = useParamState<SlotKey>('slot', null);
 
@@ -34,7 +35,7 @@ export default function BestInSlot({
 				),
 				({ key }) => characters.findIndex((character) => character.key === key),
 			),
-		[artifactSet, group, characters],
+		[artifactSet, group, characters, buildsList],
 	);
 
 	const { mainStat, subStat } = useMemo(

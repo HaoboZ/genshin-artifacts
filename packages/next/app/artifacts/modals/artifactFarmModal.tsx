@@ -18,7 +18,7 @@ import {
 } from 'remeda';
 
 import { artifactSetsInfo, artifactSlotOrder } from '@/api/artifacts';
-import { buildsList } from '@/api/builds';
+import { useBuildsList } from '@/api/builds';
 import { statName } from '@/api/stats';
 import OverlayText from '@/components/overlayText';
 import PageSection from '@/components/page/pageSection';
@@ -33,6 +33,7 @@ import ArtifactSetImage from '../artifactSetImage';
 
 export default function ArtifactFarmModal() {
 	const artifacts = useAppSelector(prop('good', 'artifacts'));
+	const buildsList = useBuildsList();
 
 	const incompleteArtifacts = useMemo(() => {
 		const artifactsIndexed = pipe(
@@ -131,7 +132,7 @@ export default function ArtifactFarmModal() {
 				[(sets) => sumBy(sets, prop(1, 'rarity')), 'desc'],
 			),
 		);
-	}, [artifacts]);
+	}, [artifacts, buildsList]);
 
 	const lowPotential = useMemo(() => {
 		const artifactsIndexed = pipe(
@@ -169,7 +170,7 @@ export default function ArtifactFarmModal() {
 			values(),
 			sortBy([(sets) => sumBy(sets, prop(1, 'bad')), 'desc']),
 		);
-	}, [artifacts]);
+	}, [artifacts, buildsList]);
 
 	return (
 		<DialogWrapper>

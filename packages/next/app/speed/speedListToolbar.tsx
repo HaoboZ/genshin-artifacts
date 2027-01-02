@@ -1,7 +1,16 @@
 'use client';
 
 import { Add as AddIcon, HelpOutlined as HelpOutlineIcon } from '@mui/icons-material';
-import { Button, Paper, Stack, ToggleButton, ToggleButtonGroup, Typography } from '@mui/material';
+import {
+	Button,
+	ButtonGroup,
+	Paper,
+	Stack,
+	ToggleButton,
+	ToggleButtonGroup,
+	Typography,
+} from '@mui/material';
+import { useSnackbar } from 'notistack';
 
 import FormattedTextField from '@/components/formattedTextField';
 
@@ -30,6 +39,8 @@ export default function SpeedListToolbar({
 	onCharacterCountChange: (value: CharacterCountFilter) => void;
 	onCompare: () => void;
 }) {
+	const { enqueueSnackbar } = useSnackbar();
+
 	return (
 		<Stack
 			direction='row'
@@ -37,12 +48,26 @@ export default function SpeedListToolbar({
 			useFlexGap
 			component={Paper}
 			sx={{ p: 1, alignItems: 'center', flexWrap: 'wrap' }}>
-			<Button variant='contained' startIcon={<AddIcon />} onClick={onAdd}>
-				Add Speed
-			</Button>
-			<Button variant='outlined' startIcon={<HelpOutlineIcon />} onClick={onHelp}>
-				Help
-			</Button>
+			<ButtonGroup variant='outlined'>
+				<Button
+					variant='contained'
+					startIcon={<AddIcon />}
+					onClick={() => {
+						if (!isSignedIn) {
+							enqueueSnackbar('Sign in with Google in Settings.', { variant: 'info' });
+							return;
+						}
+						onAdd();
+					}}>
+					Add Speed
+				</Button>
+				<Button startIcon={<HelpOutlineIcon />} onClick={onHelp}>
+					Help
+				</Button>
+				<Button disabled={selectedCount < 2} onClick={onCompare}>
+					Compare
+				</Button>
+			</ButtonGroup>
 			<FormattedTextField
 				fullWidth={false}
 				size='small'
@@ -71,9 +96,6 @@ export default function SpeedListToolbar({
 					)}
 				</ToggleButtonGroup>
 			</Stack>
-			<Button variant='outlined' disabled={selectedCount < 2} onClick={onCompare}>
-				Compare
-			</Button>
 		</Stack>
 	);
 }

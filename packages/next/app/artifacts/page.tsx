@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { prop, sortBy } from 'remeda';
 
 import { artifactSetsInfo } from '@/api/artifacts';
-import { buildsList } from '@/api/builds';
+import { useBuildsList } from '@/api/builds';
 import { charactersInfo, useCharacters } from '@/api/characters';
 import PageLink from '@/components/page/pageLink';
 import PageSection from '@/components/page/pageSection';
@@ -28,6 +28,8 @@ export default function Artifacts() {
 	const { showModal } = useModal();
 	const characters = useCharacters();
 	const artifacts = useAppSelector(prop('good', 'artifacts'));
+	const buildsList = useBuildsList();
+
 	const artifactSets = sortBy(Object.values(artifactSetsInfo), prop('order'));
 
 	return (

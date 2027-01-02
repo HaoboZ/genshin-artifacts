@@ -7,7 +7,7 @@ import { useAppSelector } from '@/store/hooks';
 import { type Build, type DCharacter } from '@/types/data';
 import { type ArtifactSetKey, type CharacterKey, type ICharacter } from '@/types/good';
 
-import { builds } from './builds';
+import { useBuilds } from './builds';
 
 export const charactersInfo: Record<CharacterKey, DCharacter> = data as any;
 
@@ -20,6 +20,7 @@ export function useCharacters({
 } = {}): (DCharacter & ICharacter & { build: Build })[] {
 	const priority = useAppSelector(prop('main', 'priority'));
 	const characters = useAppSelector(prop('good', 'characters'));
+	const builds = useBuilds();
 
 	return useMemo(() => {
 		const priorityIndex = Object.values(priority).flat();
@@ -41,5 +42,5 @@ export function useCharacters({
 				return index === -1 ? Infinity : index;
 			}),
 		);
-	}, [priority, characters, owned, artifactSet]);
+	}, [priority, characters, builds, owned, artifactSet]);
 }

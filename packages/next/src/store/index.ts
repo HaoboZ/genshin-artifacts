@@ -3,10 +3,11 @@ import { combineReducers, configureStore, type UnknownAction } from '@reduxjs/to
 import { debounce } from '@/helpers/delay';
 
 import { saveState } from './persist';
+import builds from './reducers/buildsReducer';
 import good from './reducers/goodReducer';
 import main from './reducers/mainReducer';
 
-const combinedReducer = combineReducers({ main, good });
+const combinedReducer = combineReducers({ main, good, builds });
 
 export type RootState = ReturnType<typeof combinedReducer>;
 
@@ -16,7 +17,13 @@ const REHYDRATE = 'persist/rehydrate';
 
 function rootReducer(state: RootState | undefined, action: UnknownAction): RootState {
 	if (action.type === REHYDRATE && action.payload) {
-		return action.payload as RootState;
+		const payload = action.payload as RootState;
+		return {
+			...initialState,
+			...payload,
+			main: { ...initialState.main, ...payload.main },
+			builds: { ...initialState.builds, ...payload.builds },
+		};
 	}
 	return combinedReducer(state, action);
 }

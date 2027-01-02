@@ -4,7 +4,7 @@ import { useMemo } from 'react';
 import { FormProvider, useForm, useWatch } from 'react-hook-form';
 import { filter, map, pipe, prop, sortBy } from 'remeda';
 
-import { buildsList } from '@/api/builds';
+import { useBuildsList } from '@/api/builds';
 import { charactersInfo } from '@/api/characters';
 import { weaponsInfo } from '@/api/weapons';
 import PercentBar from '@/components/stats/percentBar';
@@ -19,9 +19,10 @@ import CharacterImage from '../../characters/characterImage';
 import WeaponForm from '../weaponForm';
 
 export default function AddWeaponModal() {
+	const { closeModal } = useModalControls();
 	const dispatch = useAppDispatch();
 	const priority = useAppSelector(prop('main', 'priority'));
-	const { closeModal } = useModalControls();
+	const buildsList = useBuildsList();
 	const methods = useForm<IWeapon>({
 		defaultValues: {
 			key: '',
@@ -52,7 +53,7 @@ export default function AddWeaponModal() {
 				return index === -1 ? Infinity : index;
 			}),
 		);
-	}, [priority, weapon]);
+	}, [priority, weapon, buildsList]);
 
 	return (
 		<DialogWrapper>

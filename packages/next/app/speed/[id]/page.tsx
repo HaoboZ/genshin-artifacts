@@ -10,8 +10,16 @@ export default async function SpeedDetailPage({ params }: { params: Promise<{ id
 	const speedData = await fetchSpeed(id);
 	const account = await getInitialAccount();
 	const isAdmin = !!account?.admin;
+	const isSignedIn = !!account;
 	const canManage =
 		!!account && (isAdmin || account.email.toLowerCase() === speedData.owner?.toLowerCase());
 
-	return <SpeedDetail speedData={speedData} canManage={canManage} isAdmin={isAdmin} />;
+	return (
+		<SpeedDetail
+			speedData={speedData}
+			canManage={canManage}
+			isAdmin={isAdmin}
+			isSignedIn={isSignedIn}
+		/>
+	);
 }

@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { filter, isIncludedIn, isNot, mapValues, omit, prop } from 'remeda';
 
 import { charactersInfo } from '@/api/characters';
+import mergeVisibleItems from '@/components/sortable/mergeVisibleItems';
 import MultiSortable from '@/components/sortable/multiSortable';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
 import { mainActions } from '@/store/reducers/mainReducer';
@@ -64,7 +65,17 @@ export default function CharacterPriority({
 	return (
 		<MultiSortable<CharacterKey>
 			groups={filteredCharacters}
-			setGroups={setCharacters}
+			setGroups={(nextGroups) => {
+				setCharacters((current) =>
+					mapValues(current, (items, group) =>
+						mergeVisibleItems(
+							items,
+							filteredCharacters[group] ?? [],
+							nextGroups[group] ?? [],
+						),
+					),
+				);
+			}}
 			renderItems={(list, ref) => (
 				<Grid ref={ref} container spacing={1} sx={{ minHeight: 100 }}>
 					{list}

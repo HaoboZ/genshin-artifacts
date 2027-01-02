@@ -11,15 +11,22 @@ export default function SpeedDetail({
 	speedData,
 	canManage,
 	isAdmin,
+	isSignedIn,
 }: {
 	speedData: SpeedData;
 	canManage: boolean;
 	isAdmin: boolean;
+	isSignedIn: boolean;
 }) {
 	return (
 		<Container sx={{ pb: 2 }}>
 			<Stack spacing={1}>
-				<SpeedDetailActions speedData={speedData} canManage={canManage} isAdmin={isAdmin} />
+				<SpeedDetailActions
+					speedData={speedData}
+					canManage={canManage}
+					isAdmin={isAdmin}
+					isSignedIn={isSignedIn}
+				/>
 				<SpeedDetailInfo speedData={speedData} canManage={canManage} />
 				<SpeedDetailVideo video={speedData.video} />
 			</Stack>

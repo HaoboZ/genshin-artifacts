@@ -11,7 +11,7 @@ import {
 import { useMemo, useState } from 'react';
 import { filter, firstBy, groupBy, map, pipe, prop, sortBy } from 'remeda';
 
-import { buildsList } from '@/api/builds';
+import { useBuildsList } from '@/api/builds';
 import { charactersInfo } from '@/api/characters';
 import PageLink from '@/components/page/pageLink';
 import PercentBar from '@/components/stats/percentBar';
@@ -33,6 +33,8 @@ export default function UpgradePriorityModal() {
 	const { showModal } = useModal();
 	const { closeModal } = useModalControls();
 	const artifacts = useAppSelector(prop('good', 'artifacts'));
+	const buildsList = useBuildsList();
+
 	const [equippedOnly, setEquippedOnly] = useState(false);
 
 	const artifactsFiltered = useMemo(() => {
@@ -74,7 +76,7 @@ export default function UpgradePriorityModal() {
 			filter(({ maxMatching, potential }) => maxMatching || potential > 0.25),
 			sortBy([prop('maxMatching'), 'desc'], [prop('potential'), 'desc']),
 		);
-	}, [artifacts, equippedOnly]);
+	}, [artifacts, equippedOnly, buildsList]);
 
 	return (
 		<DialogWrapper>

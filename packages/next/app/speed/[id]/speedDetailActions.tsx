@@ -1,11 +1,10 @@
 'use client';
 
 import { Delete as DeleteIcon, Tune as TuneIcon } from '@mui/icons-material';
-import { Button, Paper, Stack } from '@mui/material';
+import { Button, ButtonGroup, Paper, Stack } from '@mui/material';
 import { kebabCase } from 'change-case';
 import { useRouter } from 'next/navigation';
 import { useSnackbar } from 'notistack';
-import { Fragment } from 'react';
 
 import { charactersInfo } from '@/app/api/characters';
 import AsyncButton from '@/components/loaders/asyncButton';
@@ -24,10 +23,12 @@ export default function SpeedDetailActions({
 	speedData,
 	canManage,
 	isAdmin,
+	isSignedIn,
 }: {
 	speedData: SpeedData;
 	canManage: boolean;
 	isAdmin: boolean;
+	isSignedIn: boolean;
 }) {
 	const router = useRouter();
 	const { showModal } = useModal();
@@ -41,14 +42,14 @@ export default function SpeedDetailActions({
 			sx={{ p: 1, alignItems: 'center', flexWrap: 'wrap' }}>
 			<PageBack button>Back</PageBack>
 			{canManage ? (
-				<Fragment>
+				<ButtonGroup variant='outlined'>
 					<AsyncButton
 						variant='contained'
 						startIcon={<TuneIcon />}
 						onClick={() => showModal(EditSpeedDataModal, { props: { speedData } })}>
 						Edit
 					</AsyncButton>
-					{isAdmin && (
+					{isAdmin ? (
 						<AsyncButton
 							variant='outlined'
 							onClick={async () => {
@@ -75,7 +76,7 @@ export default function SpeedDetailActions({
 							}}>
 							Change ID
 						</AsyncButton>
-					)}
+					) : null}
 					<AsyncButton
 						variant='outlined'
 						color='error'
@@ -92,11 +93,15 @@ export default function SpeedDetailActions({
 						}}>
 						Delete
 					</AsyncButton>
-				</Fragment>
+				</ButtonGroup>
 			) : (
 				<Button
 					variant='contained'
 					onClick={() => {
+						if (!isSignedIn) {
+							enqueueSnackbar('Sign in with Google in Settings.', { variant: 'info' });
+							return;
+						}
 						showModal(AddSpeedDataModal, {
 							props: {
 								initialValues: {

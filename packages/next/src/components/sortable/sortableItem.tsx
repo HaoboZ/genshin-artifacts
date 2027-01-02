@@ -9,20 +9,34 @@ export default function SortableItem({ id, item, renderItem }) {
 
 	const trans = transform ?? { x: 0, y: 0, scaleX: 1, scaleY: 1 };
 
-	return useMemo(() => {
-		return renderItem(
-			item,
-			{
-				ref: setNodeRef,
-				style: {
-					opacity: isDragging ? 0.4 : undefined,
-					transform: CSS.Transform.toString(trans),
-					transition,
+	return useMemo(
+		() =>
+			renderItem(
+				item,
+				{
+					ref: setNodeRef,
+					style: {
+						opacity: isDragging ? 0.4 : undefined,
+						transform: CSS.Transform.toString(trans),
+						transition,
+					},
+					...attributes,
 				},
-				...attributes,
-			},
-			listeners,
-		);
+				listeners,
+			),
 		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [item, renderItem, ...Object.values(trans)]);
+		[
+			item,
+			renderItem,
+			setNodeRef,
+			isDragging,
+			transition,
+			trans.x,
+			trans.y,
+			trans.scaleX,
+			trans.scaleY,
+			attributes,
+			listeners,
+		],
+	);
 }

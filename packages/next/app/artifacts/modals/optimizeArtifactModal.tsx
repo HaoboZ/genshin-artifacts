@@ -12,7 +12,7 @@ import { useState } from 'react';
 import { filter, firstBy, groupBy, isNot, map, mapValues, pipe, prop, sortBy } from 'remeda';
 
 import { artifactSlotOrder } from '@/api/artifacts';
-import { buildsList } from '@/api/builds';
+import { useBuildsList } from '@/api/builds';
 import { charactersInfo, useCharacters } from '@/api/characters';
 import getFirst from '@/helpers/getFirst';
 import { weightedPercent } from '@/helpers/stats';
@@ -30,6 +30,7 @@ export default function OptimizeArtifactModal() {
 	const dispatch = useAppDispatch();
 	const artifacts = useAppSelector(prop('good', 'artifacts'));
 	const characters = useCharacters();
+	const buildsList = useBuildsList();
 
 	const [giveArtifacts, setGiveArtifacts] = useState(() => {
 		const result: {
