@@ -51,7 +51,7 @@
         "@mui/material-nextjs": "9.6.0",
         "@mui/x-data-grid": "^9.20.0",
         "@reduxjs/toolkit": "2.17.0",
-        "@tanem/react-nprogress": "7.1.17",
+        "@tanem/react-nprogress": "7.1.19",
         "@vercel/analytics": "2.0.1",
         "@vercel/blob": "3.0.1",
         "axios": "1.23.0",
@@ -67,8 +67,8 @@
         "pixelmatch": "8.0.0",
         "react": "19.3.1",
         "react-dom": "19.3.1",
-        "react-hook-form": "7.94.0",
-        "react-onesignal": "3.6.1",
+        "react-hook-form": "7.95.0",
+        "react-onesignal": "3.6.2",
         "react-redux": "9.3.3",
         "redux": "5.0.1",
         "rooks": "9.9.3",
@@ -89,7 +89,7 @@
     "packages/routes-worker": {
       "name": "@genshin-artifacts/routes-worker",
       "dependencies": {
-        "jose": "6.3.1",
+        "jose": "6.3.2",
         "nanoid": "6.0.2",
       },
       "devDependencies": {
@@ -640,7 +640,7 @@
 
     "@swc/helpers": ["@swc/helpers@0.5.24", "", {}, "sha512-6tcXo4kA8HgGO7AVmawB57RYi/piBPYVHVcO6dXjX+SZw8GoHmi262sp4v2Ha2kNP9Cx84qei27yT+fjS1lxgg=="],
 
-    "@tanem/react-nprogress": ["@tanem/react-nprogress@7.1.17", "", { "peerDependencies": { "react": "^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0", "react-dom": "^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0" } }, "sha512-MgPRFVw02p/qSeFAB7OwkCt98u8sgCFxWnzDdFP2Esp6K6ZAyRWZVTJKy81ubQcyCUkBtm6usBpu5Wft1dZ0Qg=="],
+    "@tanem/react-nprogress": ["@tanem/react-nprogress@7.1.19", "", { "peerDependencies": { "react": "^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0", "react-dom": "^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0" } }, "sha512-NqRRaJ3HeClYMHk4GAngqYK3+Nlvai/jhPU6vETXGJehqKssfdIdl3d9YWPC5v6QvGw8+9kzIYFNhmgzI/V8Mg=="],
 
     "@types/chai": ["@types/chai@5.2.3", "", { "dependencies": { "@types/deep-eql": "*", "assertion-error": "^2.0.1" } }, "sha512-Mw558oeA9fFbv65/y4mHtXDs9bPnFMZAL/jxdPFUpOHHIXX91mcgEHbS5Lahr+pwZFR8A7GQleRWeI6cGFC2UA=="],
 
@@ -976,7 +976,7 @@
 
     "isexe": ["isexe@2.0.0", "", {}, "sha512-RHxMLp9lnKHGHRng9QFhRCMbYAcVpn69smSGcq3f36xjgVVWThj4qqLbTLlq7Ssj8B+fIQ1EuCEGI2lKsyQeIw=="],
 
-    "jose": ["jose@6.3.1", "", {}, "sha512-mk93iX+xGxYGLrE4ClUZQ7ejfBIr6BO8ZZJ0/sFHlMAA1lJJRkVTN1eOOf+OWHvX6d0yEAixxyPOE7P6oZhOEg=="],
+    "jose": ["jose@6.3.2", "", {}, "sha512-UvVSGOCrmuoy7cJSOD4tct89DSWIWemLHtw0A0JvnintS4Kt8WFfefj6zi6LAOMFZiavWQBrPhQRRMCqLIqzTQ=="],
 
     "js-tokens": ["js-tokens@4.0.0", "", {}, "sha512-RdJUflcE3cUzKiMqQgsCu06FPu9UdIJO0beYbPhHN4k6apgJtifcoCtT9bcxOpYBtpD2kCM6Sbzg4CausW/PKQ=="],
 
@@ -1126,11 +1126,11 @@
 
     "react-dom": ["react-dom@19.3.1", "", { "dependencies": { "scheduler": "^0.28.0" }, "peerDependencies": { "react": "^19.3.1" } }, "sha512-Y0bARz53lhEC1NMCASs0/j+faB/zqt3R8hpvg1e8+61ZVJ4UL0UdC4cBbXfZMcIuhrfgeILTLe+ZeBCavQPtKQ=="],
 
-    "react-hook-form": ["react-hook-form@7.94.0", "", { "peerDependencies": { "@types/react": "*", "react": "^16.8.0 || ^17 || ^18 || ^19" }, "optionalPeers": ["@types/react"] }, "sha512-ebG11u+E3Lu652Gvm5aoX6UjUnbXttjXfdUWMPYnrw8qzEnYHvicgruSyX0ITOxhKABm6Mzaswbe568ZUzDvEA=="],
+    "react-hook-form": ["react-hook-form@7.95.0", "", { "peerDependencies": { "@types/react": "*", "react": "^16.8.0 || ^17 || ^18 || ^19" }, "optionalPeers": ["@types/react"] }, "sha512-IAEz5JKqMNIyQqKdfLA2JyFaexohidRfV20u2V0alO8UJ54j1KecIoe6BhAeyoVcbk2aWW9E65gktkerRmDeXg=="],
 
     "react-is": ["react-is@19.3.1", "", {}, "sha512-RRieF6IyxQBkcK6pP8xOHprLTPW6QjRkbGdImtqNme+/hYVwCZkLQLdlZGOhUqXwkS9IEynaGvPJtv6XB/cz0Q=="],
 
-    "react-onesignal": ["react-onesignal@3.6.1", "", {}, "sha512-iQ1ZeYLB9BoIZX1QDtDskpNuRb7tavg5ewKcspliOrLO4WlqU2akMvH4uRoNqzimP/DTdME4qnrYdAa1t5oxXw=="],
+    "react-onesignal": ["react-onesignal@3.6.2", "", {}, "sha512-A/RIyVrqfKNx2ylJ0mVAYik7LCI3KsvAolypbLUVgkKoPizXdQLyrbcOkcU1s00tR0Td06vrVUvLlLiJ1gzCfg=="],
 
     "react-redux": ["react-redux@9.3.3", "", { "peerDependencies": { "@types/react": "^18.2.25 || ^19", "react": "^18.0 || ^19", "redux": "^5.0.0" }, "optionalPeers": ["@types/react", "redux"] }, "sha512-fP3qV5wbxt6frixn4FPlFrwNZU2fbw2c8L3Xu8p0dpmP+YM9JFG3/A+tFb2559t84ZWJRRBERG+y9Ck/pXE66A=="],
 
