@@ -43,3 +43,12 @@ export async function deleteSpeed(id: string) {
 		headers: await authHeaders(),
 	});
 }
+
+export async function changeSpeedId(id: string, newId: string) {
+	const { data } = await axios.patch<{ id: string }>(
+		`${process.env.NEXT_PUBLIC_ROUTE_URL}/speed/${id}`,
+		{ newId },
+		{ headers: await authHeaders() },
+	);
+	return data.id;
+}

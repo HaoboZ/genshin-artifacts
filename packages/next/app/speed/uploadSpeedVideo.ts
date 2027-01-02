@@ -17,17 +17,14 @@ export async function uploadSpeedVideo(id: string, file: File) {
 		(file.type && Object.values(VIDEO_TYPES).includes(file.type) ? file.type : undefined);
 	if (!contentType) throw new Error('Unsupported video type. Use MP4, WebM, or MOV.');
 
-	const response = await fetch(
-		`${process.env.NEXT_PUBLIC_ROUTE_URL}/speed/${encodeURIComponent(id)}`,
-		{
-			method: 'PUT',
-			headers: {
-				'Authorization': `Bearer ${token}`,
-				'Content-Type': contentType,
-			},
-			body: file,
+	const response = await fetch(`${process.env.NEXT_PUBLIC_ROUTE_URL}/speed/${id}`, {
+		method: 'PUT',
+		headers: {
+			'Authorization': `Bearer ${token}`,
+			'Content-Type': contentType,
 		},
-	);
+		body: file,
+	});
 	const result: { key?: string; error?: string } = await response.json();
 	if (!response.ok) throw new Error(result.error || 'Video upload failed.');
 	if (!result.key) throw new Error('Video upload response did not include an asset key.');

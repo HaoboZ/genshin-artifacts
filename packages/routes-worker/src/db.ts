@@ -518,6 +518,21 @@ export async function saveSpeedToDb(env: Env, speedData: SpeedData) {
 		.run();
 }
 
+export async function changeSpeedIdInDb(env: Env, id: string, newId: string) {
+	const result = await env.DB.prepare(
+		`UPDATE speed
+		 SET id = ?, updated_at = CURRENT_TIMESTAMP
+		 WHERE id = ? AND NOT EXISTS (SELECT 1 FROM speed WHERE id = ?)`,
+	)
+		.bind(newId, id, newId)
+		.run();
+	if (result.meta.changes) return;
+
+	const existing = await env.DB.prepare('SELECT id FROM speed WHERE id = ?').bind(id).first();
+	if (!existing) throw error('Speed entry not found', 404);
+	throw error('A speed entry with this ID already exists', 409);
+}
+
 export async function deleteSpeedFromDb(env: Env, id: string) {
 	const result = await env.DB.prepare('DELETE FROM speed WHERE id = ?').bind(id).run();
 	if (!result.meta.changes) throw error('Speed entry not found', 404);

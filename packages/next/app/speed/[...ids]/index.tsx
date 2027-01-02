@@ -217,7 +217,7 @@ export default function SpeedCompare({ routes }: { routes: CompareRoute[] }) {
 					const remainingRoutes = comparedRoutes.filter((route) => route.id !== id);
 					setComparedRoutes(remainingRoutes);
 					if (remainingRoutes.length > 1) {
-						const href = `/speed/${remainingRoutes.map(({ id }) => encodeURIComponent(id)).join('/')}`;
+						const href = `/speed/${remainingRoutes.map(prop('id')).join('/')}`;
 						window.history.pushState(null, '', href);
 					} else {
 						router.push('/speed');

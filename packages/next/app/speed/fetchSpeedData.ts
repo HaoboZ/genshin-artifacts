@@ -13,8 +13,7 @@ function endpoint(path: string) {
 	return `${baseUrl.replace(/\/$/, '')}/${path}`;
 }
 
-export const speedUrl = (id?: string) =>
-	id ? endpoint(`speed/${encodeURIComponent(id)}`) : endpoint('speed');
+export const speedUrl = (id?: string) => (id ? endpoint(`speed/${id}`) : endpoint('speed'));
 
 export async function fetchSpeedList({
 	search = '',

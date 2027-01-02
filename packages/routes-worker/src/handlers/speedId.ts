@@ -1,7 +1,7 @@
 import { nanoid } from 'nanoid';
 
 import type { AuthUser } from '../auth';
-import { deleteSpeedFromDb, getSpeedFromDb, saveSpeedToDb } from '../db';
+import { changeSpeedIdInDb, deleteSpeedFromDb, getSpeedFromDb, saveSpeedToDb } from '../db';
 import { type SpeedData } from '../types';
 import { cacheableJson, error, invalidateResourceCache, json, toAssetKey } from '../utils';
 
@@ -27,6 +27,30 @@ export async function handleSpeedIdEndpoint(
 	switch (request.method) {
 		case 'GET': {
 			return cacheableJson(() => getSpeedFromDb(env, speedId));
+		}
+		case 'PATCH': {
+			if (!user.admin) return error('Forbidden', 403);
+			await getSpeedFromDb(env, speedId);
+			let body: unknown;
+			try {
+				body = await request.json<unknown>();
+			} catch {
+				return error('Invalid JSON body', 400);
+			}
+			if (!body || typeof body !== 'object' || !('newId' in body)) {
+				return error('Invalid speed ID', 400);
+			}
+			const idValue = body.newId;
+			if (typeof idValue !== 'string') return error('Invalid speed ID', 400);
+			const newId = idValue.trim();
+			if (!/^[A-Za-z0-9._~-]+$/.test(newId)) {
+				return error('Invalid speed ID', 400);
+			}
+			if (newId === speedId) return json({ id: speedId });
+
+			await changeSpeedIdInDb(env, speedId, newId);
+			await invalidateResourceCache(ctx, 'speed');
+			return json({ id: newId });
 		}
 		case 'POST': {
 			const existing = await getSpeedFromDb(env, speedId);

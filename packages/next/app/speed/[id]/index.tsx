@@ -1,7 +1,8 @@
 'use client';
 
 import { Delete as DeleteIcon, Tune as TuneIcon } from '@mui/icons-material';
-import { Container, Grid, Paper, Stack, Typography } from '@mui/material';
+import { Button, Container, Grid, Paper, Stack, Typography } from '@mui/material';
+import { kebabCase } from 'change-case';
 import { useRouter } from 'next/navigation';
 import { useSnackbar } from 'notistack';
 import { Fragment, useRef } from 'react';
@@ -17,18 +18,21 @@ import reportError from '@/helpers/reportError';
 import { useModal } from '@/providers/modal';
 import dynamicModal from '@/providers/modal/dynamicModal';
 
-import { deleteSpeed } from '../actions';
+import { changeSpeedId, deleteSpeed } from '../actions';
 import { resolveSpeedVideoUrl } from '../fetchSpeedData';
 import { type SpeedData } from '../types';
 
 const EditSpeedDataModal = dynamicModal(() => import('../editSpeedDataModal'));
+const AddSpeedDataModal = dynamicModal(() => import('../addSpeedDataModal'));
 
 export default function SpeedDetail({
 	speedData,
 	canManage,
+	isAdmin,
 }: {
 	speedData: SpeedData;
 	canManage: boolean;
+	isAdmin: boolean;
 }) {
 	const router = useRouter();
 	const { showModal } = useModal();
@@ -47,7 +51,7 @@ export default function SpeedDetail({
 					component={Paper}
 					sx={{ p: 1, alignItems: 'center', flexWrap: 'wrap' }}>
 					<PageBack button>Back</PageBack>
-					{canManage && (
+					{canManage ? (
 						<Fragment>
 							<AsyncButton
 								variant='contained'
@@ -55,6 +59,35 @@ export default function SpeedDetail({
 								onClick={() => showModal(EditSpeedDataModal, { props: { speedData } })}>
 								Edit
 							</AsyncButton>
+							{isAdmin && (
+								<AsyncButton
+									variant='outlined'
+									onClick={async () => {
+										const characterNames = speedData.characters
+											.map(
+												(key: keyof typeof charactersInfo) =>
+													charactersInfo[key]?.name ?? key,
+											)
+											.join(' ');
+										const defaultId =
+											kebabCase(
+												[characterNames, speedData.name].filter(Boolean).join(' '),
+											) || speedData.id;
+										const input = window.prompt('Enter the new ID', defaultId);
+										if (input === null) return;
+										const newId = kebabCase(input.trim());
+										if (!newId || newId === speedData.id) return;
+										try {
+											const updatedId = await changeSpeedId(speedData.id, newId);
+											enqueueSnackbar('ID changed', { variant: 'success' });
+											router.replace(`/speed/${updatedId}`);
+										} catch (error) {
+											reportError(error, enqueueSnackbar);
+										}
+									}}>
+									Change ID
+								</AsyncButton>
+							)}
 							<AsyncButton
 								variant='outlined'
 								color='error'
@@ -72,6 +105,21 @@ export default function SpeedDetail({
 								Delete
 							</AsyncButton>
 						</Fragment>
+					) : (
+						<Button
+							variant='contained'
+							onClick={() => {
+								showModal(AddSpeedDataModal, {
+									props: {
+										initialValues: {
+											name: speedData.name,
+											characters: speedData.characters,
+										},
+									},
+								});
+							}}>
+							Improve this
+						</Button>
 					)}
 				</Stack>
 				<Paper sx={{ p: 2 }}>

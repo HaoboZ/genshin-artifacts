@@ -5,15 +5,21 @@ import DialogWrapper from '@/providers/modal/dialogWrapper';
 import useModalControls from '@/providers/modal/useModalControls';
 
 import SpeedDataForm from './speedDataForm';
+import { type SpeedData } from './types';
 
-export default function AddSpeedDataModal() {
+export default function AddSpeedDataModal({
+	initialValues,
+}: {
+	initialValues?: Partial<SpeedData>;
+}) {
 	const router = useRouter();
 	const { closeModal } = useModalControls();
 
 	return (
 		<DialogWrapper>
-			<DialogTitle>Add Speed Entry</DialogTitle>
+			<DialogTitle>{initialValues ? 'Improve Speed Entry' : 'Add Speed Entry'}</DialogTitle>
 			<SpeedDataForm
+				initialValues={initialValues}
 				onSubmit={async (speedData) => {
 					router.refresh();
 					router.push(`/speed/${speedData.id}`);
